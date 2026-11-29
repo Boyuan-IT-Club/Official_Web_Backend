@@ -241,6 +241,14 @@ jobs:
           script: |
             set -e
             cd ~/boyuan-official
+            # 大版本灰度时，运维可在发布前创建此文件，验完 B、排空协同写入后移除。
+            if [ -e .hold-primary-restart ]; then
+              echo "Waiting for the primary writer restart to be released"
+              timeout 300 sh -c 'while test -e .hold-primary-restart; do sleep 2; done' || {
+                echo "Primary restart is still on hold; A continues serving its current version"
+                exit 1
+              }
+            fi
             docker compose up -d --no-deps official
             echo "等待 A 健康检查..."
             for i in $(seq 1 20); do
