@@ -43,7 +43,7 @@
         </if>
     </sql>
 
-    <select id="selectCandidates" resultType="club.boyuan.official.domain.evaluation.dto.CandidateRow">
+    <select id="selectCandidates" resultType="club.boyuan.official.domain.assessment.dto.CandidateRow">
         SELECT * FROM (
             <include refid="candidateGrouped"/>
         ) t
