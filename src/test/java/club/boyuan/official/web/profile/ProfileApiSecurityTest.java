@@ -1,6 +1,7 @@
-package club.boyuan.official.domain.profile.controller;
+package club.boyuan.official.web.profile;
 
-import club.boyuan.official.domain.profile.IProfileService;
+import club.boyuan.official.domain.profile.service.IProfileService;
+import club.boyuan.official.domain.profile.service.ProfileAccess;
 import club.boyuan.official.domain.profile.dto.CandidateProfileDetail;
 import club.boyuan.official.persistence.entity.AwardExperience;
 import club.boyuan.official.persistence.entity.EvaluationSubmission;
@@ -31,7 +32,7 @@ import static org.mockito.Mockito.when;
  * 用最小 Spring 上下文只装配控制器与方法级鉴权，不打数据库（权限注解是否生效与 DB 无关）。
  * 守两条现状契约（ADR-0002）：
  * - resume:view / evaluation:view 可读完整档案（含 PII/简历/面试）；
- * - 纯 interview:evaluate（面试官）可读但被裁剪——只保留 userId/name/username/awards/submissions，
+ * - 纯 interview:evaluate（面试官）可读但被裁剪——只保留 userId/name/username 和当期 submissions，
  *   不返回 email/phone/github/简历/面试安排（保住"面试官不读个人敏感信息"的边界）。
  */
 @ExtendWith(SpringExtension.class)
@@ -51,7 +52,12 @@ class ProfileApiSecurityTest {
             var scope = mock(club.boyuan.official.persistence.mapper.EvaluationScopeMapper.class);
             when(scope.viewerId("user")).thenReturn(1);
             when(scope.materialGrants(1)).thenReturn(List.of("resume:view"));
-            return new ProfileController(profileService, scope);
+            when(scope.viewerId("sensitive")).thenReturn(2);
+            when(scope.materialGrants(2)).thenReturn(List.of("evaluation:view"));
+            when(scope.viewerId("reviewer")).thenReturn(3);
+            when(scope.materialGrants(3)).thenReturn(List.of());
+            when(scope.candidate(3, 10, 5, null, 7, false)).thenReturn(true);
+            return new ProfileController(profileService, new ProfileAccess(profileService, scope));
         }
     }
 
@@ -81,7 +87,10 @@ class ProfileApiSecurityTest {
 
         EvaluationSubmission sub = new EvaluationSubmission();
         sub.setTotalScore(320);
-        d.setSubmissions(List.of(sub));
+        sub.setCycleId(5);
+        EvaluationSubmission previous = new EvaluationSubmission();
+        previous.setCycleId(4);
+        d.setSubmissions(List.of(sub, previous));
         return d;
     }
 
@@ -121,5 +130,32 @@ class ProfileApiSecurityTest {
     @Test
     void 未登录访问被拒() {
         assertThrows(AuthenticationCredentialsNotFoundException.class, () -> controller.detail(7));
+    }
+
+    @Test
+    @WithMockUser(username = "sensitive", authorities = {"evaluation:view", "interview:evaluate"})
+    void sensitiveBoardReaderGetsTheCompleteProfileAcrossCycles() {
+        when(profileService.getProfile(7)).thenReturn(fullDetail());
+        var response = controller.boardDetail(7, 5, 10);
+        assertEquals("no-store", response.getHeaders().getCacheControl());
+        var detail = response.getBody().getData();
+        assertEquals(2, detail.getSubmissions().size());
+        assertEquals(1, detail.getResumes().size());
+        assertEquals(1, detail.getAwards().size());
+    }
+
+    @Test
+    @WithMockUser(username = "reviewer", authorities = "interview:evaluate")
+    void boardReaderGetsOnlyTheirCandidateAndCycle() {
+        when(profileService.getProfile(7)).thenReturn(fullDetail());
+        var response = controller.boardDetail(7, 5, 10);
+        assertEquals("no-store", response.getHeaders().getCacheControl());
+        var detail = response.getBody().getData();
+        assertNull(detail.getEmail());
+        assertEquals(List.of(), detail.getAwards());
+        assertEquals(List.of(), detail.getInterviews());
+        assertEquals(List.of(), detail.getResumes());
+        assertEquals(List.of(5), detail.getSubmissions().stream().map(EvaluationSubmission::getCycleId).toList());
+        assertThrows(AccessDeniedException.class, () -> controller.boardDetail(7, 4, 10));
     }
 }
