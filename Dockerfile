@@ -5,7 +5,7 @@
 # 服务器每次部署只需拉取几百 KB 的 application 层，而非整个 fat-jar。
 FROM eclipse-temurin:21-jre-jammy AS extract
 WORKDIR /extract
-COPY .mvn/build/Official-*.jar app.jar
+COPY official-start/target/official-start-*.jar app.jar
 RUN java -Djarmode=tools -jar app.jar extract --layers --destination /extract/layers
 
 # ── 阶段 2：运行镜像 ──────────────────────────────────────────────

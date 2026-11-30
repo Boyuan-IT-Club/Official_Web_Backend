@@ -5,9 +5,12 @@ on:
     paths:
       - '.github/workflows/snapshot-rollback.yml'
       - 'ops/tests/snapshot_rollback*'
-      - 'src/main/java/club/boyuan/official/domain/interview/snapshot/**'
-      - 'src/main/java/club/boyuan/official/web/security/**'
-      - 'src/test/resources/contracts/r6/evaluation-snapshots.json'
+      - 'pom.xml'
+      - 'official-*/pom.xml'
+      - 'official-core/src/main/java/club/boyuan/official/domain/interview/snapshot/**'
+      - 'official-start/src/main/java/club/boyuan/official/domain/interview/snapshot/**'
+      - 'official-start/src/main/java/club/boyuan/official/web/security/**'
+      - 'official-start/src/test/resources/contracts/r6/evaluation-snapshots.json'
       - 'Dockerfile'
   workflow_dispatch:
     inputs:

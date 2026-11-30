@@ -1,9 +1,5 @@
-# 构建上下文排除:运行期数据卷/本地产物不进镜像(.mvn/build 中的 JAR 除外——Dockerfile 需要它)
-.git
-.idea
-*.iml
-volumes/
-logs/
-db/
-mysql/
-node_modules/
+# Only the executable archive is consumed by the packaging Dockerfile.
+**
+!official-start/
+!official-start/target/
+!official-start/target/official-start-*.jar

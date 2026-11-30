@@ -11,7 +11,7 @@ from urllib.request import Request, urlopen
 
 BASE_URL = "http://127.0.0.1:18080"
 BOARD = "/api/internal/evaluation/boards/19931006"
-FIXTURE = Path(__file__).resolve().parents[2] / "src/test/resources/contracts/r6/evaluation-snapshots.json"
+FIXTURE = Path(__file__).resolve().parents[2] / "official-start/src/test/resources/contracts/r6/evaluation-snapshots.json"
 
 
 def api(path, headers=None, body=None):

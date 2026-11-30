@@ -12,16 +12,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 # 编译验证（首次下载依赖较慢）
 ./mvnw -q compile
 
-# 打包（Dockerfile 从 .mvn/build/ 取 jar）
+# 打包（Dockerfile 从 official-start/target/ 取 jar）
 ./mvnw clean package -DskipTests
 
 # 全量测试 —— 注意：@SpringBootTest 需要完整环境（MySQL+Redis+RabbitMQ，Flyway 从零迁移）
 docker compose up -d mysql redis rabbitmq   # 先起依赖
-./mvnw -B clean test
+./mvnw -B clean verify
 
 # 单个测试类 / 单个方法
-./mvnw test -Dtest=JwtTokenUtilTest
-./mvnw test -Dtest=JwtTokenUtilTest#方法名
+./mvnw -pl official-start -am test -Dsurefire.failIfNoSpecifiedTests=false -Dtest=JwtTokenUtilTest
+./mvnw -pl official-start -am test -Dsurefire.failIfNoSpecifiedTests=false -Dtest=JwtTokenUtilTest#方法名
 ```
 
 关键坑：
@@ -33,18 +33,11 @@ docker compose up -d mysql redis rabbitmq   # 先起依赖
 
 ## 架构
 
-DDD 顶层语义分区，包根 `club.boyuan.official`：
-
-- `domain/` —— 业务域，按功能聚合 controller + service + dto：`user/`（含 auth/role/permission/department）、`resume/`、`interview/`（核心域，含 `scheduling/` 排期分配算法）、`activity/`、`system/`（全局搜索）
-- `persistence/` —— entity + MyBatis-Plus mapper 接口（XML 在 `resources/mapper/`，namespace 用全限定类名）
-- `integration/feishu/` —— 飞书开放平台集成
-- `messaging/` —— RabbitMQ 配置 + **事务发件箱 outbox**（写库与发消息同事务，由 leader 节点定时投递）
-- `infra/` —— config / filter(JWT) / ratelimit / sse / seckill / scheduler / notification
-- `common/` —— exception（`BusinessException` + `BusinessExceptionEnum` + 全局处理器）、utils、MapStruct converter、跨域 DTO（`ResponseMessage`、`PageResultDTO`）
+详细目录见 README 的「代码结构」。`official-start` 装配应用和 HTTP；`official-core` 按功能域组织用例和事务；`official-dal` 持有 Mapper、Repository 和 Flyway SQL；`official-integration` 持有出站客户端及连接配置。Java 包根为 `club.boyuan.official`。
 
 要点：
 
-- **数据库 schema 唯一来源是 Flyway**（`resources/db/migration/V1..V7`），`ddl-auto=none`，已移除 JPA——新表/改表一律新增迁移脚本，不要改历史版本。
+- **数据库 schema 唯一来源是 Flyway**（`official-dal/src/main/resources/db/migration/`），`ddl-auto=none`，已移除 JPA——新表/改表一律新增迁移脚本，不要改历史版本。
 - **面试预约走"方案B"**（志愿+时间窗+算法分配）；旧"方案A秒杀"代码（`infra/seckill`）仍在但已关闭（`booking.seckill.enabled=false`），别当成现行逻辑。
 - 鉴权：`SecurityConfig` 中 permitAll 的公开路径为 `/api/auth/**`、`/api/health*`、`/api/public/**`、`/uploads/**`、actuator 健康端点，其余接口需要 `Authorization: Bearer {JWT}`。
 - DTO 映射用 MapStruct（编译期生成），不用反射 BeanUtils。
