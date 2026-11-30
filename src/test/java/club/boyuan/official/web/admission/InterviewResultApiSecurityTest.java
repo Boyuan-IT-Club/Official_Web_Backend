@@ -2,7 +2,7 @@ package club.boyuan.official.web.admission;
 
 import club.boyuan.official.domain.admission.dto.BatchDecisionRequestDTO;
 import club.boyuan.official.domain.admission.dto.InterviewResultSaveDTO;
-import club.boyuan.official.domain.interview.dto.SendNotificationsRequestDTO;
+import club.boyuan.official.domain.notification.dto.SendNotificationsRequestDTO;
 import club.boyuan.official.domain.admission.service.IInterviewResultService;
 import club.boyuan.official.domain.admission.service.PreAdmissionService;
 import org.junit.jupiter.api.Test;

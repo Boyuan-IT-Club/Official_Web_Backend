@@ -4,7 +4,7 @@ import club.boyuan.official.domain.admission.dto.InterviewResultListItem;
 import club.boyuan.official.domain.admission.dto.BatchDecisionRequestDTO;
 import club.boyuan.official.domain.admission.dto.BatchDecisionResponseDTO;
 import club.boyuan.official.domain.admission.dto.InterviewResultResponseDTO;
-import club.boyuan.official.domain.interview.dto.SendNotificationsRequestDTO;
+import club.boyuan.official.domain.notification.dto.SendNotificationsRequestDTO;
 import club.boyuan.official.domain.admission.dto.PreAdmissionBatchRequestDTO;
 import club.boyuan.official.domain.admission.dto.PreAdmissionListResponseDTO;
 import club.boyuan.official.domain.admission.dto.PreAdmissionMutationResponseDTO;

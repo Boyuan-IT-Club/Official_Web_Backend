@@ -14,7 +14,7 @@ import club.boyuan.official.domain.interview.service.IInterviewSlotService;
 import club.boyuan.official.domain.recruitment.service.IRecruitmentCycleService;
 import club.boyuan.official.domain.resume.service.IResumeService;
 import club.boyuan.official.domain.interview.service.InterviewFineSlotTimeService;
-import club.boyuan.official.domain.interview.service.InterviewNotificationService;
+import club.boyuan.official.domain.notification.service.InterviewNotificationService;
 import club.boyuan.official.domain.interview.service.InterviewSlotInventoryService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;

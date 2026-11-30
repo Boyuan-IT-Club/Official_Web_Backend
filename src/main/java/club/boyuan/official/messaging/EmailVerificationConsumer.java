@@ -1,6 +1,6 @@
 package club.boyuan.official.messaging;
 
-import club.boyuan.official.infra.notification.mail.RecruitmentMails;
+import club.boyuan.official.domain.notification.mail.RecruitmentMails;
 import club.boyuan.official.infra.config.RabbitMQConfig;
 import club.boyuan.official.common.utils.MessageUtils;
 import lombok.RequiredArgsConstructor;

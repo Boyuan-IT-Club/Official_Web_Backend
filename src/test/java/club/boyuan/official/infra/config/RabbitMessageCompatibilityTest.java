@@ -2,7 +2,7 @@ package club.boyuan.official.infra.config;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import club.boyuan.official.infra.notification.InterviewNotificationType;
+import club.boyuan.official.domain.notification.InterviewNotificationType;
 import club.boyuan.official.messaging.InterviewNotificationMessage;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.charset.StandardCharsets;

@@ -1,8 +1,8 @@
 package club.boyuan.official.domain.resume.service.impl;
 
-import club.boyuan.official.infra.notification.InterviewNotificationEmailBuilder;
-import club.boyuan.official.infra.notification.InterviewNotificationType;
-import club.boyuan.official.infra.notification.mail.MailTemplate;
+import club.boyuan.official.domain.notification.InterviewNotificationEmailBuilder;
+import club.boyuan.official.domain.notification.InterviewNotificationType;
+import club.boyuan.official.domain.notification.mail.MailTemplate;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
