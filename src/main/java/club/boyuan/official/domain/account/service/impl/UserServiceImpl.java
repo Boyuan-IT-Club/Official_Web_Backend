@@ -1,8 +1,8 @@
-package club.boyuan.official.domain.user.service.impl;
+package club.boyuan.official.domain.account.service.impl;
 
 import club.boyuan.official.common.converter.UserConverter;
 import club.boyuan.official.common.dto.PageResultDTO;
-import club.boyuan.official.domain.user.dto.UserDTO;
+import club.boyuan.official.domain.account.dto.UserDTO;
 import club.boyuan.official.persistence.entity.Resume;
 import club.boyuan.official.persistence.entity.User;
 import club.boyuan.official.persistence.entity.EvaluationSubmission;
@@ -19,7 +19,7 @@ import club.boyuan.official.persistence.mapper.ResumeMapper;
 import club.boyuan.official.persistence.mapper.UserMapper;
 import club.boyuan.official.persistence.mapper.UserRoleMapper;
 import club.boyuan.official.persistence.mapper.RoleMapper;
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.domain.organization.service.DevMembershipLedger;
 import club.boyuan.official.common.utils.GitHubAccountUtil;
 import club.boyuan.official.common.utils.JwtTokenUtil;

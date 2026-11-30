@@ -7,7 +7,7 @@ import club.boyuan.official.persistence.entity.PreAdmissionDraft;
 import club.boyuan.official.persistence.mapper.DepartmentMapper;
 import club.boyuan.official.persistence.mapper.InterviewResultMapper;
 import club.boyuan.official.persistence.mapper.PreAdmissionDraftMapper;
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;

@@ -6,7 +6,7 @@ import club.boyuan.official.persistence.entity.ResumeFieldValue;
 import club.boyuan.official.persistence.entity.User;
 import club.boyuan.official.domain.resume.service.IResumeFieldDefinitionService;
 import club.boyuan.official.domain.resume.service.IResumeService;
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.domain.resume.service.ResumeDataService;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;

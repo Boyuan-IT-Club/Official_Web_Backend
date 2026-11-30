@@ -5,7 +5,7 @@ import club.boyuan.official.domain.system.dto.GlobalSearchResultDTO;
 import club.boyuan.official.common.exception.BusinessException;
 import club.boyuan.official.common.exception.BusinessExceptionEnum;
 import club.boyuan.official.domain.system.service.IGlobalSearchService;
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import lombok.AllArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

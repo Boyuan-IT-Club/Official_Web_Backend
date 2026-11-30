@@ -3,7 +3,7 @@ package club.boyuan.official.domain.resume.controller;
 import club.boyuan.official.common.dto.ResponseMessage;
 import club.boyuan.official.common.utils.SecurityUtil;
 import club.boyuan.official.domain.resume.service.IResumePhotoService;
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.infra.storage.CosFile;
 import club.boyuan.official.persistence.entity.User;
 import jakarta.servlet.http.HttpServletResponse;

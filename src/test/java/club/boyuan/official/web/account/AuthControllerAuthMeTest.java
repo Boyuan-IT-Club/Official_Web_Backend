@@ -1,13 +1,13 @@
-package club.boyuan.official.domain.user.controller;
+package club.boyuan.official.web.account;
 
 import club.boyuan.official.common.exception.BusinessException;
 import club.boyuan.official.common.exception.BusinessExceptionEnum;
 import club.boyuan.official.common.utils.JwtTokenUtil;
 import club.boyuan.official.common.utils.MessageUtils;
-import club.boyuan.official.domain.user.service.ILoginService;
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.ILoginService;
+import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.messaging.EmailVerificationProducer;
-import club.boyuan.official.domain.user.dto.AuthLoginDTO;
+import club.boyuan.official.domain.account.dto.AuthLoginDTO;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.ResponseEntity;
 
@@ -99,7 +99,7 @@ class AuthControllerAuthMeTest {
         when(userService.getUserByUsername("alice")).thenReturn(user);
 
         // loginService 返回 data 为 TokenVO(与 LoginServiceImpl 契约一致)
-        var tokenVO = new club.boyuan.official.domain.user.service.impl.LoginServiceImpl.TokenVO("tok");
+        var tokenVO = new club.boyuan.official.domain.account.service.impl.LoginServiceImpl.TokenVO("tok");
         club.boyuan.official.common.dto.ResponseMessage<Object> loginResp =
                 new club.boyuan.official.common.dto.ResponseMessage<>(200, "ok", tokenVO);
         when(jwtTokenUtil.extractRoleNames("tok")).thenReturn(List.of("申请人"));

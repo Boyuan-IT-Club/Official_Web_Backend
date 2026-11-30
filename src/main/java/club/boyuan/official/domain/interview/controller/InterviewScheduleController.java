@@ -4,7 +4,7 @@ import club.boyuan.official.domain.interview.dto.AutoAssignInterviewResponseDTO;
 import club.boyuan.official.common.dto.ResponseMessage;
 import club.boyuan.official.common.utils.SecurityUtil;
 import club.boyuan.official.domain.resume.service.IResumeService;
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.persistence.entity.Department;
 import club.boyuan.official.persistence.entity.InterviewSchedule;
 import club.boyuan.official.persistence.entity.InterviewSession;

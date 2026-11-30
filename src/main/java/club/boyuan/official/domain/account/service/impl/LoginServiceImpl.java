@@ -1,11 +1,11 @@
-package club.boyuan.official.domain.user.service.impl;
+package club.boyuan.official.domain.account.service.impl;
 
-import club.boyuan.official.domain.user.dto.LoginDTO;
+import club.boyuan.official.domain.account.dto.LoginDTO;
 import club.boyuan.official.common.dto.ResponseMessage;
 import club.boyuan.official.persistence.entity.User;
-import club.boyuan.official.domain.user.service.ILoginService;
-import club.boyuan.official.domain.user.service.IUserService;
-import club.boyuan.official.domain.user.service.IVerificationCodeService;
+import club.boyuan.official.domain.account.service.ILoginService;
+import club.boyuan.official.domain.account.service.IUserService;
+import club.boyuan.official.domain.account.service.IVerificationCodeService;
 import club.boyuan.official.domain.organization.service.PermissionService;
 import club.boyuan.official.domain.organization.service.RolePermissionService;
 import club.boyuan.official.domain.organization.service.UserRoleService;

@@ -1,6 +1,6 @@
 package club.boyuan.official.domain.interview.service;
 
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.persistence.entity.InterviewRescheduleRequest;
 import club.boyuan.official.persistence.entity.InterviewSchedule;
 import club.boyuan.official.persistence.entity.User;

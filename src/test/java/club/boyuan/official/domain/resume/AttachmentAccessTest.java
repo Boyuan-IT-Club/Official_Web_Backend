@@ -7,7 +7,7 @@ import club.boyuan.official.domain.resume.service.AttachmentAccess;
 import club.boyuan.official.domain.resume.service.CandidateMaterialScope;
 import club.boyuan.official.domain.resume.service.IResumeAttachmentService;
 import club.boyuan.official.domain.resume.service.IResumeService;
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.persistence.entity.Resume;
 import club.boyuan.official.persistence.entity.ResumeAttachment;
 import club.boyuan.official.persistence.entity.User;

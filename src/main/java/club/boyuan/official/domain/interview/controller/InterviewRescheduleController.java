@@ -3,7 +3,7 @@ package club.boyuan.official.domain.interview.controller;
 import club.boyuan.official.common.dto.ResponseMessage;
 import club.boyuan.official.common.utils.SecurityUtil;
 import club.boyuan.official.domain.resume.service.IResumeService;
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.persistence.entity.InterviewRescheduleRequest;
 import club.boyuan.official.persistence.entity.InterviewSchedule;
 import club.boyuan.official.persistence.entity.Resume;

@@ -17,7 +17,7 @@ import club.boyuan.official.common.exception.BusinessExceptionEnum;
 import club.boyuan.official.domain.organization.service.DepartmentService;
 import club.boyuan.official.persistence.mapper.ResumeMapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.domain.resume.service.IRecruitmentCycleService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

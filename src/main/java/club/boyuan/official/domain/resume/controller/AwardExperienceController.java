@@ -6,7 +6,7 @@ import club.boyuan.official.persistence.entity.User;
 import club.boyuan.official.common.exception.BusinessException;
 import club.boyuan.official.common.exception.BusinessExceptionEnum;
 import club.boyuan.official.domain.resume.service.IAwardExperienceService;
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.common.utils.SecurityUtil;
 import lombok.AllArgsConstructor;
 import org.slf4j.Logger;

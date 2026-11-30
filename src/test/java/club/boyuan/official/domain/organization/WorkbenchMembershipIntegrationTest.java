@@ -2,7 +2,7 @@ package club.boyuan.official.domain.organization;
 
 import club.boyuan.official.domain.organization.model.DevRole;
 
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.domain.organization.service.UserRoleService;
 import java.util.List;
 import java.util.UUID;

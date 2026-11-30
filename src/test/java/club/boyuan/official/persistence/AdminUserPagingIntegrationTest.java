@@ -1,7 +1,7 @@
 package club.boyuan.official.persistence;
 
 import club.boyuan.official.common.dto.PageResultDTO;
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.persistence.entity.User;
 import club.boyuan.official.persistence.mapper.UserMapper;
 import org.junit.jupiter.api.AfterEach;

@@ -15,7 +15,7 @@ import club.boyuan.official.common.exception.BusinessExceptionEnum;
 import club.boyuan.official.domain.resume.service.IResumeFieldDefinitionService;
 import club.boyuan.official.domain.resume.service.IResumeService;
 import club.boyuan.official.domain.resume.service.impl.ResumeServiceImpl;
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.common.utils.PdfExportUtil;
 import club.boyuan.official.common.utils.PermissionUtils;
 import club.boyuan.official.common.utils.SecurityUtil;

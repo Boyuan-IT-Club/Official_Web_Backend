@@ -1,11 +1,14 @@
-package club.boyuan.official.domain.user.controller;
+package club.boyuan.official.web.account;
+
+import club.boyuan.official.domain.account.dto.AuthLoginDTO;
+import club.boyuan.official.domain.account.dto.RegisterDTO;
+import club.boyuan.official.domain.account.dto.UserDTO;
 
 import club.boyuan.official.common.dto.*;
-import club.boyuan.official.domain.user.dto.*;
 import club.boyuan.official.persistence.entity.User;
-import club.boyuan.official.domain.user.service.ILoginService;
-import club.boyuan.official.domain.user.service.IUserService;
-import club.boyuan.official.domain.user.service.impl.LoginServiceImpl.TokenVO;
+import club.boyuan.official.domain.account.service.ILoginService;
+import club.boyuan.official.domain.account.service.IUserService;
+import club.boyuan.official.domain.account.service.impl.LoginServiceImpl.TokenVO;
 import club.boyuan.official.common.utils.JwtTokenUtil;
 import club.boyuan.official.messaging.EmailVerificationProducer;
 import club.boyuan.official.common.utils.MessageUtils;

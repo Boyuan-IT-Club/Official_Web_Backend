@@ -1,10 +1,11 @@
 package club.boyuan.official.domain.interview.service.impl;
 
+import club.boyuan.official.domain.account.service.IUserService;
+
 import club.boyuan.official.domain.interview.dto.AutoAssignInterviewResponseDTO;
 import club.boyuan.official.domain.interview.dto.SlotTimeDTO;
 import club.boyuan.official.persistence.entity.*;
 import club.boyuan.official.persistence.mapper.InterviewScheduleMapper;
-import club.boyuan.official.domain.user.service.*;
 import club.boyuan.official.domain.resume.service.*;
 import club.boyuan.official.domain.interview.service.*;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;

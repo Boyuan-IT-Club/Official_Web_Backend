@@ -1,6 +1,6 @@
 package club.boyuan.official.web.organization;
 
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.domain.organization.service.UserRoleService;
 import club.boyuan.official.persistence.entity.Role;
 import club.boyuan.official.persistence.entity.User;

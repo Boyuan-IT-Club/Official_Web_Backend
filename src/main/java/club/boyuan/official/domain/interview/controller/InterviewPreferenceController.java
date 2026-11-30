@@ -7,7 +7,7 @@ import club.boyuan.official.domain.interview.dto.InterviewTimeSlotDTO;
 import club.boyuan.official.domain.interview.dto.SubmitInterviewPreferenceRequestDTO;
 import club.boyuan.official.domain.interview.service.IInterviewPreferenceService;
 import club.boyuan.official.domain.interview.service.IInterviewTimeSlotService;
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.persistence.entity.InterviewTimeSlot;
 import club.boyuan.official.persistence.entity.User;
 import jakarta.validation.Valid;

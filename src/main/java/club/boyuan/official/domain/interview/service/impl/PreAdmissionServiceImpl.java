@@ -7,7 +7,7 @@ import club.boyuan.official.domain.interview.dto.PreAdmissionListResponseDTO;
 import club.boyuan.official.domain.interview.dto.PreAdmissionMutationResponseDTO;
 import club.boyuan.official.domain.interview.dto.PreAdmissionRemoveRequestDTO;
 import club.boyuan.official.domain.interview.service.PreAdmissionService;
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.persistence.entity.Department;
 import club.boyuan.official.persistence.entity.PreAdmissionDraft;
 import club.boyuan.official.persistence.entity.User;

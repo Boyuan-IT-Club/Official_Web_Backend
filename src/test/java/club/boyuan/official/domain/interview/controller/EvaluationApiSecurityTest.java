@@ -5,7 +5,7 @@ import club.boyuan.official.domain.interview.dto.SaveEvaluationDimensionsRequest
 import club.boyuan.official.domain.interview.service.IEvaluationBoardService;
 import club.boyuan.official.domain.interview.service.IEvaluationDimensionService;
 import club.boyuan.official.domain.interview.service.IInterviewEvaluationService;
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.persistence.entity.User;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

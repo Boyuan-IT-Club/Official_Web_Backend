@@ -14,7 +14,7 @@ import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Component;
 import org.springframework.beans.factory.annotation.Value;
 import java.util.regex.Pattern;
-import club.boyuan.official.domain.user.service.SmsService;
+import club.boyuan.official.domain.account.service.SmsService;
 
 /**
  * 消息发送工具类
