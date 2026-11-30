@@ -4,9 +4,6 @@ HTTP outside web: club.boyuan.official.domain.agent.controller.AgentEvaluationPr
 HTTP outside web: club.boyuan.official.domain.agent.controller.AgentKbAdminController
 HTTP outside web: club.boyuan.official.domain.agent.controller.AgentOrgMemoryProxyController
 HTTP outside web: club.boyuan.official.domain.agent.controller.AgentRetrospectiveProxyController
-HTTP outside web: club.boyuan.official.domain.evaluation.controller.EvaluationAdminController
-HTTP outside web: club.boyuan.official.domain.evaluation.controller.EvaluationIntakeController
-HTTP outside web: club.boyuan.official.domain.evaluation.controller.EvaluationUserController
 HTTP outside web: club.boyuan.official.domain.feedback.controller.FeedbackAdminController
 HTTP outside web: club.boyuan.official.domain.feedback.controller.FeedbackController
 HTTP outside web: club.boyuan.official.domain.interview.controller.InternalEvaluationController
@@ -25,7 +22,7 @@ HTTP outside web: club.boyuan.official.domain.profile.controller.ProfileControll
 HTTP outside web: club.boyuan.official.domain.system.controller.FileController
 HTTP outside web: club.boyuan.official.domain.system.controller.GlobalSearchController
 HTTP outside web: club.boyuan.official.domain.system.controller.HealthController
-Method <club.boyuan.official.persistence.mapper.EvaluationSubmissionMapper.selectCandidates(java.lang.Integer, java.lang.Integer, java.lang.Integer, java.lang.Integer, java.lang.String, java.lang.String, int, int)> has generic return type <java.util.List<club.boyuan.official.domain.evaluation.dto.CandidateRow>> with type argument depending on <club.boyuan.official.domain.evaluation.dto.CandidateRow>
+Method <club.boyuan.official.persistence.mapper.EvaluationSubmissionMapper.selectCandidates(java.lang.Integer, java.lang.Integer, java.lang.Integer, java.lang.Integer, java.lang.String, java.lang.String, int, int)> has generic return type <java.util.List<club.boyuan.official.domain.assessment.dto.CandidateRow>> with type argument depending on <club.boyuan.official.domain.assessment.dto.CandidateRow>
 Method <club.boyuan.official.persistence.mapper.FeedbackMapper.selectAdminPage(java.lang.String, java.lang.Integer, int, int)> has generic return type <java.util.List<club.boyuan.official.domain.feedback.dto.FeedbackAdminView>> with type argument depending on <club.boyuan.official.domain.feedback.dto.FeedbackAdminView>
 club.boyuan.official.domain.interview.controller.InterviewEvaluationController uses club.boyuan.official.persistence.mapper.EvaluationScopeMapper
 club.boyuan.official.domain.interview.controller.InterviewRescheduleController uses club.boyuan.official.persistence.mapper.InterviewRescheduleRequestMapper

@@ -1,6 +1,6 @@
 package club.boyuan.official.persistence.mapper;
 
-import club.boyuan.official.domain.evaluation.dto.CandidateRow;
+import club.boyuan.official.domain.assessment.dto.CandidateRow;
 import club.boyuan.official.persistence.entity.EvaluationSubmission;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
