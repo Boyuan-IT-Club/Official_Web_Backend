@@ -1,4 +1,7 @@
-package club.boyuan.official.domain.agent.controller;
+package club.boyuan.official.domain.agent.question;
+
+import club.boyuan.official.domain.interview.service.EvaluationQuestionAccess;
+import club.boyuan.official.web.agent.AgentEvaluationProxyController;
 
 import club.boyuan.official.common.exception.BusinessException;
 import club.boyuan.official.integration.agent.AgentAdminClient;
@@ -22,8 +25,9 @@ class EvaluationQuestionScopeTest {
     private final StringRedisTemplate redis = mock(StringRedisTemplate.class);
     private final AgentAdminClient agent = mock(AgentAdminClient.class);
     private final ObjectMapper json = new ObjectMapper();
-    private final EvaluationQuestionScope scope = new EvaluationQuestionScope(db, redis, json);
-    private final AgentEvaluationProxyController api = new AgentEvaluationProxyController(agent, json, scope);
+    private final EvaluationQuestionAccess access = new EvaluationQuestionAccess(db);
+    private final EvaluationQuestionScope scope = new EvaluationQuestionScope(access, redis, json);
+    private final AgentEvaluationProxyController api = new AgentEvaluationProxyController(agent, json, scope, access);
 
     EvaluationQuestionScopeTest() {
         SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken("examiner", null, List.of()));
@@ -39,6 +43,25 @@ class EvaluationQuestionScopeTest {
         assertThrows(AccessDeniedException.class, () -> api.pick("test", Map.of(
                 "resume_id",11, "cycle_id",2,"schedule_id",9,"questions", List.of(Map.of("ref_id","q1")))));
         verifyNoInteractions(agent,redis);
+    }
+
+    @Test
+    void verifiedQuestionBankUsesOneCandidateKeyAndRequiresRefreshAfterExpiry() {
+        @SuppressWarnings("unchecked") ValueOperations<String, String> ops = mock(ValueOperations.class);
+        when(redis.opsForValue()).thenReturn(ops);
+        String key = "official:qbank:verified:2:11";
+        String entries = "[{\"ref_id\":\"q1\"}]";
+        var reply = org.springframework.http.ResponseEntity.ok(
+                "{\"cycle_id\":2,\"resume_id\":11,\"pickable\":" + entries + "}");
+        scope.remember(2, 11, reply);
+        verify(ops).set(key, entries, java.time.Duration.ofMinutes(30));
+        verifyNoMoreInteractions(ops);
+        when(db.candidate(7, 11, 2, 9, null, true)).thenReturn(true);
+        when(ops.get(key)).thenReturn(null);
+        var pick = Map.<String, Object>of("resume_id", 11, "cycle_id", 2, "schedule_id", 9,
+                "questions", List.of(Map.of("ref_id", "q1")));
+        assertThrows(BusinessException.class, () -> api.pick("test", pick));
+        verifyNoInteractions(agent);
     }
 
     @Test void picksUseReferencesFromThisCandidateAndCurrentWritableBoard() {

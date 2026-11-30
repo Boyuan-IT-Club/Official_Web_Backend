@@ -1,4 +1,7 @@
-package club.boyuan.official.domain.agent.controller;
+package club.boyuan.official.web.agent;
+
+import club.boyuan.official.domain.interview.service.EvaluationQuestionAccess;
+import club.boyuan.official.domain.agent.question.EvaluationQuestionScope;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -55,7 +58,7 @@ class AgentProxyRoutingTest {
                     new AgentRetrospectiveProxyController(client, objectMapper),
                     new AgentOrgMemoryProxyController(client, objectMapper),
                     new AgentKbAdminController(client, objectMapper),
-                    new AgentEvaluationProxyController(client, objectMapper, org.mockito.Mockito.mock(EvaluationQuestionScope.class)))
+                    new AgentEvaluationProxyController(client, objectMapper, org.mockito.Mockito.mock(EvaluationQuestionScope.class), org.mockito.Mockito.mock(EvaluationQuestionAccess.class)))
             .setMessageConverters(new MappingJackson2HttpMessageConverter(objectMapper))
             .setControllerAdvice(new GlobalExceptionHandler())
             .build();

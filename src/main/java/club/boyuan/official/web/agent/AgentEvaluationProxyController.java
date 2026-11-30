@@ -1,4 +1,7 @@
-package club.boyuan.official.domain.agent.controller;
+package club.boyuan.official.web.agent;
+
+import club.boyuan.official.domain.interview.service.EvaluationQuestionAccess;
+import club.boyuan.official.domain.agent.question.EvaluationQuestionScope;
 
 import java.util.Map;
 
@@ -44,9 +47,12 @@ public class AgentEvaluationProxyController {
     private final ObjectMapper objectMapper;
 
     private final EvaluationQuestionScope questionScope;
+    private final EvaluationQuestionAccess questionAccess;
 
-    public AgentEvaluationProxyController(AgentAdminClient agentAdminClient, ObjectMapper objectMapper, EvaluationQuestionScope questionScope) {
+    public AgentEvaluationProxyController(AgentAdminClient agentAdminClient, ObjectMapper objectMapper,
+                                          EvaluationQuestionScope questionScope, EvaluationQuestionAccess questionAccess) {
         this.questionScope = questionScope;
+        this.questionAccess = questionAccess;
         this.agentAdminClient = agentAdminClient;
         this.objectMapper = objectMapper;
     }
@@ -87,7 +93,7 @@ public class AgentEvaluationProxyController {
             @RequestHeader("Authorization") String authorization,
             @RequestParam("resumeId") long resumeId,
             @RequestParam("cycleId") int cycleId) {
-        questionScope.require(resumeId, cycleId, null, false);
+        questionAccess.require(resumeId, cycleId, null, false);
         return wrap(agentAdminClient.getEvaluationScorecard(authorization, resumeId, cycleId));
     }
 
@@ -116,7 +122,7 @@ public class AgentEvaluationProxyController {
             @RequestHeader("Authorization") String authorization,
             @RequestParam("resumeId") long resumeId,
             @RequestParam("cycleId") int cycleId) {
-        questionScope.require(resumeId, cycleId, null, false);
+        questionAccess.require(resumeId, cycleId, null, false);
         var upstream = agentAdminClient.getEvaluationQbank(authorization, resumeId, cycleId);
         questionScope.remember(cycleId, resumeId, upstream);
         return wrap(upstream);

@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.agent.controller;
+package club.boyuan.official.web.agent;
 
 import java.util.Map;
 

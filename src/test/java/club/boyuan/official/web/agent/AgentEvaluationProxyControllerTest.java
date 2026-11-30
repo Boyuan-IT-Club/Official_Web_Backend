@@ -1,4 +1,7 @@
-package club.boyuan.official.domain.agent.controller;
+package club.boyuan.official.web.agent;
+
+import club.boyuan.official.domain.interview.service.EvaluationQuestionAccess;
+import club.boyuan.official.domain.agent.question.EvaluationQuestionScope;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
@@ -27,7 +30,7 @@ class AgentEvaluationProxyControllerTest {
     private final AgentAdminClient client = mock(AgentAdminClient.class);
     private final ObjectMapper objectMapper = new ObjectMapper();
     private final AgentEvaluationProxyController controller =
-            new AgentEvaluationProxyController(client, objectMapper, org.mockito.Mockito.mock(EvaluationQuestionScope.class));
+            new AgentEvaluationProxyController(client, objectMapper, org.mockito.Mockito.mock(EvaluationQuestionScope.class), org.mockito.Mockito.mock(EvaluationQuestionAccess.class));
 
     private static ResponseEntity<String> upstream(HttpStatus status, String body) {
         return ResponseEntity.status(status).body(body);

@@ -1,14 +1,12 @@
-package club.boyuan.official.domain.agent.controller;
+package club.boyuan.official.domain.agent.question;
 
-import club.boyuan.official.common.utils.SecurityUtil;
-import club.boyuan.official.persistence.mapper.EvaluationScopeMapper;
+import club.boyuan.official.domain.interview.service.EvaluationQuestionAccess;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Component;
 import club.boyuan.official.common.exception.BusinessException;
 import club.boyuan.official.common.exception.BusinessExceptionEnum;
@@ -22,21 +20,9 @@ import java.util.Map;
 @Component
 @RequiredArgsConstructor
 public class EvaluationQuestionScope {
-    private final EvaluationScopeMapper scope;
+    private final EvaluationQuestionAccess access;
     private final StringRedisTemplate redis;
     private final ObjectMapper json;
-
-    public void require(long resumeId, int cycleId, Integer scheduleId, boolean write) {
-        String username = SecurityUtil.getCurrentUsername();
-        if (resumeId < 1 || resumeId > Integer.MAX_VALUE || cycleId < 1)
-            throw new AccessDeniedException("候选人无效");
-        boolean auditor = scope.boardGrants(username).contains("resume:audit");
-        if (auditor && !write && scheduleId == null) return;
-        boolean permitted = auditor
-                ? scope.matchesSchedule((int) resumeId, cycleId, scheduleId, write)
-                : scope.candidate(scope.viewerId(username), (int) resumeId, cycleId, scheduleId, null, write);
-        if (!permitted) throw new AccessDeniedException("候选人超出当前账号的评价范围");
-    }
 
     private String key(int cycle, long resume) {
         return "official:qbank:verified:" + cycle + ":" + resume;
@@ -60,7 +46,7 @@ public class EvaluationQuestionScope {
         JsonNode pick = json.valueToTree(body);
         int resume = id(pick.get("resume_id")), cycle = id(pick.get("cycle_id"));
         Integer schedule = pick.hasNonNull("schedule_id") ? id(pick.get("schedule_id")) : null;
-        require(resume, cycle, schedule, true);
+        access.require(resume, cycle, schedule, true);
         String cached = redis.opsForValue().get(key(cycle, resume));
         if (cached == null) throw new BusinessException(BusinessExceptionEnum.RESOURCE_CONFLICT, "请刷新该候选人的题库");
         JsonNode entries;
