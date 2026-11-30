@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.workbench;
+package club.boyuan.official.domain.organization.model;
 
 /** 研发工作台在官网侧的固定角色与权限代码。按 role_code 查找，不写死角色 ID。 */
 public final class DevRole {

@@ -1,7 +1,7 @@
 package club.boyuan.official.domain.user.service.impl;
 
 import club.boyuan.official.common.converter.UserConverter;
-import club.boyuan.official.domain.workbench.DevMembershipLedger;
+import club.boyuan.official.domain.organization.service.DevMembershipLedger;
 import club.boyuan.official.common.utils.JwtTokenUtil;
 import club.boyuan.official.domain.user.dto.UserDTO;
 import club.boyuan.official.persistence.entity.EvaluationSubmission;

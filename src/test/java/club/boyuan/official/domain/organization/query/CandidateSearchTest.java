@@ -1,9 +1,12 @@
-package club.boyuan.official.domain.workbench;
+package club.boyuan.official.domain.organization.query;
+
+import club.boyuan.official.domain.organization.error.WorkbenchMembershipException.Reason;
+
+import club.boyuan.official.domain.organization.error.WorkbenchMembershipException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.http.HttpStatus;
 
 class CandidateSearchTest {
     @Test
@@ -31,6 +34,6 @@ class CandidateSearchTest {
     @Test
     void rejectsAnOverlongQuery() {
         var error = assertThrows(WorkbenchMembershipException.class, () -> CandidateSearch.parse("啊".repeat(51), 1, 20));
-        assertEquals(HttpStatus.BAD_REQUEST, error.status());
+        assertEquals(Reason.INVALID_INPUT, error.reason());
     }
 }

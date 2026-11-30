@@ -1,4 +1,8 @@
-package club.boyuan.official.domain.workbench;
+package club.boyuan.official.domain.organization.query;
+
+import club.boyuan.official.domain.organization.error.WorkbenchMembershipException.Reason;
+
+import club.boyuan.official.domain.organization.error.WorkbenchMembershipException;
 
 /** 候选搜索的入参。空字符串表示不查全站。 */
 public final class CandidateSearch {
@@ -10,7 +14,7 @@ public final class CandidateSearch {
         String text = raw == null ? "" : raw.trim();
         if (text.codePointCount(0, text.length()) > 50) {
             throw new WorkbenchMembershipException(
-                org.springframework.http.HttpStatus.BAD_REQUEST, "搜索词过长");
+                Reason.INVALID_INPUT, "搜索词过长");
         }
         int resolvedPage = page < 1 ? 1 : page;
         int resolvedSize = size < 1 ? 20 : Math.min(size, 50);

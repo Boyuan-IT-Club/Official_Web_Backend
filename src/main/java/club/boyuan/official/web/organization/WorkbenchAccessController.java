@@ -1,7 +1,10 @@
-package club.boyuan.official.domain.workbench;
+package club.boyuan.official.web.organization;
+
+import club.boyuan.official.domain.organization.error.WorkbenchMembershipException;
+import club.boyuan.official.domain.organization.service.WorkbenchMembershipService;
 
 import club.boyuan.official.common.dto.ResponseMessage;
-import org.springframework.http.HttpStatus;
+import club.boyuan.official.domain.organization.error.WorkbenchMembershipException.Reason;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -45,14 +48,14 @@ public class WorkbenchAccessController {
 
     private static int parse(String userId) {
         if (userId == null || !userId.matches("[1-9]\\d{0,9}")) {
-            throw new WorkbenchMembershipException(HttpStatus.NOT_FOUND, "目标账号不存在");
+            throw new WorkbenchMembershipException(Reason.ACCOUNT_MISSING, "目标账号不存在");
         }
         try {
             long value = Long.parseLong(userId);
             if (value > Integer.MAX_VALUE) throw new NumberFormatException();
             return (int) value;
         } catch (NumberFormatException e) {
-            throw new WorkbenchMembershipException(HttpStatus.NOT_FOUND, "目标账号不存在");
+            throw new WorkbenchMembershipException(Reason.ACCOUNT_MISSING, "目标账号不存在");
         }
     }
 }

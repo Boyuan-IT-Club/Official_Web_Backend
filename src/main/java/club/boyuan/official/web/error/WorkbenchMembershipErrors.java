@@ -1,4 +1,8 @@
-package club.boyuan.official.domain.workbench;
+package club.boyuan.official.web.error;
+
+import club.boyuan.official.domain.organization.error.WorkbenchMembershipException;
+import club.boyuan.official.web.organization.WorkbenchAccessController;
+import club.boyuan.official.web.organization.WorkbenchDirectoryController;
 
 import club.boyuan.official.common.dto.ResponseMessage;
 import org.slf4j.Logger;
@@ -19,7 +23,15 @@ class WorkbenchMembershipErrors {
 
     @ExceptionHandler(WorkbenchMembershipException.class)
     ResponseEntity<ResponseMessage<Void>> fail(WorkbenchMembershipException error) {
-        return ResponseEntity.status(error.status()).body(ResponseMessage.error(error.status().value(), error.getMessage()));
+        HttpStatus status = switch (error.reason()) {
+            case INVALID_INPUT -> HttpStatus.BAD_REQUEST;
+            case LOGIN_EXPIRED -> HttpStatus.UNAUTHORIZED;
+            case MANAGER_REQUIRED -> HttpStatus.FORBIDDEN;
+            case ACCOUNT_MISSING -> HttpStatus.NOT_FOUND;
+            case ACCOUNT_DISABLED -> HttpStatus.CONFLICT;
+            case ROLE_UNAVAILABLE -> HttpStatus.SERVICE_UNAVAILABLE;
+        };
+        return ResponseEntity.status(status).body(ResponseMessage.error(status.value(), error.getMessage()));
     }
 
     @ExceptionHandler({CannotCreateTransactionException.class, TransientDataAccessException.class, DataAccessResourceFailureException.class})
