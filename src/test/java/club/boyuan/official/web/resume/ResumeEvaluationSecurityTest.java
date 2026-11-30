@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.resume.controller;
+package club.boyuan.official.web.resume;
 
 import club.boyuan.official.common.exception.BusinessException;
 import club.boyuan.official.domain.resume.dto.ResumeDTO;

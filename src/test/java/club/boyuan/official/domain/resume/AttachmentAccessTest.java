@@ -2,7 +2,7 @@ package club.boyuan.official.domain.resume;
 
 import club.boyuan.official.common.exception.BusinessException;
 import club.boyuan.official.common.exception.BusinessExceptionEnum;
-import club.boyuan.official.domain.resume.controller.ResumeAttachmentController;
+import club.boyuan.official.web.resume.ResumeAttachmentController;
 import club.boyuan.official.domain.resume.service.AttachmentAccess;
 import club.boyuan.official.domain.resume.service.CandidateMaterialScope;
 import club.boyuan.official.domain.resume.service.IResumeAttachmentService;

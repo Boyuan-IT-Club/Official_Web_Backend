@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.resume.controller;
+package club.boyuan.official.web.resume;
 
 import java.util.Map;
 import club.boyuan.official.common.dto.PageResultDTO;
