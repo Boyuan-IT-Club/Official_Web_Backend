@@ -1,7 +1,5 @@
-package club.boyuan.official.infra.config;
+package club.boyuan.official.web.ratelimit;
 
-import club.boyuan.official.infra.ratelimit.IdentityRateLimitRuleConfig;
-import club.boyuan.official.infra.ratelimit.RateLimitRuleConfig;
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;

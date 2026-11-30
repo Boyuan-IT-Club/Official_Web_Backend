@@ -1,14 +1,13 @@
-package club.boyuan.official.infra.ratelimit;
+package club.boyuan.official.web.ratelimit;
 
 import club.boyuan.official.common.exception.RateLimitExceededException;
 import club.boyuan.official.common.dto.ResponseMessage;
 import club.boyuan.official.common.exception.GlobalExceptionHandler;
-import club.boyuan.official.infra.config.RateLimitProperties;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
+import club.boyuan.official.integration.redis.ratelimit.RedisRateLimitCounter;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
@@ -46,15 +45,16 @@ class IdentityRateLimitTest {
     @Mock
     private RateLimitProperties rateLimitProperties;
 
-    @InjectMocks
-    private RateLimitService rateLimitService;
+    private IdentityRateLimiter identityRateLimiter;
 
     private final GlobalExceptionHandler exceptionHandler = new GlobalExceptionHandler();
 
     @BeforeEach
     void setUp() {
         // init() 平时由 @PostConstruct 调，这里手动准备脚本对象
-        ReflectionTestUtils.invokeMethod(rateLimitService, "init");
+        var counter = new RedisRateLimitCounter(stringRedisTemplate);
+        ReflectionTestUtils.invokeMethod(counter, "init");
+        identityRateLimiter = new IdentityRateLimiter(rateLimitProperties, counter);
         when(rateLimitProperties.isEnabled()).thenReturn(true);
     }
 
@@ -70,7 +70,7 @@ class IdentityRateLimitTest {
     void missingRulePasses() {
         when(rateLimitProperties.getIdentityRules()).thenReturn(java.util.Map.of());
         assertDoesNotThrow(() ->
-                rateLimitService.acquireIdentityOrThrow("auth-register-email", "email:a@stu.ecnu.edu.cn"));
+                identityRateLimiter.acquireIdentityOrThrow("auth-register-email", "email:a@stu.ecnu.edu.cn"));
     }
 
     @Test
@@ -78,7 +78,7 @@ class IdentityRateLimitTest {
     void disabledPasses() {
         when(rateLimitProperties.isEnabled()).thenReturn(false);
         assertDoesNotThrow(() ->
-                rateLimitService.acquireIdentityOrThrow("auth-register-email", "email:a@stu.ecnu.edu.cn"));
+                identityRateLimiter.acquireIdentityOrThrow("auth-register-email", "email:a@stu.ecnu.edu.cn"));
     }
 
     @Test
@@ -88,7 +88,7 @@ class IdentityRateLimitTest {
         when(stringRedisTemplate.execute(any(RedisScript.class), any(List.class), anyString(), anyString(), anyString()))
                 .thenReturn(1L);
         assertDoesNotThrow(() ->
-                rateLimitService.acquireIdentityOrThrow("auth-register-email", "email:a@stu.ecnu.edu.cn"));
+                identityRateLimiter.acquireIdentityOrThrow("auth-register-email", "email:a@stu.ecnu.edu.cn"));
     }
 
     @Test
@@ -99,7 +99,7 @@ class IdentityRateLimitTest {
                 .thenReturn(0L);
 
         RateLimitExceededException ex = assertThrows(RateLimitExceededException.class, () ->
-                rateLimitService.acquireIdentityOrThrow("auth-register-email", "email:a@stu.ecnu.edu.cn"));
+                identityRateLimiter.acquireIdentityOrThrow("auth-register-email", "email:a@stu.ecnu.edu.cn"));
 
         assertEquals(3600, ex.getRetryAfterSeconds(), "Retry-After 应当等于窗口长度");
         assertEquals(HttpStatus.TOO_MANY_REQUESTS, ex.getHttpStatus(), "限流必须是 429，不能被压成 400");

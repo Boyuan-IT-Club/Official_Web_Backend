@@ -1,6 +1,7 @@
-package club.boyuan.official.infra.ratelimit;
+package club.boyuan.official.web.ratelimit;
 
-import club.boyuan.official.infra.config.RateLimitProperties;
+import club.boyuan.official.integration.ratelimit.RateLimitCounter;
+
 import club.boyuan.official.common.exception.RateLimitExceededException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -22,7 +23,7 @@ import org.springframework.web.servlet.HandlerInterceptor;
 public class RateLimitInterceptor implements HandlerInterceptor {
 
     private final RateLimitProperties rateLimitProperties;
-    private final RateLimitService rateLimitService;
+    private final RateLimitCounter counter;
     private final AntPathMatcher pathMatcher = new AntPathMatcher();
 
     @Override
@@ -43,7 +44,7 @@ public class RateLimitInterceptor implements HandlerInterceptor {
             }
 
             String identity = resolveIdentity(request, rule.getKeyType());
-            boolean allowed = rateLimitService.tryAcquire(
+            boolean allowed = counter.tryAcquire(
                     rule.getName(),
                     identity,
                     rule.getLimit(),

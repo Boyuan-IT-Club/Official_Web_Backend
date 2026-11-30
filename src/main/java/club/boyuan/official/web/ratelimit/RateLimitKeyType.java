@@ -1,4 +1,4 @@
-package club.boyuan.official.infra.ratelimit;
+package club.boyuan.official.web.ratelimit;
 
 /**
  * 限流维度:按 IP、按登录用户、按 TCP 对端地址。

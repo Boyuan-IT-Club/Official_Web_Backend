@@ -1,4 +1,4 @@
-package club.boyuan.official.infra.ratelimit;
+package club.boyuan.official.web.ratelimit;
 
 import lombok.Data;
 
