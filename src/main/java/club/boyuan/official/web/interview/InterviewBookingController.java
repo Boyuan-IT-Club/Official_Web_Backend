@@ -15,8 +15,8 @@ import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 import club.boyuan.official.infra.seckill.InterviewBookingRequestStatusCache;
-import club.boyuan.official.infra.sse.AsyncTaskChannel;
-import club.boyuan.official.infra.sse.AsyncTaskSseHub;
+import club.boyuan.official.integration.task.AsyncTaskChannel;
+import club.boyuan.official.web.sse.AsyncTaskSseHub;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 

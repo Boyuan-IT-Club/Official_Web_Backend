@@ -19,8 +19,8 @@ import club.boyuan.official.messaging.outbox.MessageOutboxService;
 import club.boyuan.official.messaging.outbox.OutboxAggregateType;
 import club.boyuan.official.messaging.outbox.OutboxEventType;
 import club.boyuan.official.domain.recruitment.service.InterviewFeishuImportService;
-import club.boyuan.official.infra.sse.AsyncTaskChannel;
-import club.boyuan.official.infra.sse.AsyncTaskSseHub;
+import club.boyuan.official.integration.task.AsyncTaskChannel;
+import club.boyuan.official.integration.task.TaskEvents;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -45,7 +45,7 @@ public class InterviewFeishuImportServiceImpl implements InterviewFeishuImportSe
     private final FeishuImportExecutor feishuImportExecutor;
     private final InterviewResultImport interviewResultImport;
     private final MessageOutboxService messageOutboxService;
-    private final AsyncTaskSseHub asyncTaskSseHub;
+    private final TaskEvents taskEvents;
 
     /** 同步部分：写 Redis + 发 MQ；耗时导入在消费者里异步跑。 */
     @Override
@@ -147,7 +147,7 @@ public class InterviewFeishuImportServiceImpl implements InterviewFeishuImportSe
     }
 
     private void publishFeishuSse(Long taskId, FeishuSyncTaskStatusDTO dto, boolean terminal) {
-        asyncTaskSseHub.publish(AsyncTaskChannel.FEISHU, String.valueOf(taskId), dto, terminal);
+        taskEvents.publish(AsyncTaskChannel.FEISHU, String.valueOf(taskId), dto, terminal);
     }
 
     @Override

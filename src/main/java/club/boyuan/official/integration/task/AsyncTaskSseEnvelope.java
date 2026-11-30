@@ -1,4 +1,4 @@
-package club.boyuan.official.infra.sse;
+package club.boyuan.official.integration.task;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

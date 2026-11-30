@@ -23,8 +23,8 @@ import club.boyuan.official.messaging.outbox.OutboxEventType;
 import club.boyuan.official.infra.seckill.*;
 import club.boyuan.official.domain.resume.service.*;
 import club.boyuan.official.domain.interview.service.*;
-import club.boyuan.official.infra.sse.AsyncTaskChannel;
-import club.boyuan.official.infra.sse.AsyncTaskSseHub;
+import club.boyuan.official.integration.task.AsyncTaskChannel;
+import club.boyuan.official.integration.task.TaskEvents;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -53,7 +53,7 @@ public class InterviewBookingSeckillServiceImpl implements InterviewBookingSecki
     private final InterviewBookingLuaInventoryService luaInventoryService;
     private final InterviewSlotInventoryService slotInventoryService;
     private final MessageOutboxService messageOutboxService;
-    private final AsyncTaskSseHub asyncTaskSseHub;
+    private final TaskEvents taskEvents;
     private final IResumeService resumeService;
     private final IRecruitmentCycleService recruitmentCycleService;
     private final IInterviewSlotService interviewSlotService;
@@ -223,7 +223,7 @@ public class InterviewBookingSeckillServiceImpl implements InterviewBookingSecki
     }
 
     private void publishBookingSse(String requestId, InterviewBookingAsyncResultDTO dto, boolean terminal) {
-        asyncTaskSseHub.publish(AsyncTaskChannel.BOOKING, requestId, dto, terminal);
+        taskEvents.publish(AsyncTaskChannel.BOOKING, requestId, dto, terminal);
     }
 
     private InterviewBookingAsyncResultDTO buildAsyncResultFromCache(
