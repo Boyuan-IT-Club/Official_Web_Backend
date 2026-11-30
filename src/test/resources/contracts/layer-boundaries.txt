@@ -3,8 +3,6 @@ HTTP outside web: club.boyuan.official.domain.agent.controller.AgentEvaluationPr
 HTTP outside web: club.boyuan.official.domain.agent.controller.AgentKbAdminController
 HTTP outside web: club.boyuan.official.domain.agent.controller.AgentOrgMemoryProxyController
 HTTP outside web: club.boyuan.official.domain.agent.controller.AgentRetrospectiveProxyController
-HTTP outside web: club.boyuan.official.domain.feedback.controller.FeedbackAdminController
-HTTP outside web: club.boyuan.official.domain.feedback.controller.FeedbackController
 HTTP outside web: club.boyuan.official.domain.system.controller.FileController
 HTTP outside web: club.boyuan.official.domain.system.controller.GlobalSearchController
 HTTP outside web: club.boyuan.official.domain.system.controller.HealthController

@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.feedback.controller;
+package club.boyuan.official.web.feedback;
 
 import club.boyuan.official.common.dto.PageResultDTO;
 import club.boyuan.official.common.dto.ResponseMessage;
