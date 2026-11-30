@@ -1,4 +1,6 @@
-package club.boyuan.official.messaging;
+package club.boyuan.official.domain.account.messaging;
+
+import club.boyuan.official.messaging.EmailVerificationMessage;
 
 import club.boyuan.official.domain.notification.mail.RecruitmentMails;
 import club.boyuan.official.infra.config.RabbitMQConfig;
