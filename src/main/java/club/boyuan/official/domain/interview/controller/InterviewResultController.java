@@ -1,5 +1,7 @@
 package club.boyuan.official.domain.interview.controller;
 
+import club.boyuan.official.web.interview.SessionAssignmentController;
+
 
 import java.util.Map;
 import club.boyuan.official.common.dto.*;

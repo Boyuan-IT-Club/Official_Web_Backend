@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.interview.controller;
+package club.boyuan.official.web.interview;
 
 import club.boyuan.official.persistence.entity.InterviewRescheduleRequest;
 import club.boyuan.official.persistence.entity.InterviewSchedule;
