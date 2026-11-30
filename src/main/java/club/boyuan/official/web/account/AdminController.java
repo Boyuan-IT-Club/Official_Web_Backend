@@ -7,7 +7,7 @@ import club.boyuan.official.domain.account.dto.UserDTO;
 import club.boyuan.official.persistence.entity.User;
 import club.boyuan.official.common.exception.BusinessExceptionEnum;
 import club.boyuan.official.domain.account.service.IUserService;
-import club.boyuan.official.infra.storage.CosStorageService;
+import club.boyuan.official.integration.storage.CosStorageService;
 import club.boyuan.official.common.utils.RedisUtil;
 import club.boyuan.official.common.utils.SecurityUtil;
 import lombok.AllArgsConstructor;

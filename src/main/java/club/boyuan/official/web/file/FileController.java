@@ -1,7 +1,7 @@
-package club.boyuan.official.domain.system.controller;
+package club.boyuan.official.web.file;
 
-import club.boyuan.official.infra.storage.CosFile;
-import club.boyuan.official.infra.storage.CosStorageService;
+import club.boyuan.official.integration.storage.CosFile;
+import club.boyuan.official.integration.storage.CosStorageService;
 import com.qcloud.cos.exception.CosServiceException;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;

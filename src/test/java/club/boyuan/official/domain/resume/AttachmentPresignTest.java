@@ -1,7 +1,7 @@
 package club.boyuan.official.domain.resume;
 
 import club.boyuan.official.domain.resume.service.impl.ResumeAttachmentServiceImpl;
-import club.boyuan.official.infra.storage.CosStorageService;
+import club.boyuan.official.integration.storage.CosStorageService;
 import club.boyuan.official.persistence.entity.ResumeAttachment;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;

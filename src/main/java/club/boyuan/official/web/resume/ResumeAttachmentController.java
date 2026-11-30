@@ -9,7 +9,7 @@ import club.boyuan.official.domain.resume.service.CandidateMaterialScope;
 import club.boyuan.official.domain.resume.service.IResumeAttachmentService;
 import club.boyuan.official.domain.resume.service.IResumeService;
 import club.boyuan.official.domain.account.service.IUserService;
-import club.boyuan.official.infra.storage.CosFile;
+import club.boyuan.official.integration.storage.CosFile;
 import club.boyuan.official.common.utils.SecurityUtil;
 import club.boyuan.official.persistence.entity.Resume;
 import club.boyuan.official.persistence.entity.ResumeAttachment;

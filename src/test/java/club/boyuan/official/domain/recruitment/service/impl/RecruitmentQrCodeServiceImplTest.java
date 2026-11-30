@@ -1,7 +1,7 @@
 package club.boyuan.official.domain.recruitment.service.impl;
 
 import club.boyuan.official.common.exception.BusinessException;
-import club.boyuan.official.infra.storage.CosStorageService;
+import club.boyuan.official.integration.storage.CosStorageService;
 import club.boyuan.official.persistence.entity.RecruitmentQrCode;
 import club.boyuan.official.persistence.mapper.RecruitmentQrCodeMapper;
 import com.baomidou.mybatisplus.core.conditions.Wrapper;

@@ -239,7 +239,7 @@ class AttachmentAccessTest {
     void rangeRequestsCheckCurrentGrantsBeforeReadingBytes() throws Exception {
         loginAs(INTERVIEWER_OF_OWNER, "interview:evaluate");
         byte[] bytes = "abcdef".getBytes(java.nio.charset.StandardCharsets.UTF_8);
-        when(attachmentService.open(any())).thenReturn(new club.boyuan.official.infra.storage.CosFile(
+        when(attachmentService.open(any())).thenReturn(new club.boyuan.official.integration.storage.CosFile(
                 new java.io.ByteArrayInputStream(bytes), "application/pdf", bytes.length));
         var response = new MockHttpServletResponse();
         controller.content(121, true, "bytes=2-4", response);
