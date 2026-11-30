@@ -1,7 +1,7 @@
-package club.boyuan.official.domain.system.service;
+package club.boyuan.official.domain.search.service;
 
-import club.boyuan.official.domain.system.dto.GlobalSearchDTO;
-import club.boyuan.official.domain.system.dto.GlobalSearchResultDTO;
+import club.boyuan.official.domain.search.dto.GlobalSearchDTO;
+import club.boyuan.official.domain.search.dto.GlobalSearchResultDTO;
 
 /**
  * 全局搜索服务接口
