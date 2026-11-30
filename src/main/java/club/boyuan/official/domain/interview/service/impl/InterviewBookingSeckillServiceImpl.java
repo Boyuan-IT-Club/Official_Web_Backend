@@ -1,5 +1,7 @@
 package club.boyuan.official.domain.interview.service.impl;
 
+import club.boyuan.official.domain.account.service.IUserService;
+
 import club.boyuan.official.infra.config.InterviewBookingSeckillProperties;
 import club.boyuan.official.domain.interview.dto.CreateInterviewBookingRequestDTO;
 import club.boyuan.official.domain.interview.dto.InterviewBookingAsyncResultDTO;
@@ -17,7 +19,6 @@ import club.boyuan.official.messaging.outbox.MessageOutboxService;
 import club.boyuan.official.messaging.outbox.OutboxAggregateType;
 import club.boyuan.official.messaging.outbox.OutboxEventType;
 import club.boyuan.official.infra.seckill.*;
-import club.boyuan.official.domain.user.service.*;
 import club.boyuan.official.domain.resume.service.*;
 import club.boyuan.official.domain.interview.service.*;
 import club.boyuan.official.infra.sse.AsyncTaskChannel;

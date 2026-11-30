@@ -5,7 +5,7 @@ import club.boyuan.official.domain.interview.dto.*;
 import club.boyuan.official.persistence.entity.User;
 import club.boyuan.official.domain.interview.service.IInterviewBookingService;
 import club.boyuan.official.domain.interview.service.InterviewBookingSeckillService;
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.common.utils.SecurityUtil;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

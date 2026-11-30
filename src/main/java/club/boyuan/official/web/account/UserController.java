@@ -1,14 +1,14 @@
-package club.boyuan.official.domain.user.controller;
+package club.boyuan.official.web.account;
 import club.boyuan.official.common.converter.UserConverter;
 import club.boyuan.official.common.dto.ResponseMessage;
-import club.boyuan.official.domain.user.dto.UserDTO;
+import club.boyuan.official.domain.account.dto.UserDTO;
 import club.boyuan.official.persistence.entity.AwardExperience;
 import club.boyuan.official.persistence.entity.Role;
 import club.boyuan.official.persistence.entity.User;
 import club.boyuan.official.common.exception.BusinessException;
 import club.boyuan.official.common.exception.BusinessExceptionEnum;
 import club.boyuan.official.domain.resume.service.IAwardExperienceService;
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.common.utils.ExcelExportUtil;
 import club.boyuan.official.common.utils.FileUploadUtil;
 import club.boyuan.official.common.utils.SecurityUtil;

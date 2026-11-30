@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.user.service;
+package club.boyuan.official.domain.account.service;
 
 public interface IVerificationCodeService {
     boolean verifyEmailCode(String email, String code);

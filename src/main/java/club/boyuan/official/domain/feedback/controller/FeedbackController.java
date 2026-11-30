@@ -7,7 +7,7 @@ import club.boyuan.official.common.exception.BusinessExceptionEnum;
 import club.boyuan.official.common.utils.SecurityUtil;
 import club.boyuan.official.domain.feedback.dto.FeedbackCreateRequest;
 import club.boyuan.official.domain.feedback.service.IFeedbackService;
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.infra.storage.CosStorageService;
 import club.boyuan.official.persistence.entity.Feedback;
 import club.boyuan.official.persistence.entity.User;

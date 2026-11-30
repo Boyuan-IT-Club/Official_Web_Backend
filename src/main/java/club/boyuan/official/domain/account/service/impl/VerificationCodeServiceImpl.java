@@ -1,11 +1,11 @@
-package club.boyuan.official.domain.user.service.impl;
+package club.boyuan.official.domain.account.service.impl;
 
-import club.boyuan.official.domain.user.service.IVerificationCodeService;
+import club.boyuan.official.domain.account.service.IVerificationCodeService;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.data.redis.core.RedisTemplate;
 import jakarta.annotation.Resource;
-import club.boyuan.official.domain.user.service.SmsService;
+import club.boyuan.official.domain.account.service.SmsService;
 
 /**
  * 验证码服务实现类

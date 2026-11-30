@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.user.dto;
+package club.boyuan.official.domain.account.dto;
 
 import club.boyuan.official.common.dto.PageResultDTO;
 import club.boyuan.official.persistence.entity.User;

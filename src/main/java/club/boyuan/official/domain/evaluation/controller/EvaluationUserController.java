@@ -7,7 +7,7 @@ import club.boyuan.official.common.exception.BusinessExceptionEnum;
 import club.boyuan.official.common.utils.SecurityUtil;
 import club.boyuan.official.domain.evaluation.IEvaluationUserService;
 import club.boyuan.official.domain.evaluation.dto.TrendPoint;
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.persistence.entity.EvaluationSubmission;
 import club.boyuan.official.persistence.entity.User;
 import lombok.AllArgsConstructor;

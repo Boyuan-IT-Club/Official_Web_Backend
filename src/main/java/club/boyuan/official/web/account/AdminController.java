@@ -1,12 +1,12 @@
-package club.boyuan.official.domain.user.controller;
+package club.boyuan.official.web.account;
 
 import club.boyuan.official.common.dto.PageResultDTO;
 import club.boyuan.official.common.dto.ResponseMessage;
-import club.boyuan.official.domain.user.dto.AdminUserPageDTO;
-import club.boyuan.official.domain.user.dto.UserDTO;
+import club.boyuan.official.domain.account.dto.AdminUserPageDTO;
+import club.boyuan.official.domain.account.dto.UserDTO;
 import club.boyuan.official.persistence.entity.User;
 import club.boyuan.official.common.exception.BusinessExceptionEnum;
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.infra.storage.CosStorageService;
 import club.boyuan.official.common.utils.RedisUtil;
 import club.boyuan.official.common.utils.SecurityUtil;

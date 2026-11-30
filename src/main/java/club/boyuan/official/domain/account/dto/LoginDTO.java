@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.user.dto;
+package club.boyuan.official.domain.account.dto;
 
 import lombok.Getter;
 import lombok.Setter;

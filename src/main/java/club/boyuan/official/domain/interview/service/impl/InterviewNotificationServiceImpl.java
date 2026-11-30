@@ -23,7 +23,7 @@ import club.boyuan.official.infra.notification.InterviewNotificationType;
 import club.boyuan.official.domain.organization.service.DepartmentService;
 import club.boyuan.official.domain.interview.service.IInterviewScheduleService;
 import club.boyuan.official.domain.resume.service.IResumeService;
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.domain.interview.service.InterviewNotificationService;
 import club.boyuan.official.domain.resume.service.ResumeDataService;
 import club.boyuan.official.common.utils.MessageUtils;

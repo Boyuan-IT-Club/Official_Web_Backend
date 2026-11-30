@@ -1,9 +1,9 @@
-package club.boyuan.official.domain.user.service.impl;
+package club.boyuan.official.domain.account.service.impl;
 
 import club.boyuan.official.common.converter.UserConverter;
 import club.boyuan.official.domain.organization.service.DevMembershipLedger;
 import club.boyuan.official.common.utils.JwtTokenUtil;
-import club.boyuan.official.domain.user.dto.UserDTO;
+import club.boyuan.official.domain.account.dto.UserDTO;
 import club.boyuan.official.persistence.entity.EvaluationSubmission;
 import club.boyuan.official.persistence.entity.User;
 import club.boyuan.official.persistence.mapper.AwardExperienceMapper;

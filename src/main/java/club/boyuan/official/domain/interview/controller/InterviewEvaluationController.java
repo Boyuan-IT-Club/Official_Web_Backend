@@ -10,7 +10,7 @@ import club.boyuan.official.domain.interview.service.IEvaluationDimensionService
 import club.boyuan.official.domain.interview.service.IInterviewEvaluationService;
 import club.boyuan.official.common.utils.SecurityUtil;
 import club.boyuan.official.domain.resume.dto.ResumeDTO;
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.persistence.entity.User;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

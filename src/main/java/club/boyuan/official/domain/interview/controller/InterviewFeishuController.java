@@ -6,7 +6,7 @@ import club.boyuan.official.integration.feishu.dto.ImportFromFeishuTableRequestD
 import club.boyuan.official.integration.feishu.dto.ImportFeishuRequestDTO;
 import club.boyuan.official.common.dto.ResponseMessage;
 import club.boyuan.official.persistence.entity.User;
-import club.boyuan.official.domain.user.service.IUserService;
+import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.domain.interview.service.InterviewFeishuImportService;
 import jakarta.validation.Valid;
 import club.boyuan.official.integration.feishu.FeishuSyncTaskStatus;

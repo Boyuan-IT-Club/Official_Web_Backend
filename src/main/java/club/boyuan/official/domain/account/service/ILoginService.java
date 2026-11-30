@@ -1,6 +1,6 @@
-package club.boyuan.official.domain.user.service;
+package club.boyuan.official.domain.account.service;
 
-import club.boyuan.official.domain.user.dto.LoginDTO;
+import club.boyuan.official.domain.account.dto.LoginDTO;
 import club.boyuan.official.common.dto.ResponseMessage;
 
 public interface ILoginService {
