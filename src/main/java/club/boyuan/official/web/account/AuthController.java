@@ -12,7 +12,7 @@ import club.boyuan.official.domain.account.service.impl.LoginServiceImpl.TokenVO
 import club.boyuan.official.common.utils.JwtTokenUtil;
 import club.boyuan.official.messaging.EmailVerificationProducer;
 import club.boyuan.official.common.utils.MessageUtils;
-import club.boyuan.official.infra.ratelimit.RateLimitService;
+import club.boyuan.official.web.ratelimit.IdentityRateLimiter;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -50,7 +50,7 @@ public class AuthController {
 
     private final EmailVerificationProducer emailVerificationProducer;
 
-    private final RateLimitService rateLimitService;
+    private final IdentityRateLimiter identityRateLimiter;
 
     /**
      * 用户注册接口
@@ -62,7 +62,7 @@ public class AuthController {
     public ResponseEntity<ResponseMessage<?>> register(@Valid @RequestBody RegisterDTO registerDTO) {
         // 邮箱维度限流。刻意放在 try 之外：下面的 catch 会把 BusinessException 一律压成 400，
         // 限流必须以 429 + Retry-After 出去，前端才分得清「输错了」和「太频繁」。
-        rateLimitService.acquireIdentityOrThrow("auth-register-email", "email:" + registerDTO.getEmail());
+        identityRateLimiter.acquireIdentityOrThrow("auth-register-email", "email:" + registerDTO.getEmail());
         try {
             // 验证密码和确认密码是否一致
             if (!registerDTO.getPassword().equals(registerDTO.getConfirmPassword())) {
@@ -154,7 +154,7 @@ public class AuthController {
             }
             // 邮箱维度限流：校园 NAT 下一栋楼共用出口 IP，IP 维度只能放宽，
             // 真正防「同一个人狂点发送」的是这一道。
-            rateLimitService.acquireIdentityOrThrow("auth-send-email-address", "email:" + email);
+            identityRateLimiter.acquireIdentityOrThrow("auth-send-email-address", "email:" + email);
             // 生成验证码并写入 Redis（校验仍以 Redis 为准）
             String code = loginService.generateVerificationCode("email");
             loginService.saveVerificationCode(email, code, 300);

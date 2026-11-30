@@ -1,6 +1,5 @@
-package club.boyuan.official.infra.config;
+package club.boyuan.official.web.ratelimit;
 
-import club.boyuan.official.infra.ratelimit.RateLimitInterceptor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
