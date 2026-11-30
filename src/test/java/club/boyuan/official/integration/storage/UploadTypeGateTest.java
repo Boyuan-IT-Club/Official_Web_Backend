@@ -1,4 +1,4 @@
-package club.boyuan.official.infra.storage;
+package club.boyuan.official.integration.storage;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

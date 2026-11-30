@@ -1,4 +1,4 @@
-package club.boyuan.official.infra.config;
+package club.boyuan.official.integration.storage;
 
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;

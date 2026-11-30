@@ -12,7 +12,7 @@ import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.common.utils.ExcelExportUtil;
 import club.boyuan.official.common.utils.FileUploadUtil;
 import club.boyuan.official.common.utils.SecurityUtil;
-import club.boyuan.official.infra.storage.CosStorageService;
+import club.boyuan.official.integration.storage.CosStorageService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.AllArgsConstructor;

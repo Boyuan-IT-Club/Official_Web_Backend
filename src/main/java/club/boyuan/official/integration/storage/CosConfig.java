@@ -1,4 +1,4 @@
-package club.boyuan.official.infra.config;
+package club.boyuan.official.integration.storage;
 
 import com.qcloud.cos.COSClient;
 import com.qcloud.cos.ClientConfig;

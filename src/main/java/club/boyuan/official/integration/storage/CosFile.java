@@ -1,4 +1,4 @@
-package club.boyuan.official.infra.storage;
+package club.boyuan.official.integration.storage;
 
 import java.io.InputStream;
 

@@ -2,10 +2,10 @@ package club.boyuan.official.infra.config;
 
 import club.boyuan.official.web.security.SecurityConfig;
 
-import club.boyuan.official.domain.system.controller.FileController;
+import club.boyuan.official.web.file.FileController;
 import club.boyuan.official.web.security.JwtAuthenticationFilter;
 import club.boyuan.official.web.security.ServiceTokenAuthenticationFilter;
-import club.boyuan.official.infra.storage.CosStorageService;
+import club.boyuan.official.integration.storage.CosStorageService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -1,6 +1,5 @@
-package club.boyuan.official.infra.storage;
+package club.boyuan.official.integration.storage;
 
-import club.boyuan.official.infra.config.CosProperties;
 import com.qcloud.cos.COSClient;
 import org.junit.jupiter.api.Test;
 

@@ -1,7 +1,7 @@
 package club.boyuan.official.domain.resume.service;
 
 import club.boyuan.official.domain.resume.dto.ResumeAttachmentDTO;
-import club.boyuan.official.infra.storage.CosFile;
+import club.boyuan.official.integration.storage.CosFile;
 import club.boyuan.official.persistence.entity.ResumeAttachment;
 import org.springframework.web.multipart.MultipartFile;
 

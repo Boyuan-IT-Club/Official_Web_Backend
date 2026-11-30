@@ -1,6 +1,6 @@
 package club.boyuan.official.domain.resume.service;
 
-import club.boyuan.official.infra.storage.CosFile;
+import club.boyuan.official.integration.storage.CosFile;
 import org.springframework.web.multipart.MultipartFile;
 
 /**
