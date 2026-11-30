@@ -1,11 +1,13 @@
-package club.boyuan.official.messaging;
+package club.boyuan.official.domain.interview.messaging;
+
+import club.boyuan.official.messaging.InterviewBookingMessage;
 
 import club.boyuan.official.infra.config.RabbitMQConfig;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
-import org.springframework.jdbc.core.JdbcTemplate;
+import club.boyuan.official.persistence.repository.BookingArchiveRepository;
 import org.springframework.stereotype.Component;
 
 import java.util.UUID;
@@ -14,7 +16,7 @@ import java.util.UUID;
 @Component
 @RequiredArgsConstructor
 public class InterviewBookingConsumer {
-    private final JdbcTemplate jdbc;
+    private final BookingArchiveRepository archive;
     private final ObjectMapper json;
 
     @RabbitListener(queues = RabbitMQConfig.INTERVIEW_BOOKING_QUEUE)
@@ -30,6 +32,6 @@ public class InterviewBookingConsumer {
         evidence.set("booking", json.valueToTree(booking));
         evidence.put("messageId", brokerMessage.getMessageProperties().getMessageId());
         evidence.put("wireBody", java.util.Base64.getEncoder().encodeToString(brokerMessage.getBody()));
-        jdbc.update("CALL delivery_archive_booking(?,?)", key, json.writeValueAsString(evidence));
+        archive.store(key, json.writeValueAsString(evidence));
     }
 }

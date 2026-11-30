@@ -4,7 +4,7 @@ import club.boyuan.official.domain.recruitment.service.IRecruitmentCycleService;
 
 import club.boyuan.official.domain.account.service.IUserService;
 
-import club.boyuan.official.infra.config.InterviewBookingSeckillProperties;
+import club.boyuan.official.infra.seckill.InterviewBookingSeckillProperties;
 import club.boyuan.official.domain.interview.dto.CreateInterviewBookingRequestDTO;
 import club.boyuan.official.domain.interview.dto.InterviewBookingAsyncResultDTO;
 import club.boyuan.official.domain.interview.dto.InterviewBookingDTO;
