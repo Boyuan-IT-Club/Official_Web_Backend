@@ -1,6 +1,6 @@
 package club.boyuan.official.common.converter;
 
-import club.boyuan.official.domain.user.dto.RoleDTO;
+import club.boyuan.official.domain.organization.dto.RoleDTO;
 import club.boyuan.official.persistence.entity.Role;
 import org.mapstruct.Mapper;
 

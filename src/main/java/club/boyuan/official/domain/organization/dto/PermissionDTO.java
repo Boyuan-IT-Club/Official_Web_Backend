@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.user.dto;
+package club.boyuan.official.domain.organization.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.user.service;
+package club.boyuan.official.domain.organization.service;
 
 import club.boyuan.official.persistence.entity.MemberClaim;
 import com.baomidou.mybatisplus.core.metadata.IPage;

@@ -1,10 +1,10 @@
-package club.boyuan.official.domain.user.controller;
+package club.boyuan.official.web.organization;
 
 import club.boyuan.official.common.dto.ResponseMessage;
 import club.boyuan.official.common.exception.BusinessException;
 import club.boyuan.official.common.exception.BusinessExceptionEnum;
 import club.boyuan.official.domain.user.service.IUserService;
-import club.boyuan.official.domain.user.service.MemberClaimService;
+import club.boyuan.official.domain.organization.service.MemberClaimService;
 import club.boyuan.official.common.utils.SecurityUtil;
 import club.boyuan.official.persistence.entity.MemberClaim;
 import club.boyuan.official.persistence.entity.User;

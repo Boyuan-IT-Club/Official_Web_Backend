@@ -1,10 +1,10 @@
-package club.boyuan.official.domain.user.controller;
+package club.boyuan.official.web.organization;
 
-import club.boyuan.official.domain.user.dto.PermissionDTO;
+import club.boyuan.official.domain.organization.dto.PermissionDTO;
 import club.boyuan.official.common.dto.ResponseMessage;
 import club.boyuan.official.persistence.entity.Permission;
 import club.boyuan.official.common.exception.BusinessException;
-import club.boyuan.official.domain.user.service.PermissionService;
+import club.boyuan.official.domain.organization.service.PermissionService;
 import lombok.AllArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

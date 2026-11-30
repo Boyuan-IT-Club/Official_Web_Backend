@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.user.service.impl;
+package club.boyuan.official.domain.organization.service.impl;
 
 import club.boyuan.official.persistence.entity.Role;
 import club.boyuan.official.persistence.entity.User;
@@ -10,7 +10,7 @@ import club.boyuan.official.domain.organization.model.DevRole;
 import club.boyuan.official.persistence.mapper.RoleMapper;
 import club.boyuan.official.persistence.mapper.UserMapper;
 import club.boyuan.official.persistence.mapper.UserRoleMapper;
-import club.boyuan.official.domain.user.service.UserRoleService;
+import club.boyuan.official.domain.organization.service.UserRoleService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;

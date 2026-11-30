@@ -1,7 +1,7 @@
-package club.boyuan.official.domain.user.service;
+package club.boyuan.official.domain.organization.service;
 
-import club.boyuan.official.domain.user.dto.PermissionDTO;
-import club.boyuan.official.domain.user.dto.RoleDTO;
+import club.boyuan.official.domain.organization.dto.PermissionDTO;
+import club.boyuan.official.domain.organization.dto.RoleDTO;
 import club.boyuan.official.persistence.entity.Permission;
 import club.boyuan.official.persistence.entity.Role;
 import club.boyuan.official.common.exception.BusinessException;
@@ -17,7 +17,7 @@ import java.util.List;
  * @since 2026
  */
 
-import club.boyuan.official.domain.user.dto.RoleDTO;
+import club.boyuan.official.domain.organization.dto.RoleDTO;
 
 public interface RoleService extends IService<Role> {
    /**

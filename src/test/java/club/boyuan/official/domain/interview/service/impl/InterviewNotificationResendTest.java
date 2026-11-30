@@ -6,7 +6,7 @@ import club.boyuan.official.domain.interview.service.IInterviewSlotService;
 import club.boyuan.official.domain.interview.service.IRecruitmentQrCodeService;
 import club.boyuan.official.domain.resume.service.IResumeService;
 import club.boyuan.official.domain.resume.service.ResumeDataService;
-import club.boyuan.official.domain.user.service.DepartmentService;
+import club.boyuan.official.domain.organization.service.DepartmentService;
 import club.boyuan.official.domain.user.service.IUserService;
 import club.boyuan.official.messaging.InterviewNotificationMessage;
 import club.boyuan.official.messaging.InterviewNotificationProducer;

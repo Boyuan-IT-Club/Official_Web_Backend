@@ -1,6 +1,6 @@
-package club.boyuan.official.domain.user.service;
+package club.boyuan.official.domain.organization.service;
 
-import club.boyuan.official.domain.user.dto.PermissionDTO;
+import club.boyuan.official.domain.organization.dto.PermissionDTO;
 import club.boyuan.official.persistence.entity.Permission;
 import club.boyuan.official.common.exception.BusinessException;
 import com.baomidou.mybatisplus.spring.service.IService;

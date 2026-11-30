@@ -8,7 +8,7 @@ import club.boyuan.official.domain.organization.query.CandidateSearch;
 
 import club.boyuan.official.common.utils.SecurityUtil;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import club.boyuan.official.domain.user.service.UserRoleService;
+import club.boyuan.official.domain.organization.service.UserRoleService;
 import java.util.ArrayList;
 import java.util.List;
 import org.slf4j.Logger;

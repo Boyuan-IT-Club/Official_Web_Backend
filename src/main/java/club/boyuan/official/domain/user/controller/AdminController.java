@@ -40,7 +40,7 @@ public class AdminController {
 
     private final CosStorageService cosStorageService;
 
-    private final club.boyuan.official.domain.user.service.UserRoleService userRoleService;
+    private final club.boyuan.official.domain.organization.service.UserRoleService userRoleService;
 
     private final RedisUtil redisUtil;
 

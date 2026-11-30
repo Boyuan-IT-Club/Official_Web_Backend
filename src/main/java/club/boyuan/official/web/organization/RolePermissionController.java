@@ -1,11 +1,11 @@
-package club.boyuan.official.domain.user.controller;
+package club.boyuan.official.web.organization;
 
 import club.boyuan.official.common.dto.ResponseMessage;
 import club.boyuan.official.persistence.entity.Permission;
 import club.boyuan.official.persistence.entity.Role;
 import club.boyuan.official.persistence.entity.RolePermission;
 import club.boyuan.official.common.exception.BusinessException;
-import club.boyuan.official.domain.user.service.RolePermissionService;
+import club.boyuan.official.domain.organization.service.RolePermissionService;
 import lombok.AllArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

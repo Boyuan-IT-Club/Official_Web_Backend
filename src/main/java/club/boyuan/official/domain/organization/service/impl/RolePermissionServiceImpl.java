@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.user.service.impl;
+package club.boyuan.official.domain.organization.service.impl;
 
 import club.boyuan.official.persistence.entity.Role;
 import club.boyuan.official.persistence.entity.RolePermission;
@@ -6,7 +6,7 @@ import club.boyuan.official.common.exception.BusinessException;
 import club.boyuan.official.common.exception.BusinessExceptionEnum;
 import club.boyuan.official.persistence.mapper.RoleMapper;
 import club.boyuan.official.persistence.mapper.RolePermissionMapper;
-import club.boyuan.official.domain.user.service.RolePermissionService;
+import club.boyuan.official.domain.organization.service.RolePermissionService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import lombok.AllArgsConstructor;
