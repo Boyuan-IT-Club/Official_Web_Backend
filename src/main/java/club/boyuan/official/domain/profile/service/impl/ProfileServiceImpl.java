@@ -2,7 +2,7 @@ package club.boyuan.official.domain.profile.service.impl;
 
 import club.boyuan.official.common.exception.BusinessException;
 import club.boyuan.official.common.exception.BusinessExceptionEnum;
-import club.boyuan.official.domain.profile.IProfileService;
+import club.boyuan.official.domain.profile.service.IProfileService;
 import club.boyuan.official.domain.profile.dto.CandidateProfileDetail;
 import club.boyuan.official.domain.profile.dto.CandidateProfileListRow;
 import club.boyuan.official.persistence.entity.AwardExperience;

@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.profile;
+package club.boyuan.official.domain.profile.service;
 
 import club.boyuan.official.domain.profile.dto.CandidateProfileDetail;
 import club.boyuan.official.domain.profile.dto.CandidateProfileListRow;
