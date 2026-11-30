@@ -21,7 +21,7 @@ if [ -z "${DEEPSEEK_API_KEY:-}" ]; then
 fi
 
 SIMPLE_NAME="${TARGET_CLASS##*.}"
-SRC_FILE="$(find src/main/java -type f -name "${SIMPLE_NAME}.java" | head -n1 || true)"
+SRC_FILE="$(find official-*/src/main/java -type f -name "${SIMPLE_NAME}.java" | head -n1 || true)"
 if [ -z "${SRC_FILE}" ]; then
   echo "未在 src/main/java 找到 ${SIMPLE_NAME}.java"; exit 1
 fi
@@ -29,9 +29,10 @@ echo "被测源文件：${SRC_FILE}"
 
 PKG="$(grep -m1 '^package ' "${SRC_FILE}" | sed -E 's/package[[:space:]]+([^;]+);/\1/' | tr -d '[:space:]')"
 PKG_PATH="$(echo "${PKG}" | tr '.' '/')"
-TEST_DIR="src/test/java/${PKG_PATH}"
+MODULE="${SRC_FILE%%/*}"
+TEST_DIR="${MODULE}/src/test/java/${PKG_PATH}"
 TEST_FILE="${TEST_DIR}/${SIMPLE_NAME}Test.java"
-if [ -f "${TEST_FILE}" ]; then
+if compgen -G "official-*/src/test/java/${PKG_PATH}/${SIMPLE_NAME}Test.java" >/dev/null; then
   echo "测试已存在：${TEST_FILE}（本流程只生成缺失的测试草稿）"; exit 0
 fi
 
@@ -41,7 +42,7 @@ if [ "${#SRC_CONTENT}" -gt "${MAX_SRC_CHARS}" ]; then
 fi
 
 # 取一个现有测试作为风格参考
-REF_TEST="$(find src/test/java -type f -name '*Test.java' | head -n1 || true)"
+REF_TEST="$(find official-*/src/test/java -type f -name '*Test.java' | head -n1 || true)"
 REF_CONTENT=""
 [ -n "${REF_TEST}" ] && REF_CONTENT="$(head -c 6000 "${REF_TEST}")"
 

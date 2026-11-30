@@ -28,23 +28,20 @@ Official 是一个社团管理系统，旨在为社团提供完整的成员管�
 
 ### 代码结构
 
-官网后端使用单个 Maven 工程，构建产物为一个 Spring Boot JAR。按请求所涉及的功能，可以在 `src/main/java/club/boyuan/official` 下找到 HTTP 入口、业务规则和数据访问代码。
+从仓库根目录的父 POM 导入 IDEA。四个子模块分别编译，部署入口为 `official-start`。
 
 ```text
-club.boyuan.official/
-├── web/           按功能组织的 HTTP 入口，以及 security、ratelimit、sse 等请求处理代码
-├── domain/        账号、组织、招新、简历、测评、档案、面试、录取、通知等业务规则
-├── persistence/   实体、Mapper、查询投影与 Repository
-├── integration/   Agent、飞书、COS、邮件配置、RabbitMQ 发布确认、Redis 限流和任务推送
-├── messaging/     消息体、生产者和 outbox 事务入箱与投递轮询
-├── infra/         共享框架配置、数据库迁移启动逻辑和预约库存脚本适配
-├── common/        通用响应、异常、转换器和工具
-└── OfficialApplication.java
+Official_Web_Backend/
+├── pom.xml                Maven 父工程，统一版本、编译器与测试插件
+├── official-start/        OfficialApplication、HTTP、安全过滤器、SSE、运行配置
+├── official-core/         13 个业务域、事务、业务消息和事务发件箱
+├── official-dal/          实体、Mapper/XML、查询投影、Repository、Flyway SQL
+└── official-integration/  飞书、COS、Agent、SMTP、RabbitMQ 和 Redis 适配器
 ```
 
-例如，Workbench 调用的成员接口从 `web/organization` 进入，由 `domain/organization` 处理研发组资格和版本，数据库操作在 `persistence/repository`。查询公开图片从 `web/file` 进入 `integration/storage`。四项评价快照 HTTP 映射集中在 `domain/interview/snapshot/EvaluationSnapshotController`，与包内快照实现一起维护。
+模块依赖为 `start → core / dal / integration` 和 `core → dal / integration`。DAL 和 integration 各自独立编译。Java 包根为 `club.boyuan.official`。业务接口与实现仍在各功能域的 `service/` 和 `service/impl/`。Workbench 的成员 HTTP 入口在 start 的 `web/organization`，研发组资格和版本归 core 的 `domain/organization`，数据库操作归 dal 的 `persistence/repository`。数据库脚本和 Mapper XML 分别在 dal 的 `src/main/resources/db/migration` 和 `src/main/resources/mapper`。
 
-功能专用的 DTO 随对应业务域或适配器，通用响应在 `common/dto`。MyBatis 扫描 `persistence.mapper`，实体别名包为 `persistence.entity`，Mapper XML 位于 `src/main/resources/mapper`。
+四项评价快照 HTTP 映射在 start，继续使用 `domain.interview.snapshot` 包名以访问 core 中的包级对象。模块之间通过本地 Java 方法调用，Workbench、Node 和 Agent 继续使用各自的服务契约。完整构建和测试在仓库根目录运行 `./mvnw clean verify`。
 
 ### Maven 仓库说明
 本项目通过 `.mvn/settings.xml` + `.mvn/maven.config` 强制使用 Maven 中央仓库，
@@ -88,7 +85,7 @@ docker compose ps
 docker compose down
 ```
 
-然后在IDE中运行 `src/main/java/club/boyuan/official/OfficialApplication.java` 文件中的 main 方法启动应用。
+然后在IDE中运行 `official-start/src/main/java/club/boyuan/official/OfficialApplication.java` 文件中的 main 方法启动应用。
 
 #### 传统方式
 ```bash
@@ -96,10 +93,10 @@ docker compose down
 ./mvnw clean package
 
 # 运行项目
-./mvnw spring-boot:run
+java -jar official-start/target/official-start-1.0.0.jar
 ```
 
-或者直接运行 `src/main/java/club/boyuan/official/OfficialApplication.java` 文件中的 main 方法。
+或者直接运行 `official-start/src/main/java/club/boyuan/official/OfficialApplication.java` 文件中的 main 方法。
 
 ## API 接口文档
 
@@ -147,7 +144,7 @@ git push origin v1.2.3
 ### 本地测试环境部署
 
 ```bash
-# 构建 jar 包（Dockerfile 从 .mvn/build/ 复制）
+# 构建 jar 包（Dockerfile 从 official-start/target/ 复制）
 ./mvnw clean package -DskipTests
 
 # 构建并启动完整测试环境（包括应用、MySQL、Redis、RabbitMQ）
