@@ -22,10 +22,6 @@ HTTP outside web: club.boyuan.official.domain.interview.controller.InterviewSlot
 HTTP outside web: club.boyuan.official.domain.interview.controller.NotificationCenterController
 HTTP outside web: club.boyuan.official.domain.interview.controller.SessionAssignmentController
 HTTP outside web: club.boyuan.official.domain.profile.controller.ProfileController
-HTTP outside web: club.boyuan.official.domain.resume.controller.AwardExperienceController
-HTTP outside web: club.boyuan.official.domain.resume.controller.ResumeAttachmentController
-HTTP outside web: club.boyuan.official.domain.resume.controller.ResumeController
-HTTP outside web: club.boyuan.official.domain.resume.controller.ResumePhotoController
 HTTP outside web: club.boyuan.official.domain.system.controller.FileController
 HTTP outside web: club.boyuan.official.domain.system.controller.GlobalSearchController
 HTTP outside web: club.boyuan.official.domain.system.controller.HealthController
@@ -53,6 +49,6 @@ club.boyuan.official.domain.interview.controller.SessionAssignmentController use
 club.boyuan.official.domain.interview.controller.SessionAssignmentController uses club.boyuan.official.persistence.mapper.ResumeMapper
 club.boyuan.official.domain.interview.controller.SessionAssignmentController uses club.boyuan.official.persistence.mapper.UserMapper
 club.boyuan.official.domain.profile.controller.ProfileController uses club.boyuan.official.persistence.mapper.EvaluationScopeMapper
-club.boyuan.official.domain.resume.controller.ResumeController uses club.boyuan.official.persistence.mapper.RecruitmentCycleMapper
-club.boyuan.official.domain.resume.controller.ResumeController uses club.boyuan.official.persistence.mapper.ResumeMapper
 club.boyuan.official.domain.system.controller.HealthController uses org.springframework.jdbc.core.JdbcTemplate
+club.boyuan.official.web.resume.ResumeController uses club.boyuan.official.persistence.mapper.RecruitmentCycleMapper
+club.boyuan.official.web.resume.ResumeController uses club.boyuan.official.persistence.mapper.ResumeMapper
