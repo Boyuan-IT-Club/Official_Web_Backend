@@ -1,4 +1,4 @@
-package club.boyuan.official.infra.config;
+package club.boyuan.official.web.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletResponse;
@@ -21,8 +21,6 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import club.boyuan.official.common.dto.ResponseMessage;
 import club.boyuan.official.common.exception.BusinessExceptionEnum;
-import club.boyuan.official.infra.filter.JwtAuthenticationFilter;
-import club.boyuan.official.infra.filter.ServiceTokenAuthenticationFilter;
 
 /**
  * Spring Security核心配置类

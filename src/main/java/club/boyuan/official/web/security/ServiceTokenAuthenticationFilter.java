@@ -1,4 +1,4 @@
-package club.boyuan.official.infra.filter;
+package club.boyuan.official.web.security;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;

@@ -1,7 +1,5 @@
 package club.boyuan.official.web.security;
 
-import club.boyuan.official.infra.filter.ServiceTokenAuthenticationFilter;
-
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockHttpServletRequest;

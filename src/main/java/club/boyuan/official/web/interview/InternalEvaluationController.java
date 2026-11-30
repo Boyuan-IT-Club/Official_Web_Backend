@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
 /**
  * 供协同服务（Hocuspocus）调用的内部接口，不面向浏览器。
  * <p>
- * 鉴权走 {@link club.boyuan.official.infra.filter.ServiceTokenAuthenticationFilter} 的共享服务令牌，
+ * 鉴权走 {@link club.boyuan.official.web.security.ServiceTokenAuthenticationFilter} 的共享服务令牌，
  * 而非用户 JWT——协同服务是以自己的身份回写数据，用户身份由请求体里的 originUserId 承载并在服务层校验。
  *
  * @author dhy
