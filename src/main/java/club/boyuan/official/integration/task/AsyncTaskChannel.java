@@ -1,4 +1,4 @@
-package club.boyuan.official.infra.sse;
+package club.boyuan.official.integration.task;
 
 public enum AsyncTaskChannel {
 
