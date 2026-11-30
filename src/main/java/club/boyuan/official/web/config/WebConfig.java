@@ -1,4 +1,4 @@
-package club.boyuan.official.infra.config;
+package club.boyuan.official.web.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;

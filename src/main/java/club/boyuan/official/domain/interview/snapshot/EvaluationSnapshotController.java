@@ -16,7 +16,7 @@ import java.io.IOException;
 
 @RestController
 @RequestMapping("/api/internal/evaluation")
-@PreAuthorize("hasAuthority('EVALUATION_SNAPSHOTS') and principal instanceof T(club.boyuan.official.infra.filter.ServiceTokenAuthenticationFilter$StoragePrincipal)")
+@PreAuthorize("hasAuthority('EVALUATION_SNAPSHOTS') and principal instanceof T(club.boyuan.official.web.security.ServiceTokenAuthenticationFilter$StoragePrincipal)")
 public class EvaluationSnapshotController {
     private static final String USER = "X-Evaluation-User-Token";
     private final EvaluationSnapshots snapshots;

@@ -1,4 +1,4 @@
-package club.boyuan.official.infra.filter;
+package club.boyuan.official.web.security;
 
 import club.boyuan.official.common.dto.ResponseMessage;
 import club.boyuan.official.common.exception.BusinessExceptionEnum;

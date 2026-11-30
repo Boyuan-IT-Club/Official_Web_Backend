@@ -50,6 +50,17 @@ class EvaluationSnapshotIntegrationTest {
             seed();
             tokenA = jwt.generateToken("evaluation-r6-a", A, List.of());
             tokenB = jwt.generateToken("evaluation-r6-b", B, List.of());
+            String pendingPath = "/api/internal/evaluation/materialization/pending";
+            String receiptPath = PATH + "/commits/" + java.util.UUID.randomUUID();
+            for (var request : List.of(get(PATH + "/snapshot"), post(PATH + "/commits"),
+                    get(receiptPath), get(pendingPath))) {
+                assertEquals(401, http.perform(request.header("X-Service-Token", "wrong-fixture-token"))
+                        .andReturn().getResponse().getStatus());
+            }
+            assertEquals(401, http.perform(get(pendingPath).header("X-Service-Token", "fixture-r6")
+                    .header("Authorization", "Bearer " + tokenA)).andReturn().getResponse().getStatus());
+            data(get(receiptPath), null, 401);
+            data(post(PATH + "/commits").contentType(MediaType.APPLICATION_JSON).content("{}"), null, 401);
             JsonNode baseline = data(get(PATH + "/snapshot"), tokenA, 200);
             assertEquals(0, baseline.path("storedRevision").intValue());
             assertEquals(7, baseline.path("baseRevision").intValue());
@@ -151,7 +162,10 @@ class EvaluationSnapshotIntegrationTest {
             db.update("UPDATE collab_doc SET locked=1 WHERE doc_name=?", DOC);
             postCommit(commit("two", 8), tokenB, 403);
             db.update("DELETE FROM user_role WHERE user_id=?", B);
+            db.update("UPDATE collab_doc SET locked=0 WHERE doc_name=?", DOC);
             data(get(PATH + "/snapshot"), tokenB, 403);
+            data(get(PATH + "/commits/" + second.path("operationId").asText()), tokenB, 403);
+            postCommit(second, tokenB, 403);
             jwt.revokeToken(tokenA);
             data(get(PATH + "/snapshot"), tokenA, 401);
         } finally {

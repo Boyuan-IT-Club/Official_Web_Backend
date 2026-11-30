@@ -32,7 +32,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class PublicFilePrefixWhitelistTest {
 
     private static final Path SECURITY_CONFIG = Path.of(
-            "src/main/java/club/boyuan/official/infra/config/SecurityConfig.java");
+            "src/main/java/club/boyuan/official/web/security/SecurityConfig.java");
 
     /**
      * 明确不打算公开读的前缀。往里加之前必须想清楚：这些文件由谁、怎么鉴权取到。
