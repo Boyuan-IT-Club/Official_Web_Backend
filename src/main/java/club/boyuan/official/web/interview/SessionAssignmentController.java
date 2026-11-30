@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.interview.controller;
+package club.boyuan.official.web.interview;
 
 import club.boyuan.official.common.dto.ResponseMessage;
 import club.boyuan.official.domain.interview.dto.AssignOnlineRequestDTO;
