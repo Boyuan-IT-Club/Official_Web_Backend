@@ -1,10 +1,10 @@
-package club.boyuan.official.domain.system.controller;
+package club.boyuan.official.web.search;
 
-import club.boyuan.official.domain.system.dto.GlobalSearchDTO;
-import club.boyuan.official.domain.system.dto.GlobalSearchResultDTO;
+import club.boyuan.official.domain.search.dto.GlobalSearchDTO;
+import club.boyuan.official.domain.search.dto.GlobalSearchResultDTO;
 import club.boyuan.official.common.exception.BusinessException;
 import club.boyuan.official.common.exception.BusinessExceptionEnum;
-import club.boyuan.official.domain.system.service.IGlobalSearchService;
+import club.boyuan.official.domain.search.service.IGlobalSearchService;
 import club.boyuan.official.domain.account.service.IUserService;
 import lombok.AllArgsConstructor;
 import org.slf4j.Logger;

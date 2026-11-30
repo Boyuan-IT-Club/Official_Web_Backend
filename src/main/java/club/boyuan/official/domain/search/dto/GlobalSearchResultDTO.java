@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.system.dto;
+package club.boyuan.official.domain.search.dto;
 
 import club.boyuan.official.persistence.entity.User;
 import club.boyuan.official.persistence.entity.AwardExperience;

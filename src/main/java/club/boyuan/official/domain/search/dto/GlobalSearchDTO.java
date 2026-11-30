@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.system.dto;
+package club.boyuan.official.domain.search.dto;
 
 /**
  * 全局搜索参数DTO

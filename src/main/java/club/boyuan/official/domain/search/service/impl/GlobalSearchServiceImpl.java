@@ -1,12 +1,12 @@
-package club.boyuan.official.domain.system.service.impl;
+package club.boyuan.official.domain.search.service.impl;
 
-import club.boyuan.official.domain.system.dto.GlobalSearchDTO;
-import club.boyuan.official.domain.system.dto.GlobalSearchResultDTO;
+import club.boyuan.official.domain.search.dto.GlobalSearchDTO;
+import club.boyuan.official.domain.search.dto.GlobalSearchResultDTO;
 import club.boyuan.official.persistence.entity.User;
 import club.boyuan.official.persistence.entity.AwardExperience;
 import club.boyuan.official.persistence.mapper.UserMapper;
 import club.boyuan.official.persistence.mapper.AwardExperienceMapper;
-import club.boyuan.official.domain.system.service.IGlobalSearchService;
+import club.boyuan.official.domain.search.service.IGlobalSearchService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

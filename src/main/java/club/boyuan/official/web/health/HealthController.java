@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.system.controller;
+package club.boyuan.official.web.health;
 
 import club.boyuan.official.common.dto.ResponseMessage;
 import org.springframework.beans.factory.annotation.Autowired;
