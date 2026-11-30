@@ -1,4 +1,4 @@
-package club.boyuan.official.infra.config;
+package club.boyuan.official.messaging.outbox;
 
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
