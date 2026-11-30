@@ -1,5 +1,7 @@
 package club.boyuan.official.domain.resume.service.impl;
 
+import club.boyuan.official.domain.recruitment.service.impl.RecruitmentCycleServiceImpl;
+
 import club.boyuan.official.persistence.mapper.RecruitmentCycleMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

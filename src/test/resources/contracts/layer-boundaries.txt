@@ -13,7 +13,6 @@ HTTP outside web: club.boyuan.official.domain.interview.controller.InternalEvalu
 HTTP outside web: club.boyuan.official.domain.interview.controller.InterviewAssignmentController
 HTTP outside web: club.boyuan.official.domain.interview.controller.InterviewBookingController
 HTTP outside web: club.boyuan.official.domain.interview.controller.InterviewEvaluationController
-HTTP outside web: club.boyuan.official.domain.interview.controller.InterviewFeishuController
 HTTP outside web: club.boyuan.official.domain.interview.controller.InterviewPreferenceController
 HTTP outside web: club.boyuan.official.domain.interview.controller.InterviewRescheduleController
 HTTP outside web: club.boyuan.official.domain.interview.controller.InterviewResultController
@@ -21,12 +20,9 @@ HTTP outside web: club.boyuan.official.domain.interview.controller.InterviewSche
 HTTP outside web: club.boyuan.official.domain.interview.controller.InterviewSessionAdminController
 HTTP outside web: club.boyuan.official.domain.interview.controller.InterviewSlotController
 HTTP outside web: club.boyuan.official.domain.interview.controller.NotificationCenterController
-HTTP outside web: club.boyuan.official.domain.interview.controller.RecruitFlowController
-HTTP outside web: club.boyuan.official.domain.interview.controller.RecruitmentQrCodeController
 HTTP outside web: club.boyuan.official.domain.interview.controller.SessionAssignmentController
 HTTP outside web: club.boyuan.official.domain.profile.controller.ProfileController
 HTTP outside web: club.boyuan.official.domain.resume.controller.AwardExperienceController
-HTTP outside web: club.boyuan.official.domain.resume.controller.RecruitmentCycleController
 HTTP outside web: club.boyuan.official.domain.resume.controller.ResumeAttachmentController
 HTTP outside web: club.boyuan.official.domain.resume.controller.ResumeController
 HTTP outside web: club.boyuan.official.domain.resume.controller.ResumePhotoController

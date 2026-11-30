@@ -1,6 +1,6 @@
 package club.boyuan.official.integration.feishu;
 
-import club.boyuan.official.infra.config.FeishuProperties;
+import club.boyuan.official.integration.feishu.FeishuProperties;
 import club.boyuan.official.integration.feishu.dto.ImportFromFeishuTableRequestDTO;
 import club.boyuan.official.integration.feishu.dto.ImportFromFeishuTableResponseDTO;
 import club.boyuan.official.integration.feishu.dto.ImportFeishuRequestDTO;

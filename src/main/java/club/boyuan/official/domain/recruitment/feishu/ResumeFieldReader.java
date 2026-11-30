@@ -1,4 +1,4 @@
-package club.boyuan.official.integration.feishu;
+package club.boyuan.official.domain.recruitment.feishu;
 
 import club.boyuan.official.persistence.entity.Resume;
 import club.boyuan.official.persistence.entity.ResumeFieldDefinition;

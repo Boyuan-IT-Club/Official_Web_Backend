@@ -1,5 +1,7 @@
 package club.boyuan.official.domain.resume.dto;
 
+import club.boyuan.official.domain.recruitment.dto.OpenCycleDTO;
+
 import club.boyuan.official.persistence.entity.RecruitmentCycle;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

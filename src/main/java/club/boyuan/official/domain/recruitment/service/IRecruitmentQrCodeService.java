@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.interview.service;
+package club.boyuan.official.domain.recruitment.service;
 
 import club.boyuan.official.persistence.entity.RecruitmentQrCode;
 import org.springframework.web.multipart.MultipartFile;

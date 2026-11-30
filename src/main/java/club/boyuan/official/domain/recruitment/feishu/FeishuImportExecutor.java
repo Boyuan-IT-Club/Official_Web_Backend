@@ -1,6 +1,11 @@
-package club.boyuan.official.integration.feishu;
+package club.boyuan.official.domain.recruitment.feishu;
 
-import club.boyuan.official.infra.config.FeishuProperties;
+import club.boyuan.official.integration.feishu.FeishuBatchWriteResult;
+import club.boyuan.official.integration.feishu.FeishuBitableClient;
+import club.boyuan.official.integration.feishu.FeishuBitableColumns;
+import club.boyuan.official.integration.feishu.FeishuSyncProgressCallback;
+
+import club.boyuan.official.integration.feishu.FeishuProperties;
 import club.boyuan.official.integration.feishu.dto.FeishuLocationImportResultDTO;
 import club.boyuan.official.integration.feishu.dto.ImportFeishuRequestDTO;
 import club.boyuan.official.integration.feishu.dto.ImportFeishuResponseDTO;
@@ -12,8 +17,7 @@ import club.boyuan.official.common.exception.BusinessException;
 import club.boyuan.official.common.exception.BusinessExceptionEnum;
 import club.boyuan.official.persistence.mapper.ResumeMapper;
 import club.boyuan.official.domain.interview.service.IInterviewScheduleService;
-import club.boyuan.official.domain.interview.service.ILocationTableService;
-import club.boyuan.official.domain.interview.service.impl.LocationTableServiceImpl;
+import club.boyuan.official.domain.recruitment.service.ILocationTableService;
 import club.boyuan.official.persistence.mapper.InterviewSessionMapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import lombok.extern.slf4j.Slf4j;
@@ -390,22 +394,22 @@ public class FeishuImportExecutor {
     /**
      * 分桶键。方案B 的地点真源是 interview_session.location；
      * 只有还带 slot_id 的历史排期才回退到旧时段表。
-     * 规整逻辑与 {@link LocationTableServiceImpl#normalize} 共用，
+     * 规整逻辑与 {@link LocationKey#normalize} 共用，
      * 否则配置里的地点和分桶出来的地点会对不上。
      */
     private String resolveLocationKey(InterviewSession session, InterviewSlot slot) {
         if (session != null && StringUtils.hasText(session.getLocation())) {
-            return LocationTableServiceImpl.normalize(session.getLocation());
+            return LocationKey.normalize(session.getLocation());
         }
         if (slot != null) {
             if (StringUtils.hasText(slot.getLocation())) {
-                return LocationTableServiceImpl.normalize(slot.getLocation());
+                return LocationKey.normalize(slot.getLocation());
             }
             if (Objects.equals(slot.getInterviewType(), 2)) {
                 return "线上面试";
             }
         }
-        return LocationTableServiceImpl.FALLBACK_LOCATION;
+        return LocationKey.FALLBACK_LOCATION;
     }
 
     private record PreloadContext(

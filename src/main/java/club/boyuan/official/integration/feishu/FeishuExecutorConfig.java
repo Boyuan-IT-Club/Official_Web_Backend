@@ -1,4 +1,4 @@
-package club.boyuan.official.infra.config;
+package club.boyuan.official.integration.feishu;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

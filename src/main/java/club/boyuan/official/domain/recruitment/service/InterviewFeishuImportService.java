@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.interview.service;
+package club.boyuan.official.domain.recruitment.service;
 
 import club.boyuan.official.integration.feishu.dto.FeishuSyncTaskStatusDTO;
 import club.boyuan.official.integration.feishu.dto.FeishuSyncTaskSubmitDTO;

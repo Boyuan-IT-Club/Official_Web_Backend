@@ -1,6 +1,6 @@
-package club.boyuan.official.domain.interview.service;
+package club.boyuan.official.domain.recruitment.service;
 
-import club.boyuan.official.domain.interview.dto.RecruitFlowProgressDTO;
+import club.boyuan.official.domain.recruitment.dto.RecruitFlowProgressDTO;
 import club.boyuan.official.domain.resume.service.impl.ResumeServiceImpl;
 import club.boyuan.official.persistence.entity.*;
 import club.boyuan.official.persistence.mapper.*;

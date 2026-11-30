@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.interview.service.impl;
+package club.boyuan.official.domain.recruitment.service.impl;
 
 import club.boyuan.official.integration.feishu.dto.FeishuSyncTaskStatusDTO;
 import club.boyuan.official.integration.feishu.dto.FeishuSyncTaskSubmitDTO;
@@ -7,7 +7,7 @@ import club.boyuan.official.integration.feishu.dto.ImportFromFeishuTableResponse
 import club.boyuan.official.integration.feishu.dto.ImportFeishuRequestDTO;
 import club.boyuan.official.integration.feishu.dto.ImportFeishuResponseDTO;
 import club.boyuan.official.common.exception.BusinessException;
-import club.boyuan.official.integration.feishu.FeishuImportExecutor;
+import club.boyuan.official.domain.recruitment.feishu.FeishuImportExecutor;
 import club.boyuan.official.integration.feishu.FeishuSyncProgressCallback;
 import club.boyuan.official.integration.feishu.FeishuSyncTaskType;
 import club.boyuan.official.domain.interview.service.InterviewResultImport;
@@ -18,7 +18,7 @@ import club.boyuan.official.messaging.FeishuSyncMessage;
 import club.boyuan.official.messaging.outbox.MessageOutboxService;
 import club.boyuan.official.messaging.outbox.OutboxAggregateType;
 import club.boyuan.official.messaging.outbox.OutboxEventType;
-import club.boyuan.official.domain.interview.service.InterviewFeishuImportService;
+import club.boyuan.official.domain.recruitment.service.InterviewFeishuImportService;
 import club.boyuan.official.infra.sse.AsyncTaskChannel;
 import club.boyuan.official.infra.sse.AsyncTaskSseHub;
 import lombok.RequiredArgsConstructor;
@@ -31,8 +31,8 @@ import org.springframework.stereotype.Service;
  * <p>读代码时建议按这条链路看：
  * <ol>
  *   <li>{@link #submitImportTask} — HTTP 入口：创建任务、发 MQ、立刻返回 taskId</li>
- *   <li>{@link club.boyuan.official.messaging.FeishuSyncConsumer} — MQ 消费：调用 {@link #runImportTask}</li>
- *   <li>{@link club.boyuan.official.integration.feishu.FeishuImportExecutor} — 真正查库、分组、写飞书</li>
+ *   <li>{@link club.boyuan.official.domain.recruitment.messaging.FeishuSyncConsumer} — MQ 消费：调用 {@link #runImportTask}</li>
+ *   <li>{@link club.boyuan.official.domain.recruitment.feishu.FeishuImportExecutor} — 真正查库、分组、写飞书</li>
  *   <li>{@link #getImportTaskStatus} — 前端轮询：只读 Redis，不看 MQ</li>
  * </ol>
  */

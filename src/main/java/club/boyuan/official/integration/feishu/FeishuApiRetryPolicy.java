@@ -1,6 +1,6 @@
 package club.boyuan.official.integration.feishu;
 
-import club.boyuan.official.infra.config.FeishuProperties;
+import club.boyuan.official.integration.feishu.FeishuProperties;
 import com.fasterxml.jackson.databind.JsonNode;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

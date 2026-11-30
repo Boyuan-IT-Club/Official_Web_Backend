@@ -38,7 +38,7 @@ import java.util.Map;
 @AllArgsConstructor
 public class InterviewScheduleController {
 
-    private final club.boyuan.official.domain.interview.service.IRecruitmentQrCodeService qrCodeService;
+    private final club.boyuan.official.domain.recruitment.service.IRecruitmentQrCodeService qrCodeService;
 
     private final IUserService userService;
 

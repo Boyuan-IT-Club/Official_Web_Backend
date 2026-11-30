@@ -1,7 +1,7 @@
 package club.boyuan.official.persistence;
 
-import club.boyuan.official.domain.interview.service.IRecruitmentQrCodeService;
-import club.boyuan.official.domain.resume.service.IRecruitmentCycleService;
+import club.boyuan.official.domain.recruitment.service.IRecruitmentQrCodeService;
+import club.boyuan.official.domain.recruitment.service.IRecruitmentCycleService;
 import club.boyuan.official.infra.storage.CosStorageService;
 import club.boyuan.official.persistence.entity.RecruitmentCycle;
 import club.boyuan.official.persistence.entity.RecruitmentQrCode;
