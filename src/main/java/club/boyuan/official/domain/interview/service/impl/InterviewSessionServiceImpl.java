@@ -7,7 +7,7 @@ import club.boyuan.official.domain.interview.dto.InterviewSessionDTO;
 import club.boyuan.official.domain.interview.dto.UpdateInterviewSessionRequestDTO;
 import club.boyuan.official.domain.interview.service.IInterviewSessionService;
 import club.boyuan.official.domain.interview.service.IInterviewTimeSlotService;
-import club.boyuan.official.domain.resume.service.IRecruitmentCycleService;
+import club.boyuan.official.domain.recruitment.service.IRecruitmentCycleService;
 import club.boyuan.official.persistence.entity.Department;
 import club.boyuan.official.persistence.entity.InterviewSession;
 import club.boyuan.official.persistence.entity.InterviewTimeSlot;

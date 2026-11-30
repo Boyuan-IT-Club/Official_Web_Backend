@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.resume.dto;
+package club.boyuan.official.domain.recruitment.dto;
 
 import club.boyuan.official.persistence.entity.RecruitmentCycle;
 

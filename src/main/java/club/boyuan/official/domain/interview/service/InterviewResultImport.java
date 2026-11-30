@@ -18,7 +18,7 @@ import club.boyuan.official.domain.organization.service.DepartmentService;
 import club.boyuan.official.persistence.mapper.ResumeMapper;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import club.boyuan.official.domain.account.service.IUserService;
-import club.boyuan.official.domain.resume.service.IRecruitmentCycleService;
+import club.boyuan.official.domain.recruitment.service.IRecruitmentCycleService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

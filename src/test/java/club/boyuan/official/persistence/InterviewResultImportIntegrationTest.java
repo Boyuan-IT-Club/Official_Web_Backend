@@ -1,6 +1,6 @@
 package club.boyuan.official.persistence;
 
-import club.boyuan.official.domain.interview.service.InterviewFeishuImportService;
+import club.boyuan.official.domain.recruitment.service.InterviewFeishuImportService;
 import club.boyuan.official.integration.feishu.FeishuApiInvoker;
 import club.boyuan.official.integration.feishu.dto.ImportFromFeishuTableRequestDTO;
 import club.boyuan.official.persistence.entity.InterviewSchedule;

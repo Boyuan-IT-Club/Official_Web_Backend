@@ -10,7 +10,7 @@ import club.boyuan.official.domain.interview.scheduling.ClassroomAssigner;
 import club.boyuan.official.domain.interview.scheduling.InterviewSlotTimeCalculator;
 import club.boyuan.official.domain.interview.scheduling.InterviewUrgencyScorer;
 import club.boyuan.official.domain.interview.service.IInterviewAssignmentService;
-import club.boyuan.official.domain.resume.service.IRecruitmentCycleService;
+import club.boyuan.official.domain.recruitment.service.IRecruitmentCycleService;
 import club.boyuan.official.domain.resume.service.IResumeFieldDefinitionService;
 import club.boyuan.official.domain.resume.service.IResumeService;
 import club.boyuan.official.domain.account.service.IUserService;

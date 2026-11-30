@@ -1,11 +1,11 @@
-package club.boyuan.official.domain.resume.service.impl;
+package club.boyuan.official.domain.recruitment.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import club.boyuan.official.domain.resume.dto.OpenCycleDTO;
+import club.boyuan.official.domain.recruitment.dto.OpenCycleDTO;
 import club.boyuan.official.common.dto.PageResultDTO;
 import club.boyuan.official.persistence.entity.RecruitmentCycle;
 import club.boyuan.official.persistence.mapper.RecruitmentCycleMapper;
-import club.boyuan.official.domain.resume.service.IRecruitmentCycleService;
+import club.boyuan.official.domain.recruitment.service.IRecruitmentCycleService;
 import club.boyuan.official.domain.resume.service.IResumeFieldDefinitionService;
 import lombok.AllArgsConstructor;
 import org.slf4j.Logger;

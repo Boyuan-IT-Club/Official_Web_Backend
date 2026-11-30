@@ -2,7 +2,7 @@ package club.boyuan.official.domain.interview.service.impl;
 
 import java.util.List;
 import club.boyuan.official.infra.notification.mail.MailTemplate;
-import club.boyuan.official.domain.interview.service.IRecruitmentQrCodeService;
+import club.boyuan.official.domain.recruitment.service.IRecruitmentQrCodeService;
 import club.boyuan.official.persistence.entity.RecruitmentQrCode;
 import club.boyuan.official.persistence.entity.RecruitmentCycle;
 import club.boyuan.official.persistence.mapper.RecruitmentCycleMapper;

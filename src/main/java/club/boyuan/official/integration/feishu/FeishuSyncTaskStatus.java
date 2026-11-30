@@ -1,5 +1,7 @@
 package club.boyuan.official.integration.feishu;
 
+import club.boyuan.official.domain.recruitment.feishu.FeishuImportExecutor;
+
 /**
  * 飞书导入异步任务状态（存 Redis，前端轮询展示）。
  */

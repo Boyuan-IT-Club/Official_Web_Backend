@@ -1,7 +1,7 @@
-package club.boyuan.official.domain.interview.controller;
+package club.boyuan.official.web.recruitment;
 
 import club.boyuan.official.common.dto.ResponseMessage;
-import club.boyuan.official.domain.interview.service.IRecruitmentQrCodeService;
+import club.boyuan.official.domain.recruitment.service.IRecruitmentQrCodeService;
 import club.boyuan.official.persistence.entity.RecruitmentQrCode;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;

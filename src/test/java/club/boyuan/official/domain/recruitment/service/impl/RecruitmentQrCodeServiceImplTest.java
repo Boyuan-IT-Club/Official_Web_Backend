@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.interview.service.impl;
+package club.boyuan.official.domain.recruitment.service.impl;
 
 import club.boyuan.official.common.exception.BusinessException;
 import club.boyuan.official.infra.storage.CosStorageService;

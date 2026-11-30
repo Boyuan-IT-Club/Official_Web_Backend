@@ -3,7 +3,7 @@ package club.boyuan.official.domain.interview.service.impl;
 import club.boyuan.official.common.utils.MessageUtils;
 import club.boyuan.official.domain.interview.dto.InterviewBookingDTO;
 import club.boyuan.official.domain.interview.service.IInterviewScheduleService;
-import club.boyuan.official.domain.interview.service.IRecruitmentQrCodeService;
+import club.boyuan.official.domain.recruitment.service.IRecruitmentQrCodeService;
 import club.boyuan.official.domain.resume.service.IResumeService;
 import club.boyuan.official.domain.resume.service.ResumeDataService;
 import club.boyuan.official.domain.organization.service.DepartmentService;

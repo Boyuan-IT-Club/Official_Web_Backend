@@ -1,8 +1,8 @@
-package club.boyuan.official.domain.interview.controller;
+package club.boyuan.official.web.recruitment;
 
 import club.boyuan.official.common.dto.ResponseMessage;
-import club.boyuan.official.domain.interview.dto.RecruitFlowProgressDTO;
-import club.boyuan.official.domain.interview.service.RecruitFlowProgressService;
+import club.boyuan.official.domain.recruitment.dto.RecruitFlowProgressDTO;
+import club.boyuan.official.domain.recruitment.service.RecruitFlowProgressService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;

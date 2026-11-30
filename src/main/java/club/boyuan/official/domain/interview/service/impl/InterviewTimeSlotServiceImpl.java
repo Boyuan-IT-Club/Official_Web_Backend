@@ -5,7 +5,7 @@ import club.boyuan.official.common.exception.BusinessExceptionEnum;
 import club.boyuan.official.domain.interview.dto.CreateInterviewTimeSlotRequestDTO;
 import club.boyuan.official.domain.interview.dto.UpdateInterviewTimeSlotRequestDTO;
 import club.boyuan.official.domain.interview.service.IInterviewTimeSlotService;
-import club.boyuan.official.domain.resume.service.IRecruitmentCycleService;
+import club.boyuan.official.domain.recruitment.service.IRecruitmentCycleService;
 import club.boyuan.official.persistence.entity.InterviewTimeSlot;
 import club.boyuan.official.persistence.entity.RecruitmentCycle;
 import club.boyuan.official.persistence.mapper.InterviewSessionMapper;

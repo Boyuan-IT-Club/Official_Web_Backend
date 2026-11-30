@@ -1,14 +1,14 @@
-package club.boyuan.official.domain.resume.controller;
+package club.boyuan.official.web.recruitment;
 
-import club.boyuan.official.domain.resume.dto.OpenCycleDTO;
-import club.boyuan.official.domain.resume.dto.RecruitmentCycleDTO;
+import club.boyuan.official.domain.recruitment.dto.OpenCycleDTO;
+import club.boyuan.official.domain.recruitment.dto.RecruitmentCycleDTO;
 import club.boyuan.official.common.dto.PageResultDTO;
 import club.boyuan.official.common.dto.ResponseMessage;
 import club.boyuan.official.persistence.entity.RecruitmentCycle;
 import club.boyuan.official.persistence.entity.User;
 import club.boyuan.official.common.exception.BusinessException;
 import club.boyuan.official.common.exception.BusinessExceptionEnum;
-import club.boyuan.official.domain.resume.service.IRecruitmentCycleService;
+import club.boyuan.official.domain.recruitment.service.IRecruitmentCycleService;
 import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.common.utils.SecurityUtil;
 import lombok.AllArgsConstructor;

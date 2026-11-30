@@ -1,7 +1,9 @@
-package club.boyuan.official.messaging;
+package club.boyuan.official.domain.recruitment.messaging;
+
+import club.boyuan.official.messaging.FeishuSyncMessage;
 
 import club.boyuan.official.infra.config.RabbitMQConfig;
-import club.boyuan.official.domain.interview.service.InterviewFeishuImportService;
+import club.boyuan.official.domain.recruitment.service.InterviewFeishuImportService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;

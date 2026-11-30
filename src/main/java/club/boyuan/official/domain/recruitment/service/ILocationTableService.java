@@ -1,7 +1,7 @@
-package club.boyuan.official.domain.interview.service;
+package club.boyuan.official.domain.recruitment.service;
 
-import club.boyuan.official.domain.interview.dto.LocationTableConfigDTO;
-import club.boyuan.official.domain.interview.dto.SaveLocationTableRequestDTO;
+import club.boyuan.official.domain.recruitment.dto.LocationTableConfigDTO;
+import club.boyuan.official.domain.recruitment.dto.SaveLocationTableRequestDTO;
 import club.boyuan.official.persistence.entity.CycleLocationFeishuTable;
 
 import java.util.List;

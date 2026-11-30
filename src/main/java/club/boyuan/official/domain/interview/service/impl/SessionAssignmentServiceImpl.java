@@ -9,7 +9,7 @@ import club.boyuan.official.domain.interview.service.IInterviewScheduleService;
 import club.boyuan.official.domain.interview.service.IInterviewSessionService;
 import club.boyuan.official.domain.interview.service.IInterviewTimeSlotService;
 import club.boyuan.official.domain.interview.service.ISessionAssignmentService;
-import club.boyuan.official.domain.resume.service.IRecruitmentCycleService;
+import club.boyuan.official.domain.recruitment.service.IRecruitmentCycleService;
 import club.boyuan.official.domain.resume.service.IResumeService;
 import club.boyuan.official.domain.resume.service.ResumeDataService;
 import club.boyuan.official.infra.notification.InterviewNotificationType;

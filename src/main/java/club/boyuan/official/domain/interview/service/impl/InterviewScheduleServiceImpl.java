@@ -1,5 +1,7 @@
 package club.boyuan.official.domain.interview.service.impl;
 
+import club.boyuan.official.domain.recruitment.service.IRecruitmentCycleService;
+
 import club.boyuan.official.domain.account.service.IUserService;
 
 import club.boyuan.official.domain.interview.dto.AutoAssignInterviewResponseDTO;

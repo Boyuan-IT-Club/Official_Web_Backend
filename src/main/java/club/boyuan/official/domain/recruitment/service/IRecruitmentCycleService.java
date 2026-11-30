@@ -1,6 +1,6 @@
-package club.boyuan.official.domain.resume.service;
+package club.boyuan.official.domain.recruitment.service;
 
-import club.boyuan.official.domain.resume.dto.OpenCycleDTO;
+import club.boyuan.official.domain.recruitment.dto.OpenCycleDTO;
 import club.boyuan.official.common.dto.PageResultDTO;
 import club.boyuan.official.persistence.entity.RecruitmentCycle;
 
