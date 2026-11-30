@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.user.service.impl;
+package club.boyuan.official.domain.organization.service.impl;
 
 import club.boyuan.official.common.exception.BusinessException;
 import club.boyuan.official.persistence.entity.Department;

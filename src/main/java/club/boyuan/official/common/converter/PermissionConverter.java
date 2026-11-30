@@ -1,6 +1,6 @@
 package club.boyuan.official.common.converter;
 
-import club.boyuan.official.domain.user.dto.PermissionDTO;
+import club.boyuan.official.domain.organization.dto.PermissionDTO;
 import club.boyuan.official.persistence.entity.Permission;
 import org.mapstruct.Mapper;
 

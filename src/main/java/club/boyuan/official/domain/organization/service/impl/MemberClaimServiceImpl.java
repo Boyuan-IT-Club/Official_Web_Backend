@@ -1,8 +1,8 @@
-package club.boyuan.official.domain.user.service.impl;
+package club.boyuan.official.domain.organization.service.impl;
 
 import club.boyuan.official.common.exception.BusinessException;
 import club.boyuan.official.common.exception.BusinessExceptionEnum;
-import club.boyuan.official.domain.user.service.MemberClaimService;
+import club.boyuan.official.domain.organization.service.MemberClaimService;
 import club.boyuan.official.persistence.entity.Department;
 import club.boyuan.official.persistence.entity.MemberClaim;
 import club.boyuan.official.persistence.entity.User;

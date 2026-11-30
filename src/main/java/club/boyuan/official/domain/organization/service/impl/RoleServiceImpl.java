@@ -1,18 +1,18 @@
-package club.boyuan.official.domain.user.service.impl;
+package club.boyuan.official.domain.organization.service.impl;
 
 
 import club.boyuan.official.common.converter.PermissionConverter;
 import club.boyuan.official.common.converter.RoleConverter;
 import club.boyuan.official.domain.organization.model.DevRole;
-import club.boyuan.official.domain.user.dto.PermissionDTO;
-import club.boyuan.official.domain.user.dto.RoleDTO;
+import club.boyuan.official.domain.organization.dto.PermissionDTO;
+import club.boyuan.official.domain.organization.dto.RoleDTO;
 import club.boyuan.official.persistence.entity.Permission;
 import club.boyuan.official.persistence.entity.Role;
 import club.boyuan.official.common.exception.BusinessException;
 import club.boyuan.official.common.exception.BusinessExceptionEnum;
 import club.boyuan.official.persistence.mapper.RoleMapper;
 import club.boyuan.official.persistence.mapper.RolePermissionMapper;
-import club.boyuan.official.domain.user.service.RoleService;
+import club.boyuan.official.domain.organization.service.RoleService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;

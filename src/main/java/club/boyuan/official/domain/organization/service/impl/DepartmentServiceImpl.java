@@ -1,12 +1,12 @@
-package club.boyuan.official.domain.user.service.impl;
+package club.boyuan.official.domain.organization.service.impl;
 
 import club.boyuan.official.common.converter.DepartmentConverter;
-import club.boyuan.official.domain.user.dto.DepartmentDTO;
+import club.boyuan.official.domain.organization.dto.DepartmentDTO;
 import club.boyuan.official.persistence.entity.Department;
 import club.boyuan.official.common.exception.BusinessException;
 import club.boyuan.official.common.exception.BusinessExceptionEnum;
 import club.boyuan.official.persistence.mapper.DepartmentMapper;
-import club.boyuan.official.domain.user.service.DepartmentService;
+import club.boyuan.official.domain.organization.service.DepartmentService;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
