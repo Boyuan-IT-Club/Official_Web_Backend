@@ -1,4 +1,7 @@
-package club.boyuan.official.domain.agent.controller;
+package club.boyuan.official.web.agent;
+
+import club.boyuan.official.domain.interview.service.EvaluationQuestionAccess;
+import club.boyuan.official.domain.agent.question.EvaluationQuestionScope;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -93,7 +96,7 @@ class AgentProxySecurityTest {
 
         @Bean
         AgentEvaluationProxyController evaluationController(AgentAdminClient client) {
-            return new AgentEvaluationProxyController(client, new ObjectMapper(), org.mockito.Mockito.mock(EvaluationQuestionScope.class));
+            return new AgentEvaluationProxyController(client, new ObjectMapper(), org.mockito.Mockito.mock(EvaluationQuestionScope.class), org.mockito.Mockito.mock(EvaluationQuestionAccess.class));
         }
 
         @Bean
