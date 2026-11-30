@@ -1,15 +1,15 @@
 package club.boyuan.official.persistence;
 
-import club.boyuan.official.domain.interview.dto.InterviewResultListItem;
-import club.boyuan.official.domain.interview.dto.BatchDecisionRequestDTO;
-import club.boyuan.official.domain.interview.dto.BatchDecisionResponseDTO;
-import club.boyuan.official.domain.interview.dto.InterviewResultResponseDTO;
+import club.boyuan.official.domain.admission.dto.InterviewResultListItem;
+import club.boyuan.official.domain.admission.dto.BatchDecisionRequestDTO;
+import club.boyuan.official.domain.admission.dto.BatchDecisionResponseDTO;
+import club.boyuan.official.domain.admission.dto.InterviewResultResponseDTO;
 import club.boyuan.official.domain.interview.dto.SendNotificationsRequestDTO;
-import club.boyuan.official.domain.interview.dto.PreAdmissionBatchRequestDTO;
-import club.boyuan.official.domain.interview.dto.PreAdmissionListResponseDTO;
-import club.boyuan.official.domain.interview.dto.PreAdmissionMutationResponseDTO;
-import club.boyuan.official.domain.interview.service.IInterviewResultService;
-import club.boyuan.official.domain.interview.service.PreAdmissionService;
+import club.boyuan.official.domain.admission.dto.PreAdmissionBatchRequestDTO;
+import club.boyuan.official.domain.admission.dto.PreAdmissionListResponseDTO;
+import club.boyuan.official.domain.admission.dto.PreAdmissionMutationResponseDTO;
+import club.boyuan.official.domain.admission.service.IInterviewResultService;
+import club.boyuan.official.domain.admission.service.PreAdmissionService;
 import club.boyuan.official.persistence.entity.InterviewResult;
 import club.boyuan.official.persistence.entity.PreAdmissionDraft;
 import org.junit.jupiter.api.AfterEach;
@@ -163,7 +163,7 @@ class AdmissionListScreeningIntegrationTest {
         assertEquals(0, preAdmissionService.finalizeCycle(cycleId));
         jdbc.update("UPDATE resume SET status=4 WHERE resume_id=?", a);
         assertEquals(1, count("SELECT COUNT(*) FROM interview_result WHERE result_id=? AND draft_dept_id IS NOT NULL AND screened_draft IS NULL AND draft_created_at IS NOT NULL",resultA));
-        var remove = new club.boyuan.official.domain.interview.dto.PreAdmissionRemoveRequestDTO();
+        var remove = new club.boyuan.official.domain.admission.dto.PreAdmissionRemoveRequestDTO();
         remove.setCycleId(cycleId);
         remove.setResultIds(List.of(resultE));
         assertEquals(1, preAdmissionService.remove(remove).getAffected());

@@ -1,10 +1,10 @@
-package club.boyuan.official.domain.interview.controller;
+package club.boyuan.official.web.admission;
 
-import club.boyuan.official.domain.interview.dto.BatchDecisionRequestDTO;
-import club.boyuan.official.domain.interview.dto.InterviewResultSaveDTO;
+import club.boyuan.official.domain.admission.dto.BatchDecisionRequestDTO;
+import club.boyuan.official.domain.admission.dto.InterviewResultSaveDTO;
 import club.boyuan.official.domain.interview.dto.SendNotificationsRequestDTO;
-import club.boyuan.official.domain.interview.service.IInterviewResultService;
-import club.boyuan.official.domain.interview.service.PreAdmissionService;
+import club.boyuan.official.domain.admission.service.IInterviewResultService;
+import club.boyuan.official.domain.admission.service.PreAdmissionService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;

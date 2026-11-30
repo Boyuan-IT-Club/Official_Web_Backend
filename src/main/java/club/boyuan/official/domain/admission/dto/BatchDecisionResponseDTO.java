@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.interview.dto;
+package club.boyuan.official.domain.admission.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

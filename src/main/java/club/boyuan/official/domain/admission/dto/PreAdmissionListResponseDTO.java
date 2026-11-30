@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.interview.dto;
+package club.boyuan.official.domain.admission.dto;
 
 import club.boyuan.official.persistence.entity.PreAdmissionDraft;
 import lombok.AllArgsConstructor;

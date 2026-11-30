@@ -1,4 +1,6 @@
-package club.boyuan.official.domain.interview.service;
+package club.boyuan.official.domain.admission.service;
+
+import club.boyuan.official.domain.interview.service.IInterviewScheduleService;
 
 import club.boyuan.official.integration.feishu.FeishuBitableClient;
 import club.boyuan.official.integration.feishu.FeishuBitableRecord;
