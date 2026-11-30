@@ -21,7 +21,7 @@ class R0RouteBaselineTest {
     }
 
     @Test
-    void baselineRoutesRemainAvailable() throws Exception {
+    void registeredRoutesMatchTheBaselineInBothDirections() throws Exception {
         var scanner = new ClassPathScanningCandidateComponentProvider(false);
         scanner.addIncludeFilter(new AnnotationTypeFilter(RestController.class));
         Map<String, Method> handlers = new HashMap<>();
@@ -49,7 +49,7 @@ class R0RouteBaselineTest {
             assertEquals(300, rows.size());
             for (String row : rows) {
                 var field = row.split("\\t");
-                Method handler = handlers.get(field[1] + " " + field[2]);
+                Method handler = handlers.remove(field[1] + " " + field[2]);
                 assertNotNull(handler, row);
                 if (field[3].equals("retired-410")) {
                     var controller = org.mockito.Mockito.mock(handler.getDeclaringClass(), org.mockito.Mockito.CALLS_REAL_METHODS);
@@ -57,6 +57,7 @@ class R0RouteBaselineTest {
                     assertEquals(410, response.getStatusCode().value(), row);
                 }
             }
+            assertTrue(handlers.isEmpty(), () -> "Registered routes missing from baseline: " + handlers.keySet());
         }
     }
 }
