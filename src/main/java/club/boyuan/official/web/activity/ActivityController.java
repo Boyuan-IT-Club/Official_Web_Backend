@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.activity.controller;
+package club.boyuan.official.web.activity;
 
 import club.boyuan.official.common.dto.ResponseMessage;
 import club.boyuan.official.common.utils.FileUploadUtil;
