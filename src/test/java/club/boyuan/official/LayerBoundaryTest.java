@@ -4,9 +4,14 @@ import com.tngtech.archunit.core.domain.JavaClass;
 import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 import com.tngtech.archunit.core.importer.ImportOption;
+import org.apache.ibatis.annotations.Mapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.core.annotation.AnnotatedElementUtils;
+import org.springframework.jdbc.core.JdbcOperations;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcOperations;
+import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Controller;
+import org.springframework.stereotype.Repository;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionOperations;
@@ -34,6 +39,13 @@ class LayerBoundaryTest {
                         .forEach(actual::add);
             }
             if (!AnnotatedElementUtils.hasAnnotation(type.reflect(), Controller.class)) continue;
+            if (!type.getPackageName().startsWith("club.boyuan.official.web.")
+                    && !type.getName().equals("club.boyuan.official.domain.interview.snapshot.EvaluationSnapshotController")) {
+                actual.add("HTTP outside web: " + type.getName());
+            }
+            type.getDirectDependenciesFromSelf().stream().map(d -> d.getTargetClass())
+                    .filter(LayerBoundaryTest::isStorageDependency)
+                    .forEach(t -> actual.add(type.getName() + " uses " + t.getName()));
             if (AnnotatedElementUtils.hasAnnotation(type.reflect(), Transactional.class)) {
                 actual.add("@Transactional " + type.getName());
             }
@@ -58,5 +70,16 @@ class LayerBoundaryTest {
             return "New violations:\n" + String.join("\n", added)
                     + "\nRemove resolved entries from the baseline:\n" + String.join("\n", removed);
         });
+    }
+
+    private static boolean isStorageDependency(JavaClass target) {
+        String name = target.getName();
+        return name.startsWith("club.boyuan.official.persistence.mapper.")
+                || name.startsWith("club.boyuan.official.persistence.repository.")
+                || target.isAnnotatedWith(Mapper.class)
+                || target.isAnnotatedWith(Repository.class)
+                || target.isAssignableTo(JdbcOperations.class)
+                || target.isAssignableTo(NamedParameterJdbcOperations.class)
+                || target.isAssignableTo(JdbcClient.class);
     }
 }
