@@ -2,7 +2,7 @@ package club.boyuan.official.messaging.outbox;
 
 import club.boyuan.official.infra.config.OutboxProperties;
 import club.boyuan.official.infra.config.RabbitMQConfig;
-import club.boyuan.official.messaging.DeliveryLedger;
+import club.boyuan.official.domain.notification.service.DeliveryLedger;
 import club.boyuan.official.messaging.FeishuSyncMessage;
 import club.boyuan.official.messaging.InterviewBookingMessage;
 import com.fasterxml.jackson.databind.ObjectMapper;

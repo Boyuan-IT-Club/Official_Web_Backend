@@ -51,7 +51,7 @@ public class ResumeController {
     private final IUserService userService;
     private final club.boyuan.official.persistence.mapper.ResumeMapper resumeMapper;
     private final club.boyuan.official.persistence.mapper.RecruitmentCycleMapper recruitmentCycleMapper;
-    private final club.boyuan.official.domain.interview.service.InterviewNotificationService interviewNotificationService;
+    private final club.boyuan.official.domain.notification.service.InterviewNotificationService interviewNotificationService;
 
 
     /** 三态化：草稿且周期已截止 → 状态 3（已截止未提交），仅影响展示层 */

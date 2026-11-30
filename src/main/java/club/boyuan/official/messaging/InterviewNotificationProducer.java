@@ -1,6 +1,8 @@
 package club.boyuan.official.messaging;
 
-import club.boyuan.official.infra.notification.InterviewNotificationType;
+import club.boyuan.official.domain.notification.service.DeliveryLedger;
+
+import club.boyuan.official.domain.notification.InterviewNotificationType;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;

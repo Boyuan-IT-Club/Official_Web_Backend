@@ -1,5 +1,8 @@
 package club.boyuan.official.web.admission;
 
+import club.boyuan.official.domain.notification.dto.SendNotificationsRequestDTO;
+import club.boyuan.official.domain.notification.dto.SendNotificationsResponseDTO;
+
 import club.boyuan.official.domain.admission.dto.BatchDecisionRequestDTO;
 import club.boyuan.official.domain.admission.dto.BatchDecisionResponseDTO;
 import club.boyuan.official.domain.admission.dto.InterviewResultResponseDTO;

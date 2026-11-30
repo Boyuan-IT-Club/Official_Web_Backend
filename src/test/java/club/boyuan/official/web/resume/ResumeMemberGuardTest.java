@@ -57,7 +57,7 @@ class ResumeMemberGuardTest {
                 userService,
                 mock(club.boyuan.official.persistence.mapper.ResumeMapper.class),
                 mock(club.boyuan.official.persistence.mapper.RecruitmentCycleMapper.class),
-                mock(club.boyuan.official.domain.interview.service.InterviewNotificationService.class));
+                mock(club.boyuan.official.domain.notification.service.InterviewNotificationService.class));
 
         member = new User();
         member.setUserId(2);

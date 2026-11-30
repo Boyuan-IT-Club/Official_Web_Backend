@@ -12,7 +12,7 @@ import club.boyuan.official.domain.interview.service.ISessionAssignmentService;
 import club.boyuan.official.domain.recruitment.service.IRecruitmentCycleService;
 import club.boyuan.official.domain.resume.service.IResumeService;
 import club.boyuan.official.domain.resume.service.ResumeDataService;
-import club.boyuan.official.infra.notification.InterviewNotificationType;
+import club.boyuan.official.domain.notification.InterviewNotificationType;
 import club.boyuan.official.persistence.entity.Department;
 import club.boyuan.official.persistence.entity.InterviewNotificationLog;
 import club.boyuan.official.persistence.entity.InterviewPreference;
