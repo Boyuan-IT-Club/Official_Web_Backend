@@ -1,4 +1,3 @@
-HTTP outside web: club.boyuan.official.domain.activity.controller.ActivityController
 HTTP outside web: club.boyuan.official.domain.agent.controller.AgentAdminController
 HTTP outside web: club.boyuan.official.domain.agent.controller.AgentEvaluationProxyController
 HTTP outside web: club.boyuan.official.domain.agent.controller.AgentKbAdminController

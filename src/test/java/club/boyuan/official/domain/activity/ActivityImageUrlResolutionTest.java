@@ -1,6 +1,6 @@
 package club.boyuan.official.domain.activity;
 
-import club.boyuan.official.domain.activity.controller.ActivityController;
+import club.boyuan.official.web.activity.ActivityController;
 import club.boyuan.official.domain.activity.service.IActivityService;
 import club.boyuan.official.infra.storage.CosStorageService;
 import club.boyuan.official.persistence.entity.Activity;
