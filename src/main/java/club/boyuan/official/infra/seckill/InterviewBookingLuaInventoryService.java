@@ -1,6 +1,5 @@
 package club.boyuan.official.infra.seckill;
 
-import club.boyuan.official.infra.config.InterviewBookingSeckillProperties;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.ClassPathResource;
