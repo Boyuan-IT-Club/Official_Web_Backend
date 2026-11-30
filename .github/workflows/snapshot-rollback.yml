@@ -1,0 +1,138 @@
+name: Evaluation snapshot image rollback
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/snapshot-rollback.yml'
+      - 'ops/tests/snapshot_rollback*'
+      - 'src/main/java/club/boyuan/official/domain/interview/snapshot/**'
+      - 'src/main/java/club/boyuan/official/web/security/**'
+      - 'src/test/resources/contracts/r6/evaluation-snapshots.json'
+      - 'Dockerfile'
+  workflow_dispatch:
+    inputs:
+      rollback_ref:
+        description: Full commit SHA of the previous compatible release
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: snapshot-ci
+          MYSQL_DATABASE: official_snapshot_ci
+          MYSQL_ROOT_HOST: '%'
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping -h 127.0.0.1" --health-interval=5s --health-timeout=5s --health-retries=20
+      redis:
+        image: redis:7
+        ports: ['6379:6379']
+      rabbitmq:
+        image: rabbitmq:3-management
+        env:
+          RABBITMQ_DEFAULT_USER: fixture
+          RABBITMQ_DEFAULT_PASS: snapshot-ci
+        ports: ['5672:5672']
+    env:
+      DB_NAME: official_snapshot_ci
+      DB_USERNAME: root
+      DB_PASSWORD: snapshot-ci
+      MYSQL_PWD: snapshot-ci
+      MYSQL_PORT: '3306'
+      MIGRATION_URL: jdbc:mysql://127.0.0.1:3306/official_snapshot_ci?allowPublicKeyRetrieval=true&useSSL=false
+      MIGRATION_USER: root
+      MIGRATION_PASSWORD: snapshot-ci
+      REDIS_PORT: '6379'
+      RABBITMQ_HOST: 127.0.0.1
+      RABBITMQ_PORT: '5672'
+      RABBITMQ_USERNAME: fixture
+      RABBITMQ_PASSWORD: snapshot-ci
+      MAIL_HOST: 127.0.0.1
+      MAIL_USERNAME: fixture
+      MAIL_PASSWORD: fixture
+      JWT_EXPIRATION: '3600000'
+    steps:
+      - name: Select exact commits
+        env:
+          CANDIDATE: ${{ github.event.pull_request.head.sha || github.sha }}
+          ROLLBACK: ${{ github.event.pull_request.base.sha || inputs.rollback_ref }}
+        run: |
+          [[ "$CANDIDATE" =~ ^[0-9a-f]{40}$ && "$ROLLBACK" =~ ^[0-9a-f]{40}$ ]]
+          printf 'candidate=%s rollback=%s\n' "$CANDIDATE" "$ROLLBACK"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha || inputs.rollback_ref }}
+          path: previous
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Build both release images
+        run: |
+          mv previous "$RUNNER_TEMP/previous-release"
+          build_image() {
+            (cd "$1" && ./mvnw -B clean package -DskipTests)
+            docker build --tag "official-rollback:$2" "$1"
+          }
+          build_image "$RUNNER_TEMP/previous-release" previous
+          build_image . candidate
+      - name: Migrate the disposable database
+        run: |
+          mysql -h 127.0.0.1 -uroot -e 'ALTER DATABASE official_snapshot_ci CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci'
+          for tag in previous candidate; do
+            docker run --rm --network host -e MIGRATION_URL -e MIGRATION_USER -e MIGRATION_PASSWORD \
+              --entrypoint java "official-rollback:$tag" -cp app.jar club.boyuan.official.infra.db.MigrateSchema
+          done
+      - name: Read a confirmed snapshot after replacing the candidate
+        run: |
+          if ! command -v htpasswd >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y apache2-utils
+          fi
+          export SNAPSHOT_FIXTURE_PASSWORD="$(openssl rand -hex 24)"
+          export JWT_SECRET="$(openssl rand -hex 32)"
+          export EVALUATION_SNAPSHOT_SERVICE_TOKEN="$(openssl rand -hex 24)"
+          hash="$(htpasswd -niBC 5 fixture <<< "$SNAPSHOT_FIXTURE_PASSWORD")"
+          { printf "SET @fixture_hash='%s';\n" "${hash#fixture:}"; cat ops/tests/snapshot_rollback_seed.sql; } \
+            | mysql -h 127.0.0.1 -uroot official_snapshot_ci
+          checkpoint="$RUNNER_TEMP/confirmed-snapshot.json"
+          for tag in candidate previous; do
+            name="snapshot-$tag"
+            docker run --detach --name "$name" --network host \
+              -e SERVER_ADDRESS=127.0.0.1 -e SERVER_PORT=18080 \
+              -e SPRING_DATASOURCE_URL="$MIGRATION_URL" -e DB_NAME -e MYSQL_PORT -e DB_USERNAME -e DB_PASSWORD \
+              -e SPRING_DATA_REDIS_HOST=127.0.0.1 -e REDIS_PORT \
+              -e RABBITMQ_HOST -e RABBITMQ_PORT -e RABBITMQ_USERNAME -e RABBITMQ_PASSWORD \
+              -e MAIL_HOST -e MAIL_USERNAME -e MAIL_PASSWORD -e JWT_SECRET -e JWT_EXPIRATION \
+              -e OUTBOX_ENABLED=false -e INTERVIEW_NOTIFICATION_ENABLED=false \
+              -e SPRING_RABBITMQ_LISTENER_SIMPLE_AUTO_STARTUP=false \
+              -e EVALUATION_SNAPSHOT_SERVICE_TOKEN -e EVALUATION_HTTP_WRITES_ENABLED=true "official-rollback:$tag"
+            curl --fail --silent --retry 50 --retry-all-errors --retry-delay 1 --max-time 4 \
+              http://127.0.0.1:18080/api/health > /dev/null
+            mode=write
+            if [[ "$tag" == previous ]]; then mode=read; fi
+            python3 ops/tests/snapshot_rollback.py "$mode" "$checkpoint"
+            docker stop "$name"
+          done
+      - name: Show startup errors
+        if: failure()
+        run: |
+          for name in snapshot-candidate snapshot-previous; do
+            if docker container inspect "$name" >/dev/null 2>&1; then
+              docker logs "$name" 2>&1 | grep -E 'APPLICATION FAILED|ERROR|Caused by:' | tail -25 || true
+            fi
+          done

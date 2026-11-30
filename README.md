@@ -27,26 +27,24 @@ Official 是一个社团管理系统，旨在为社团提供完整的成员管�
 - Java 21
 
 ### 代码结构
-采用顶层语义分区（方案 C）：
 
-```
-club.boyuan.official
-├─ domain/        业务域，按功能聚合 controller + service + service.impl + dto
-│   ├─ user/      （含 auth/role/permission/department 及其 dto）
-│   ├─ resume/    ├─ interview/（含 scheduling 排期算法与 dto）
-│   ├─ activity/  └─ system/（含 global-search dto）
-├─ persistence/   持久化内核：entity + mapper 接口（对应 resources/mapper/*.xml）
-├─ integration/   外部系统集成：feishu 飞书（含其 dto）
-├─ messaging/     消息：RabbitMQ 配置 + outbox 事务发件箱
-├─ infra/         基础设施：config / filter / ratelimit / sse / seckill / scheduler / notification
-├─ common/        通用能力：exception / utils / converter(MapStruct) 及跨域 dto（ResponseMessage、PageResultDTO）
-└─ OfficialApplication
+官网后端使用单个 Maven 工程，构建产物为一个 Spring Boot JAR。按请求所涉及的功能，可以在 `src/main/java/club/boyuan/official` 下找到 HTTP 入口、业务规则和数据访问代码。
+
+```text
+club.boyuan.official/
+├── web/           按功能组织的 HTTP 入口，以及 security、ratelimit、sse 等请求处理代码
+├── domain/        账号、组织、招新、简历、测评、档案、面试、录取、通知等业务规则
+├── persistence/   实体、Mapper、查询投影与 Repository
+├── integration/   Agent、飞书、COS、邮件配置、RabbitMQ 发布确认、Redis 限流和任务推送
+├── messaging/     消息体、生产者和 outbox 事务入箱与投递轮询
+├── infra/         共享框架配置、数据库迁移启动逻辑和预约库存脚本适配
+├── common/        通用响应、异常、转换器和工具
+└── OfficialApplication.java
 ```
 
-DTO 按所属功能就近归入 `domain.<feature>.dto` 与 `integration.feishu.dto`，仅 `ResponseMessage`、
-`PageResultDTO` 等跨域通用响应保留在 `common.dto`。其中 `@MapperScan` 指向 `persistence.mapper`，
-`type-aliases-package` 指向 `persistence.entity`，Mapper XML 的 `namespace` 与 `resultType/parameterType`
-均使用对应的全限定类名。
+例如，Workbench 调用的成员接口从 `web/organization` 进入，由 `domain/organization` 处理研发组资格和版本，数据库操作在 `persistence/repository`。查询公开图片从 `web/file` 进入 `integration/storage`。四项评价快照 HTTP 映射集中在 `domain/interview/snapshot/EvaluationSnapshotController`，与包内快照实现一起维护。
+
+功能专用的 DTO 随对应业务域或适配器，通用响应在 `common/dto`。MyBatis 扫描 `persistence.mapper`，实体别名包为 `persistence.entity`，Mapper XML 位于 `src/main/resources/mapper`。
 
 ### Maven 仓库说明
 本项目通过 `.mvn/settings.xml` + `.mvn/maven.config` 强制使用 Maven 中央仓库，
