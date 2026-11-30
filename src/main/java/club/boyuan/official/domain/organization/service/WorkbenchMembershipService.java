@@ -1,4 +1,10 @@
-package club.boyuan.official.domain.workbench;
+package club.boyuan.official.domain.organization.service;
+
+import club.boyuan.official.domain.organization.error.WorkbenchMembershipException.Reason;
+
+import club.boyuan.official.domain.organization.error.WorkbenchMembershipException;
+import club.boyuan.official.domain.organization.model.DevRole;
+import club.boyuan.official.domain.organization.query.CandidateSearch;
 
 import club.boyuan.official.common.utils.SecurityUtil;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -7,8 +13,8 @@ import java.util.ArrayList;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.http.HttpStatus;
-import org.springframework.jdbc.core.JdbcTemplate;
+import club.boyuan.official.persistence.repository.WorkbenchMemberRepository;
+import club.boyuan.official.persistence.repository.WorkbenchMemberRepository.Account;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
@@ -46,14 +52,12 @@ public class WorkbenchMembershipService {
 
     public record Name(long id, String name) {}
 
-    private record Account(int id, String name, int status, boolean deleted, long version) {}
-
-    private final JdbcTemplate jdbc;
+    private final WorkbenchMemberRepository members;
     private final DevMembershipLedger ledger;
     private final UserRoleService roles;
 
-    public WorkbenchMembershipService(JdbcTemplate jdbc, DevMembershipLedger ledger, UserRoleService roles) {
-        this.jdbc = jdbc;
+    public WorkbenchMembershipService(WorkbenchMemberRepository members, DevMembershipLedger ledger, UserRoleService roles) {
+        this.members = members;
         this.ledger = ledger;
         this.roles = roles;
     }
@@ -70,26 +74,10 @@ public class WorkbenchMembershipService {
         CandidateSearch.Query query = CandidateSearch.parse(raw, page, size);
         if (query.blank()) return new CandidatePage(List.of(), false);
         long offset = (query.page() - 1L) * query.size();
-        List<Candidate> rows = jdbc.query("""
-            SELECT u.user_id, u.name,
-              EXISTS (
-                SELECT 1 FROM user_role ur
-                JOIN role r ON r.role_id = ur.role_id AND r.role_code = ?
-                WHERE ur.user_id = u.user_id
-              ) AS bound
-            FROM `user` u
-            WHERE u.is_deleted = 0 AND u.status = 1
-              AND (u.name LIKE ? ESCAPE '\\\\' OR (? IS NOT NULL AND u.user_id = ?))
-            ORDER BY u.name ASC, u.user_id ASC
-            LIMIT ? OFFSET ?
-            """,
-            (rs, row) -> new Candidate(Integer.toString(rs.getInt(1)), rs.getString(2), rs.getBoolean(3)),
-            DevRole.CODE,
-            CandidateSearch.like(query.text()),
-            query.exactId(),
-            query.exactId(),
-            query.size() + 1,
-            offset);
+        List<Candidate> rows = members.candidates(DevRole.CODE, CandidateSearch.like(query.text()),
+                query.exactId(), query.size() + 1, offset).stream()
+            .map(row -> new Candidate(Integer.toString(row.id()), row.name(), row.bound()))
+            .toList();
         boolean hasMore = rows.size() > query.size();
         if (hasMore) rows = new ArrayList<>(rows.subList(0, query.size()));
         return new CandidatePage(rows, hasMore);
@@ -100,7 +88,7 @@ public class WorkbenchMembershipService {
         Account operator = lockForChange(userId);
         Account target = requirePresent(userId);
         if (target.deleted()) throw missing();
-        if (target.status() != 1) throw new WorkbenchMembershipException(HttpStatus.CONFLICT, "账号已停用");
+        if (target.status() != 1) throw new WorkbenchMembershipException(Reason.ACCOUNT_DISABLED, "账号已停用");
         Integer roleId = requireRole();
         if (!ledger.bound(target.id())) roles.addRoleToUser(target.id(), roleId);
         DevMemberState state = stateOf(target.id());
@@ -130,28 +118,9 @@ public class WorkbenchMembershipService {
     public SnapshotPage reconcile(String cursor, int limit) {
         long after = parseCursor(cursor);
         int size = limit < 1 ? 200 : Math.min(limit, 500);
-        List<Snapshot> rows = jdbc.query("""
-            SELECT u.user_id, u.status, u.is_deleted, u.workbench_membership_version,
-              EXISTS (
-                SELECT 1 FROM user_role ur
-                JOIN role r ON r.role_id = ur.role_id AND r.role_code = ?
-                WHERE ur.user_id = u.user_id
-              ) AS bound
-            FROM `user` u
-            WHERE u.user_id > ?
-              AND (
-                u.workbench_membership_version > 0
-                OR EXISTS (
-                  SELECT 1 FROM user_role ur
-                  JOIN role r ON r.role_id = ur.role_id AND r.role_code = ?
-                  WHERE ur.user_id = u.user_id
-                )
-              )
-            ORDER BY u.user_id ASC
-            LIMIT ?
-            """,
-            (rs, row) -> snapshot(rs.getInt(1), rs.getInt(2), rs.getInt(3) != 0, rs.getLong(4), rs.getBoolean(5)),
-            DevRole.CODE, after, DevRole.CODE, size + 1);
+        List<Snapshot> rows = members.snapshots(DevRole.CODE, after, size + 1).stream()
+            .map(row -> snapshot(row.id(), row.status(), row.deleted(), row.version(), row.bound()))
+            .toList();
         String next = null;
         if (rows.size() > size) {
             rows = new ArrayList<>(rows.subList(0, size));
@@ -162,7 +131,7 @@ public class WorkbenchMembershipService {
 
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public Snapshot one(int userId) {
-        Account account = account(userId);
+        Account account = members.byId(userId);
         if (account == null) {
             return new Snapshot(Integer.toString(userId), false, true, false, "0");
         }
@@ -171,14 +140,9 @@ public class WorkbenchMembershipService {
 
     public List<Name> names(List<Long> ids) {
         if (ids == null || ids.isEmpty() || ids.size() > 100 || ids.stream().anyMatch(id -> id == null || id <= 0 || id > Integer.MAX_VALUE)) {
-            throw new WorkbenchMembershipException(HttpStatus.BAD_REQUEST, "每次可查询 1 至 100 个成员");
+            throw new WorkbenchMembershipException(Reason.INVALID_INPUT, "每次可查询 1 至 100 个成员");
         }
-        String marks = String.join(",", ids.stream().map(id -> "?").toList());
-        Object[] args = ids.stream().map(Long::intValue).toArray();
-        return jdbc.query(
-            "SELECT user_id, name FROM `user` WHERE is_deleted = 0 AND user_id IN (" + marks + ")",
-            (rs, row) -> new Name(rs.getLong(1), rs.getString(2)),
-            args);
+        return members.names(ids).stream().map(row -> new Name(row.id(), row.name())).toList();
     }
 
     private Snapshot snapshot(int id, int status, boolean deleted, long version, boolean bound) {
@@ -199,9 +163,9 @@ public class WorkbenchMembershipService {
 
     private AccessContext contextOf(Account account) {
         boolean bound = !account.deleted() && ledger.bound(account.id());
-        boolean roleEnabled = roleEnabled();
-        boolean access = !account.deleted() && account.status() == 1 && bound && roleEnabled && permitted(account.id(), DevRole.ACCESS);
-        boolean manage = access && permitted(account.id(), DevRole.MANAGE);
+        boolean roleEnabled = members.roleEnabled(DevRole.CODE);
+        boolean access = !account.deleted() && account.status() == 1 && bound && roleEnabled && members.hasPermission(account.id(), DevRole.ACCESS);
+        boolean manage = access && members.hasPermission(account.id(), DevRole.MANAGE);
         return new AccessContext(
             Integer.toString(account.id()),
             account.name(),
@@ -210,24 +174,6 @@ public class WorkbenchMembershipService {
             manage,
             Long.toString(account.version()),
             account.deleted());
-    }
-
-    private boolean roleEnabled() {
-        Integer status = jdbc.query("""
-            SELECT status FROM role WHERE role_code = ?
-            """, rs -> rs.next() ? rs.getInt(1) : null, DevRole.CODE);
-        return status != null && status == 1;
-    }
-
-    private boolean permitted(int userId, String code) {
-        Integer count = jdbc.queryForObject("""
-            SELECT COUNT(*) FROM user_role ur
-            JOIN role r ON r.role_id = ur.role_id AND r.status = 1
-            JOIN role_permission rp ON rp.role_id = r.role_id
-            JOIN permission p ON p.permission_id = rp.permission_id
-            WHERE ur.user_id = ? AND p.permission_code = ?
-            """, Integer.class, userId, code);
-        return count != null && count > 0;
     }
 
     private Account lockForChange(int targetId) {
@@ -240,47 +186,33 @@ public class WorkbenchMembershipService {
     private Account requireManager() {
         Account account = operator();
         if (!contextOf(account).canManageMembers()) {
-            throw new WorkbenchMembershipException(HttpStatus.FORBIDDEN, "没有成员管理权限");
+            throw new WorkbenchMembershipException(Reason.MANAGER_REQUIRED, "没有成员管理权限");
         }
         return account;
     }
 
     private Account operator() {
-        String username = SecurityUtil.getCurrentUsername();
-        List<Account> rows = jdbc.query("""
-            SELECT user_id, name, status, is_deleted, workbench_membership_version
-            FROM `user` WHERE username = ?
-            """, (rs, row) -> new Account(
-            rs.getInt(1), rs.getString(2), rs.getInt(3), rs.getInt(4) != 0, rs.getLong(5)), username);
-        if (rows.isEmpty()) throw new WorkbenchMembershipException(HttpStatus.UNAUTHORIZED, "登录已失效");
-        return rows.get(0);
-    }
-
-    private Account requirePresent(int userId) {
-        Account account = account(userId);
-        if (account == null) throw missing();
+        Account account = members.byUsername(SecurityUtil.getCurrentUsername());
+        if (account == null) throw new WorkbenchMembershipException(Reason.LOGIN_EXPIRED, "登录已失效");
         return account;
     }
 
-    private Account account(int userId) {
-        List<Account> rows = jdbc.query("""
-            SELECT user_id, name, status, is_deleted, workbench_membership_version
-            FROM `user` WHERE user_id = ?
-            """, (rs, row) -> new Account(
-            rs.getInt(1), rs.getString(2), rs.getInt(3), rs.getInt(4) != 0, rs.getLong(5)), userId);
-        return rows.isEmpty() ? null : rows.get(0);
+    private Account requirePresent(int userId) {
+        Account account = members.byId(userId);
+        if (account == null) throw missing();
+        return account;
     }
 
     private Integer requireRole() {
         Integer roleId = ledger.devRoleId();
         if (roleId == null) {
-            throw new WorkbenchMembershipException(HttpStatus.SERVICE_UNAVAILABLE, "研发组角色尚未初始化");
+            throw new WorkbenchMembershipException(Reason.ROLE_UNAVAILABLE, "研发组角色尚未初始化");
         }
         return roleId;
     }
 
     private static WorkbenchMembershipException missing() {
-        return new WorkbenchMembershipException(HttpStatus.NOT_FOUND, "目标账号不存在");
+        return new WorkbenchMembershipException(Reason.ACCOUNT_MISSING, "目标账号不存在");
     }
 
     private static long parseCursor(String cursor) {
@@ -290,7 +222,7 @@ public class WorkbenchMembershipService {
             if (value < 0) throw new NumberFormatException();
             return value;
         } catch (NumberFormatException e) {
-            throw new WorkbenchMembershipException(HttpStatus.BAD_REQUEST, "游标无效");
+            throw new WorkbenchMembershipException(Reason.INVALID_INPUT, "游标无效");
         }
     }
 }

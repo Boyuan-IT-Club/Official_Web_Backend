@@ -3,7 +3,7 @@ package club.boyuan.official.domain.user.service.impl;
 
 import club.boyuan.official.common.converter.PermissionConverter;
 import club.boyuan.official.common.converter.RoleConverter;
-import club.boyuan.official.domain.workbench.DevRole;
+import club.boyuan.official.domain.organization.model.DevRole;
 import club.boyuan.official.domain.user.dto.PermissionDTO;
 import club.boyuan.official.domain.user.dto.RoleDTO;
 import club.boyuan.official.persistence.entity.Permission;
