@@ -1,7 +1,7 @@
-package club.boyuan.official.domain.interview.service.impl;
+package club.boyuan.official.domain.admission.service.impl;
 
 import club.boyuan.official.common.exception.BusinessException;
-import club.boyuan.official.domain.interview.dto.PreAdmissionBatchRequestDTO;
+import club.boyuan.official.domain.admission.dto.PreAdmissionBatchRequestDTO;
 import club.boyuan.official.persistence.entity.Department;
 import club.boyuan.official.persistence.entity.PreAdmissionDraft;
 import club.boyuan.official.persistence.mapper.DepartmentMapper;

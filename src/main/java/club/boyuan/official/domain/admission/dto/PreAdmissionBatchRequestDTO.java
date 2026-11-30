@@ -1,4 +1,4 @@
-package club.boyuan.official.domain.interview.dto;
+package club.boyuan.official.domain.admission.dto;
 
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;

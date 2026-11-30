@@ -1,12 +1,12 @@
-package club.boyuan.official.domain.interview.service.impl;
+package club.boyuan.official.domain.admission.service.impl;
 
 import club.boyuan.official.common.exception.BusinessException;
 import club.boyuan.official.common.exception.BusinessExceptionEnum;
-import club.boyuan.official.domain.interview.dto.PreAdmissionBatchRequestDTO;
-import club.boyuan.official.domain.interview.dto.PreAdmissionListResponseDTO;
-import club.boyuan.official.domain.interview.dto.PreAdmissionMutationResponseDTO;
-import club.boyuan.official.domain.interview.dto.PreAdmissionRemoveRequestDTO;
-import club.boyuan.official.domain.interview.service.PreAdmissionService;
+import club.boyuan.official.domain.admission.dto.PreAdmissionBatchRequestDTO;
+import club.boyuan.official.domain.admission.dto.PreAdmissionListResponseDTO;
+import club.boyuan.official.domain.admission.dto.PreAdmissionMutationResponseDTO;
+import club.boyuan.official.domain.admission.dto.PreAdmissionRemoveRequestDTO;
+import club.boyuan.official.domain.admission.service.PreAdmissionService;
 import club.boyuan.official.domain.account.service.IUserService;
 import club.boyuan.official.persistence.entity.Department;
 import club.boyuan.official.persistence.entity.PreAdmissionDraft;

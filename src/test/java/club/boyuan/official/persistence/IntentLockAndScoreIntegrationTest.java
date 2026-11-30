@@ -4,7 +4,7 @@ import club.boyuan.official.common.exception.BusinessException;
 import club.boyuan.official.common.exception.BusinessExceptionEnum;
 import club.boyuan.official.domain.interview.dto.SubmitInterviewPreferenceRequestDTO;
 import club.boyuan.official.domain.interview.service.IInterviewPreferenceService;
-import club.boyuan.official.domain.interview.service.IInterviewResultService;
+import club.boyuan.official.domain.admission.service.IInterviewResultService;
 import club.boyuan.official.persistence.entity.InterviewResult;
 import club.boyuan.official.persistence.mapper.InterviewResultMapper;
 import club.boyuan.official.domain.resume.service.IResumeService;

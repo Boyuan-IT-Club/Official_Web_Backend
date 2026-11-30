@@ -1,4 +1,14 @@
-package club.boyuan.official.domain.interview.controller;
+package club.boyuan.official.web.admission;
+
+import club.boyuan.official.domain.admission.dto.BatchDecisionRequestDTO;
+import club.boyuan.official.domain.admission.dto.BatchDecisionResponseDTO;
+import club.boyuan.official.domain.admission.dto.InterviewResultResponseDTO;
+import club.boyuan.official.domain.admission.dto.InterviewResultSaveDTO;
+import club.boyuan.official.domain.admission.dto.PreAdmissionBatchRequestDTO;
+import club.boyuan.official.domain.admission.dto.PreAdmissionFinalizeRequestDTO;
+import club.boyuan.official.domain.admission.dto.PreAdmissionListResponseDTO;
+import club.boyuan.official.domain.admission.dto.PreAdmissionMutationResponseDTO;
+import club.boyuan.official.domain.admission.dto.PreAdmissionRemoveRequestDTO;
 
 import club.boyuan.official.web.interview.SessionAssignmentController;
 
@@ -7,8 +17,8 @@ import java.util.Map;
 import club.boyuan.official.common.dto.*;
 import club.boyuan.official.domain.interview.dto.*;
 import club.boyuan.official.persistence.entity.InterviewResult;
-import club.boyuan.official.domain.interview.service.IInterviewResultService;
-import club.boyuan.official.domain.interview.service.PreAdmissionService;
+import club.boyuan.official.domain.admission.service.IInterviewResultService;
+import club.boyuan.official.domain.admission.service.PreAdmissionService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

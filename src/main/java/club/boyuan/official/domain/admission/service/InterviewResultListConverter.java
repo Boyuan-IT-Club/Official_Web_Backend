@@ -1,6 +1,6 @@
-package club.boyuan.official.domain.interview.service;
+package club.boyuan.official.domain.admission.service;
 
-import club.boyuan.official.domain.interview.dto.InterviewResultListItem;
+import club.boyuan.official.domain.admission.dto.InterviewResultListItem;
 import club.boyuan.official.persistence.projection.InterviewResultListRow;
 import org.mapstruct.Mapper;
 import org.mapstruct.ReportingPolicy;

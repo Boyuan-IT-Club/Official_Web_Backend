@@ -1,9 +1,9 @@
-package club.boyuan.official.domain.interview.service;
+package club.boyuan.official.domain.admission.service;
 
-import club.boyuan.official.domain.interview.dto.BatchDecisionRequestDTO;
-import club.boyuan.official.domain.interview.dto.BatchDecisionResponseDTO;
-import club.boyuan.official.domain.interview.dto.InterviewResultResponseDTO;
-import club.boyuan.official.domain.interview.dto.InterviewResultSaveDTO;
+import club.boyuan.official.domain.admission.dto.BatchDecisionRequestDTO;
+import club.boyuan.official.domain.admission.dto.BatchDecisionResponseDTO;
+import club.boyuan.official.domain.admission.dto.InterviewResultResponseDTO;
+import club.boyuan.official.domain.admission.dto.InterviewResultSaveDTO;
 import club.boyuan.official.domain.interview.dto.SendNotificationsRequestDTO;
 import club.boyuan.official.domain.interview.dto.SendNotificationsResponseDTO;
 import club.boyuan.official.persistence.entity.InterviewResult;

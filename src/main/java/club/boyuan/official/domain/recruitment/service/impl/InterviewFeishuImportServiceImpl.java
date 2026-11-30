@@ -10,7 +10,7 @@ import club.boyuan.official.common.exception.BusinessException;
 import club.boyuan.official.domain.recruitment.feishu.FeishuImportExecutor;
 import club.boyuan.official.integration.feishu.FeishuSyncProgressCallback;
 import club.boyuan.official.integration.feishu.FeishuSyncTaskType;
-import club.boyuan.official.domain.interview.service.InterviewResultImport;
+import club.boyuan.official.domain.admission.service.InterviewResultImport;
 import club.boyuan.official.integration.feishu.FeishuSyncTaskRecord;
 import club.boyuan.official.integration.feishu.FeishuSyncTaskRedisStore;
 import club.boyuan.official.integration.feishu.FeishuSyncTaskStatus;
