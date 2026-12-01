@@ -160,6 +160,7 @@ public class JwtAuthenticationFilter implements Filter {
         // 创建认证对象并设置权限
         UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
                 claims.getSubject(), null, authorities);
+        authentication.setDetails(claims.get("userId", Integer.class));
         
         // 设置认证信息到上下文
         SecurityContextHolder.getContext().setAuthentication(authentication);

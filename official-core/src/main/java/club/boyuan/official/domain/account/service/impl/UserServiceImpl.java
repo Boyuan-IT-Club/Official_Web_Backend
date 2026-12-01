@@ -24,6 +24,7 @@ import club.boyuan.official.domain.organization.service.DevMembershipLedger;
 import club.boyuan.official.common.utils.GitHubAccountUtil;
 import club.boyuan.official.common.utils.JwtTokenUtil;
 import club.boyuan.official.common.utils.PasswordValidator;
+import club.boyuan.official.common.utils.SecurityUtil;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import lombok.AllArgsConstructor;
 import org.slf4j.Logger;
@@ -327,6 +328,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User>implements IUs
         if (userId == null || status == null) {
             throw new BusinessException(BusinessExceptionEnum.MISSING_REQUIRED_FIELD);
         }
+        validateStatusChange(List.of(userId), status);
         User user = getUserById(userId);
         if (user == null) {
             throw new BusinessException(BusinessExceptionEnum.USER_NOT_FOUND);
@@ -335,9 +337,9 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User>implements IUs
         if (PermissionUtils.hasAdminRole(user)) {
             throw new BusinessException(BusinessExceptionEnum.PERMISSION_DENIED);
         }
-        // 修正类型转换问题，setStatus方法接受Integer类型
-        user.setStatus("active".equals(status) ? 1 : 0);
-        int rows = userMapper.updateById(user);
+        boolean active = "active".equals(status);
+        user.setStatus(active ? 1 : 0);
+        int rows = userMapper.batchUpdateStatusByIds(List.of(userId), active);
         if (rows <= 0) {
             throw new BusinessException(BusinessExceptionEnum.USER_INFO_UPDATE_FAILED);
         }
@@ -375,9 +377,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User>implements IUs
             throw new BusinessException(BusinessExceptionEnum.MISSING_REQUIRED_FIELD);
         }
         
-        if (status == null || (!"active".equals(status) && !"frozen".equals(status))) {
-            throw new BusinessException(BusinessExceptionEnum.PARAMETER_VALIDATION_FAILED, "无效的状态值");
-        }
+        validateStatusChange(userIds, status);
         
         // 检查用户是否存在且不是管理员
         List<User> users = userMapper.selectByIds(userIds);
@@ -394,6 +394,31 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User>implements IUs
         int updatedCount = userMapper.batchUpdateStatusByIds(userIds, "active".equals(status));
         logger.info("批量更新用户状态成功，更新数量: {}，状态: {}", updatedCount, status);
         return updatedCount;
+    }
+
+    private void validateStatusChange(List<Integer> targetIds, String status) {
+        if ("active".equals(status)) {
+            return;
+        }
+        if (!"frozen".equals(status)) {
+            throw new BusinessException(BusinessExceptionEnum.PARAMETER_VALIDATION_FAILED, "无效的状态值");
+        }
+        String username = SecurityUtil.getCurrentUsername();
+        Object details = SecurityContextHolder.getContext().getAuthentication().getDetails();
+        Integer actorId;
+        if (details instanceof Integer signedUserId) {
+            actorId = signedUserId;
+        } else {
+            // 兼容仅包含用户名的旧登录令牌。
+            User actor = getUserByUsername(username);
+            if (actor == null) {
+                throw new BusinessException(BusinessExceptionEnum.USER_NOT_LOGIN);
+            }
+            actorId = actor.getUserId();
+        }
+        if (targetIds.contains(actorId)) {
+            throw new BusinessException(BusinessExceptionEnum.PERMISSION_DENIED, "不能冻结自己的账号");
+        }
     }
 
     @Override
