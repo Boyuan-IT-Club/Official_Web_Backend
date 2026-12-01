@@ -247,16 +247,15 @@ public class AdminController {
         return ResponseEntity.ok(ResponseMessage.success(updatedUser));
     }
 
-    /**
-     * 批量冻结/解冻用户接口
-     */
+    public record BatchStatusRequest(List<Integer> userIds, String status) {}
+
+    /** 批量冻结/解冻用户接口 */
     @PutMapping("/users/batch-status")
     @PreAuthorize("hasAnyAuthority('user:manage', 'admin:manage')")
     public ResponseEntity<ResponseMessage<?>> batchUpdateUserStatus(
-            @RequestBody Map<String, Object> statusRequest) {
-        String status = (String) statusRequest.get("status");
-        @SuppressWarnings("unchecked")
-        List<Integer> userIds = (List<Integer>) statusRequest.get("userIds");
+            @RequestBody BatchStatusRequest statusRequest) {
+        String status = statusRequest.status();
+        List<Integer> userIds = statusRequest.userIds();
 
         if (status == null || (!"frozen".equals(status) && !"active".equals(status))) {
             logger.warn("无效的冻结状态值: {}", status);

@@ -68,6 +68,17 @@ class JwtAuthenticationFilterTest {
     }
 
     @Test
+    void batchFreezeRejectsTheSignedInAccount() throws Exception {
+        String token = jwtTokenUtil.generateToken("operator", 7, List.of(), List.of("user:manage"));
+        mockMvc.perform(MockMvcRequestBuilders.put("/api/admin/users/batch-status")
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"status\":\"frozen\",\"userIds\":[19,\"7\"]}"))
+                .andExpect(MockMvcResultMatchers.status().isForbidden())
+                .andExpect(MockMvcResultMatchers.jsonPath("$.message").value("不能冻结自己的账号"));
+    }
+
+    @Test
     void testFilterWithInvalidToken() throws Exception {
         // 测试使用无效Token访问需要认证的接口
         mockMvc.perform(MockMvcRequestBuilders.get("/api/user-roles/1/roles")
