@@ -63,6 +63,7 @@ class WorkbenchCliProtocolHttpTest {
         jdbc.execute("DROP TABLE IF EXISTS oauth2_authorization");
         new ResourceDatabasePopulator(new ClassPathResource("db/migration/V81__workbench_cli_authorization.sql")).execute(source);
         context = new AnnotationConfigWebApplicationContext();
+        context.getEnvironment().setActiveProfiles("workbench-cli-protocol-fixture");
         context.setServletContext(new MockServletContext());
         TestPropertySourceUtils.addInlinedPropertiesToEnvironment(context,
                 "jwt.secret=" + SECRET, "workbench.cli-auth.enabled=true", "workbench.cli-auth.issuer=https://issuer.example.invalid",
@@ -220,6 +221,7 @@ class WorkbenchCliProtocolHttpTest {
     }
 
     @Configuration
+    @Profile("workbench-cli-protocol-fixture")
     @EnableWebMvc
     @EnableWebSecurity
     @Import({WorkbenchCliProtocolConfiguration.class, WorkbenchCliSecurityConfiguration.class,

@@ -33,6 +33,7 @@ import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
+import org.springframework.context.annotation.Profile;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -67,6 +68,7 @@ class WorkbenchCliServletRegistrationTest {
     @BeforeAll
     void startTomcat() {
         context = new AnnotationConfigServletWebServerApplicationContext();
+        context.getEnvironment().setActiveProfiles("workbench-cli-servlet-fixture");
         context.getEnvironment().getPropertySources().addFirst(new org.springframework.core.env.MapPropertySource(
                 "jwt-fixture", java.util.Map.of("jwt.secret", SECRET)));
         context.register(ServerConfiguration.class);
@@ -178,6 +180,7 @@ class WorkbenchCliServletRegistrationTest {
     }
 
     @Configuration(proxyBeanMethods = false)
+    @Profile("workbench-cli-servlet-fixture")
     @EnableWebMvc
     @Import({SecurityConfig.class, WorkbenchCliSecurityConfiguration.class})
     static class ServerConfiguration {
@@ -277,6 +280,7 @@ class WorkbenchCliServletRegistrationTest {
     }
 
     @Controller
+    @Profile("workbench-cli-servlet-fixture")
     static class ProbeController {
         final AtomicInteger targetCalls = new AtomicInteger();
         public void resetCalls() { targetCalls.set(0); }

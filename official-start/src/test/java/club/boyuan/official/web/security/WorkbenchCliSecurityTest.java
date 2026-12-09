@@ -13,6 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.autoconfigure.DispatcherServletPath;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.core.*;
@@ -20,6 +21,7 @@ import org.springframework.security.oauth2.server.authorization.*;
 import org.springframework.security.oauth2.server.authorization.client.*;
 import org.springframework.security.oauth2.server.authorization.settings.*;
 import org.springframework.test.context.ContextConfiguration;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.context.web.WebAppConfiguration;
 import org.springframework.test.util.ReflectionTestUtils;
@@ -37,6 +39,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @ExtendWith(SpringExtension.class)
 @WebAppConfiguration
+@ActiveProfiles("workbench-cli-security-fixture")
 @ContextConfiguration(classes = {SecurityConfig.class, WorkbenchCliSecurityConfiguration.class, WorkbenchCliSecurityTest.Fixture.class})
 class WorkbenchCliSecurityTest {
     private static final String TOKEN = "wbcli_httpAccess";
@@ -109,6 +112,7 @@ class WorkbenchCliSecurityTest {
     }
 
     @Configuration @EnableWebMvc
+    @Profile("workbench-cli-security-fixture")
     static class Fixture {
         @Bean RedisTemplate<String, Object> redisTemplate() { return mock(RedisTemplate.class); }
         @Bean JwtAuthenticationFilter jwtAuthenticationFilter(RedisTemplate<String, Object> redis) { return new JwtAuthenticationFilter(redis); }
@@ -121,6 +125,7 @@ class WorkbenchCliSecurityTest {
     }
 
     @RestController
+    @Profile("workbench-cli-security-fixture")
     static class ProbeController {
         @GetMapping("/api/workbench/access-context") String identity(Authentication authentication) { return authentication.getName(); }
         @GetMapping("/api/auth/login") String publicLogin() { return "login"; }
