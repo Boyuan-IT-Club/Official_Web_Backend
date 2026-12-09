@@ -21,6 +21,8 @@ info:
     '
   version: 1.0.0
 tags:
+- name: 工作台 CLI 授权
+  description: 固定客户端设备授权、浏览器本人批准和当前授权退出，默认关闭。
 - name: 登录注册页
   description: 账号注册、登录、登出、短信/邮箱验证码与密码重置
 - name: 个人信息页
@@ -78,6 +80,523 @@ tags:
 - name: 客服 Agent 管理(管理员)
   description: 客服 Agent 运营视图/配置管理代理(M6 #115;Backend 只转发,数据权威在 Agent 服务)
 paths:
+  /oauth2/device_authorization:
+    post:
+      tags:
+      - 工作台 CLI 授权
+      summary: 申请固定 CLI 的设备授权
+      security: []
+      responses:
+        '400':
+          description: 协议请求无效或状态尚未满足
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliOAuthError'
+        '401':
+          description: 客户端认证失败
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliOAuthError'
+        '429':
+          description: 按 Retry-After 退避
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliOAuthError'
+        '503':
+          description: 依赖暂不可用
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliOAuthError'
+        '200':
+          description: 设备申请已创建
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliDeviceAuthorizationResponse'
+      description: 仅启用 workbench.cli-auth.enabled 后可用。公开客户端无秘密，不接受 Bearer、查询参数或额外认证材料。验证地址来自显式配置；浏览器不接触 device_code。
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                client_id:
+                  type: string
+                  enum:
+                  - workbench-cli
+                scope:
+                  type: string
+                  enum:
+                  - workbench
+              required:
+              - client_id
+  /oauth2/token:
+    post:
+      tags:
+      - 工作台 CLI 授权
+      summary: 兑换设备授权或轮换刷新凭据
+      security: []
+      responses:
+        '400':
+          description: 协议请求无效或状态尚未满足
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliOAuthError'
+        '401':
+          description: 客户端认证失败
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliOAuthError'
+        '429':
+          description: 按 Retry-After 退避
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliOAuthError'
+        '503':
+          description: 依赖暂不可用
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliOAuthError'
+        '200':
+          description: 签发新的访问及刷新凭据
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliTokenResponse'
+      description: 仅设备授权和 refresh_token。按 interval 轮询，省略时等待5秒；slow_down 后间隔增加5秒。device_code 或 refresh_token 按 grant_type
+        二选一必填，不能混用。旧 refresh 重放使所属当前授权失效。
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                client_id:
+                  type: string
+                  enum:
+                  - workbench-cli
+                grant_type:
+                  type: string
+                  enum:
+                  - urn:ietf:params:oauth:grant-type:device_code
+                  - refresh_token
+                device_code:
+                  type: string
+                refresh_token:
+                  type: string
+                scope:
+                  type: string
+                  enum:
+                  - workbench
+              required:
+              - client_id
+              - grant_type
+  /oauth2/revoke:
+    post:
+      tags:
+      - 工作台 CLI 授权
+      summary: 退出当前 CLI 授权
+      security: []
+      responses:
+        '400':
+          description: 协议请求无效或状态尚未满足
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliOAuthError'
+        '401':
+          description: 客户端认证失败
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliOAuthError'
+        '429':
+          description: 按 Retry-After 退避
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliOAuthError'
+        '503':
+          description: 依赖暂不可用
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliOAuthError'
+        '200':
+          description: 已撤销或凭据未知；正文可为空
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+      description: 只撤销提供的 access、refresh 或历史 refresh 所属授权；未知凭据幂等成功。不依赖当前成员准入，离组或 access 过期后仍可持 refresh 退出。旧 access
+        被轮换覆盖后不能定位授权，CLI 应优先持 refresh 退出。
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                client_id:
+                  type: string
+                  enum:
+                  - workbench-cli
+                token:
+                  type: string
+                token_type_hint:
+                  type: string
+              required:
+              - client_id
+              - token
+  /api/cli/authorization/context:
+    get:
+      tags:
+      - 工作台 CLI 授权
+      summary: 读取待批准上下文，不批准设备
+      responses:
+        '400':
+          description: 确认材料无效
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliBrowserError'
+        '401':
+          description: 网页登录身份失效
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliBrowserError'
+        '403':
+          description: 无权确认或来源无效
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliBrowserError'
+        '429':
+          description: 按 Retry-After 退避
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliBrowserError'
+        '503':
+          description: 依赖暂不可用
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliBrowserError'
+        '200':
+          description: 不含 device_code 或任何访问/刷新凭据
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliApprovalContextResponse'
+      description: 仅真实网页 JWT，核对固定账号ID和当前工作台资格。GET会轮换绑定账号的challenge，绝不批准。同源GET可缺Origin；已有Origin须唯一且精确匹配配置。无Origin时若携带Sec-Fetch-Site，仅接受same-origin。CLI
+        access和服务凭据均拒绝。
+      parameters:
+      - name: user_code
+        in: query
+        required: true
+        schema:
+          type: string
+          maxLength: 128
+  /api/cli/authorization/decision:
+    post:
+      tags:
+      - 工作台 CLI 授权
+      summary: 本人显式批准或拒绝设备授权
+      responses:
+        '400':
+          description: 确认材料无效
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliBrowserError'
+        '401':
+          description: 网页登录身份失效
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliBrowserError'
+        '403':
+          description: 无权确认或来源无效
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliBrowserError'
+        '429':
+          description: 按 Retry-After 退避
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliBrowserError'
+        '503':
+          description: 依赖暂不可用
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliBrowserError'
+        '200':
+          description: 决定已提交，重复挑战不能再次执行
+          headers:
+            X-Request-Id:
+              description: 新授权端点的请求标识；错误正文未包含 requestId 时以此头为准。
+              schema:
+                type: string
+            Cache-Control:
+              description: 授权材料禁止缓存。
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkbenchCliDecisionResponse'
+      description: 仅真实网页JWT，强制唯一Origin等于批准页origin。challenge须由同账号获取、未消费且未到期，在同一授权锁下决定；打开页面或登录成功不会自动批准。不接受客户端userId。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkbenchCliDecisionRequest'
   /api/public/evaluations:
     post:
       summary: 评测提交入库(Autograder Actions 推送)
@@ -12334,6 +12853,178 @@ paths:
           description: 已被其他用户绑定
 components:
   schemas:
+    WorkbenchCliDeviceAuthorizationResponse:
+      type: object
+      required:
+      - device_code
+      - user_code
+      - verification_uri
+      - expires_in
+      properties:
+        device_code:
+          type: string
+          description: CLI 私有，禁止交给浏览器或写日志。
+        user_code:
+          type: string
+        verification_uri:
+          type: string
+          format: uri
+        verification_uri_complete:
+          type: string
+          format: uri
+        expires_in:
+          type: integer
+          minimum: 1
+        interval:
+          type: integer
+          minimum: 1
+          default: 5
+    WorkbenchCliTokenResponse:
+      type: object
+      required:
+      - access_token
+      - token_type
+      - expires_in
+      - refresh_token
+      - scope
+      properties:
+        access_token:
+          type: string
+          description: wbcli_前缀，仅工作台用途。
+        token_type:
+          type: string
+          enum:
+          - Bearer
+        expires_in:
+          type: integer
+          minimum: 0
+        refresh_token:
+          type: string
+        scope:
+          type: string
+          enum:
+          - workbench
+    WorkbenchCliOAuthError:
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          type: string
+          description: 稳定错误，如authorization_pending、slow_down、expired_token、access_denied、invalid_client、invalid_request、invalid_grant、invalid_scope、temporarily_unavailable。
+        requestId:
+          type: string
+    WorkbenchCliBrowserError:
+      type: object
+      required:
+      - code
+      - message
+      properties:
+        code:
+          type: integer
+          description: 4800确认材料无效（包括过期或终态），4801网页身份失效，4802无权确认，4805限流，4806暂不可用；4803/4804保留。前置网页认证错误沿用官网原有码。
+        message:
+          type: string
+        data:
+          type: object
+          nullable: true
+        requestId:
+          type: string
+    WorkbenchCliApprovalContext:
+      type: object
+      required:
+      - userCode
+      - clientName
+      - scope
+      - account
+      - expiresAt
+      - challenge
+      properties:
+        userCode:
+          type: string
+        clientName:
+          type: string
+          example: Workbench CLI
+        scope:
+          type: string
+          enum:
+          - workbench
+        account:
+          type: object
+          required:
+          - userId
+          - name
+          properties:
+            userId:
+              type: string
+            name:
+              type: string
+        expiresAt:
+          type: string
+          format: date-time
+          description: 当前确认材料的期限，不晚于设备申请到期。
+        challenge:
+          type: string
+          description: 一次性确认材料，服务端只存摘要，不放入URL或日志。
+    WorkbenchCliDecisionRequest:
+      type: object
+      required:
+      - userCode
+      - challenge
+      - decision
+      properties:
+        userCode:
+          type: string
+          maxLength: 128
+        challenge:
+          type: string
+          maxLength: 128
+        decision:
+          type: string
+          enum:
+          - approve
+          - deny
+    WorkbenchCliApprovalContextResponse:
+      type: object
+      required:
+      - code
+      - message
+      - data
+      properties:
+        code:
+          type: integer
+          enum:
+          - 200
+        message:
+          type: string
+        data:
+          $ref: '#/components/schemas/WorkbenchCliApprovalContext'
+    WorkbenchCliDecisionResponse:
+      type: object
+      required:
+      - code
+      - message
+      - data
+      properties:
+        code:
+          type: integer
+          enum:
+          - 200
+        message:
+          type: string
+        data:
+          type: object
+          required:
+          - userCode
+          - decision
+          properties:
+            userCode:
+              type: string
+            decision:
+              type: string
+              enum:
+              - approve
+              - deny
     RescheduleRequest:
       type: object
       description: 面试改期申请
@@ -15757,8 +16448,14 @@ components:
     bearerAuth:
       type: http
       scheme: bearer
-      bearerFormat: JWT
-      description: '登录接口(/api/auth/login)返回的 JWT，置于 Authorization: Bearer {token}'
+      bearerFormat: JWT / workbench opaque
+      description: >-
+        登录接口(/api/auth/login)返回的网页 JWT，置于 Authorization: Bearer {token}。
+        workbench.cli-auth.enabled 默认关闭；启用并装配授权存储后，工作台 CLI 的 opaque access
+        仅用于 GET /api/workbench/access-context、GET /api/workbench/member-candidates、
+        PUT /api/workbench/dev-members/{userId} 和 DELETE /api/workbench/dev-members/{userId}。
+        每次请求重新检查授权绑定的固定账号 ID 及当前研发组资格，成员管理仍需当前管理权限。CLI 凭据不适用于其他官网接口、
+        /api/auth/me、内部服务接口或浏览器批准接口；refresh 不能作为 API access 使用。
 servers: []
 security:
 - bearerAuth: []

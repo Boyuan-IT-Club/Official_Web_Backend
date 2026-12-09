@@ -51,6 +51,17 @@ public class JwtAuthenticationFilter implements Filter {
         HttpServletRequest httpRequest = (HttpServletRequest) request;
         HttpServletResponse httpResponse = (HttpServletResponse) response;
 
+        String presented = extractToken(httpRequest);
+        if (presented != null && presented.startsWith(
+                club.boyuan.official.web.authorization.WorkbenchCliAccessTokenGenerator.PREFIX)) {
+            if (SecurityContextHolder.getContext().getAuthentication() instanceof WorkbenchCliAuthentication) {
+                chain.doFilter(request, response);
+            } else {
+                handleAuthenticationException(httpResponse, new JwtException("Unverified CLI access token"));
+            }
+            return;
+        }
+
         // 检查是否需要跳过认证
         if (shouldSkipAuthentication(httpRequest)) {
             chain.doFilter(request, response);
