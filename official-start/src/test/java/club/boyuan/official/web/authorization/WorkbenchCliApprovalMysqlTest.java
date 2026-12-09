@@ -17,6 +17,8 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
@@ -186,6 +188,24 @@ class WorkbenchCliApprovalMysqlTest {
         assertTrue(reload(grant).getAuthorizedScopes().isEmpty());
     }
 
+    @ParameterizedTest
+    @ValueSource(longs = {600, 1800})
+    void contextReportsPersistedConfirmationDeadlineForLongLivedGrant(long grantSeconds) {
+        var grant = pending(grantSeconds);
+
+        var challenge = lifecycle.approvalContext(code(grant), "42");
+
+        long expectedExpiry = clock.instant().plusSeconds(300).toEpochMilli();
+        var stored = reload(grant);
+        assertEquals(expectedExpiry, challenge.expiresAt().toEpochMilli());
+        assertEquals(expectedExpiry,
+                Long.parseLong((String) stored.getAttribute("workbench.approval.expires_at")));
+        assertEquals(clock.instant().plusSeconds(grantSeconds).toEpochMilli(),
+                stored.getToken(OAuth2DeviceCode.class).getToken().getExpiresAt().toEpochMilli());
+        assertEquals(clock.instant().plusSeconds(grantSeconds).toEpochMilli(),
+                stored.getToken(OAuth2UserCode.class).getToken().getExpiresAt().toEpochMilli());
+    }
+
     @Test
     void expiredDeviceCodePreventsContextAndDecision() {
         var grant = pending();
@@ -340,11 +360,15 @@ class WorkbenchCliApprovalMysqlTest {
     }
 
     private OAuth2Authorization pending() {
+        return pending(600);
+    }
+
+    private OAuth2Authorization pending(long grantSeconds) {
         Instant now = clock.instant();
         var grant = OAuth2Authorization.withRegisteredClient(client).principalName("anonymous-device")
                 .authorizationGrantType(AuthorizationGrantType.DEVICE_CODE)
-                .token(new OAuth2DeviceCode(UUID.randomUUID().toString(), now.minusSeconds(5), now.plusSeconds(600)))
-                .token(new OAuth2UserCode(UUID.randomUUID().toString(), now.minusSeconds(1), now.plusSeconds(600))).build();
+                .token(new OAuth2DeviceCode(UUID.randomUUID().toString(), now.minusSeconds(5), now.plusSeconds(grantSeconds)))
+                .token(new OAuth2UserCode(UUID.randomUUID().toString(), now.minusSeconds(1), now.plusSeconds(grantSeconds))).build();
         createdAuthorizationIds.add(grant.getId());
         authorizations.save(grant);
         return grant;

@@ -162,14 +162,13 @@ public final class WorkbenchAuthorizationLifecycle {
             Instant expiry = clock.instant().plusSeconds(300);
             Instant userExpiry = current.getToken(OAuth2UserCode.class).getToken().getExpiresAt();
             Instant deviceExpiry = current.getToken(OAuth2DeviceCode.class).getToken().getExpiresAt();
-            Instant grantExpiry = userExpiry.isBefore(deviceExpiry) ? userExpiry : deviceExpiry;
             if (expiry.isAfter(userExpiry)) expiry = userExpiry;
             if (expiry.isAfter(deviceExpiry)) expiry = deviceExpiry;
             authorizations.save(OAuth2Authorization.from(current)
                     .attribute(CHALLENGE_DIGEST, digest(challenge)).attribute(CHALLENGE_ACCOUNT, accountId)
                     .attribute(CHALLENGE_EXPIRY, Long.toString(expiry.toEpochMilli())).build());
             return new ApprovalChallenge(userCode,
-                    clients.findById(current.getRegisteredClientId()).getClientName(), grantExpiry, challenge);
+                    clients.findById(current.getRegisteredClientId()).getClientName(), expiry, challenge);
         });
     }
 
