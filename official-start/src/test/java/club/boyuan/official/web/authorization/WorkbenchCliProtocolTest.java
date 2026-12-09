@@ -6,6 +6,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import club.boyuan.official.integration.ratelimit.RateLimitCounter;
+import java.time.Duration;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 import org.springframework.mock.web.MockFilterChain;
@@ -21,6 +22,25 @@ class WorkbenchCliProtocolTest {
         new ApplicationContextRunner().withUserConfiguration(WorkbenchCliProtocolConfiguration.class)
                 .run(context -> assertThat(context).doesNotHaveBean(RegisteredClientRepository.class)
                         .doesNotHaveBean(WorkbenchAuthorizationLifecycle.class));
+    }
+
+    @Test
+    void defaultClientDeviceGrantLastsFifteenMinutes() {
+        var clients = new WorkbenchCliProtocolConfiguration().workbenchCliRegisteredClients(properties());
+
+        assertThat(clients.findByClientId("workbench-cli").getTokenSettings().getDeviceCodeTimeToLive())
+                .isEqualTo(Duration.ofMinutes(15));
+    }
+
+    @Test
+    void explicitClientDeviceGrantLifetimeOverridesDefault() {
+        var properties = properties();
+        properties.setDeviceCodeTimeToLive(Duration.ofMinutes(2));
+
+        var clients = new WorkbenchCliProtocolConfiguration().workbenchCliRegisteredClients(properties);
+
+        assertThat(clients.findByClientId("workbench-cli").getTokenSettings().getDeviceCodeTimeToLive())
+                .isEqualTo(Duration.ofMinutes(2));
     }
 
     @Test

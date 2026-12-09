@@ -37,7 +37,6 @@ public final class WorkbenchCliLiveLauncher {
         properties.put("workbench.cli-auth.verification-uri", "http://127.0.0.1:" + runtime.path("frontendPort").asInt(18179) + "/cli/authorize");
         properties.put("workbench.cli-auth.access-token-time-to-live", runtime.path("accessTtlSeconds").asInt(60) + "s");
         properties.put("workbench.cli-auth.refresh-token-time-to-live", "1h");
-        properties.put("workbench.cli-auth.device-code-time-to-live", "10m");
         properties.put("spring.rabbitmq.listener.simple.auto-startup", false);
         properties.put("spring.rabbitmq.listener.direct.auto-startup", false);
         properties.put("outbox.enabled", false);

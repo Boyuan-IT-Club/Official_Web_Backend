@@ -47,7 +47,7 @@ Official_Web_Backend/
 
 CLI 授权复用官网身份与工作台成员资格。访问凭据使用 `wbcli_` 前缀，与网页 JWT 分流；开关 `workbench.cli-auth.enabled` 默认关闭。启用后装配固定 `workbench-cli` 客户端、JDBC 授权存储与三个协议端点：`POST /oauth2/device_authorization`、`POST /oauth2/token`、`POST /oauth2/revoke`。
 
-必须显式设置同前缀的 `issuer` 和 `verification-uri`；后者指向工作台前端 `/cli/authorize`。浏览器本人使用现有网页 JWT 调用 `GET /api/cli/authorization/context` 和 `POST /api/cli/authorization/decision`，读取只生成一次性账号绑定挑战，只有明确批准/拒绝会改变状态。期限可通过 `access-token-time-to-live`、`refresh-token-time-to-live`、`device-code-time-to-live` 设置，生产取值仍待部署评审。前端批准页与 CLI 已完成真实本地联调，覆盖自然到期续期、退出隔离、完整应用重启与 Redis 限流/故障拒绝；不代表生产发布验收。
+必须显式设置同前缀的 `issuer` 和 `verification-uri`；后者指向工作台前端 `/cli/authorize`。浏览器本人使用现有网页 JWT 调用 `GET /api/cli/authorization/context` 和 `POST /api/cli/authorization/decision`，读取只生成一次性账号绑定挑战，只有明确批准/拒绝会改变状态。期限可通过 `access-token-time-to-live`、`refresh-token-time-to-live`、`device-code-time-to-live` 设置，设备登录申请默认有效 15 分钟；页面账号绑定挑战最多有效 15 分钟，且不晚于原申请的 user_code 和 device_code 到期时间，刷新页面不会延长原申请。访问与刷新令牌的生产期限仍待部署评审。前端批准页与 CLI 已完成真实本地联调，覆盖自然到期续期、退出隔离、完整应用重启与 Redis 限流/故障拒绝；不代表生产发布验收。
 
 CLI 凭据仅允许 `GET /api/workbench/access-context`、`GET /api/workbench/member-candidates`、`PUT /api/workbench/dev-members/{userId}` 和 `DELETE /api/workbench/dev-members/{userId}`。每次请求使用当前数据库资格，成员管理仍由原有服务判断管理权限；其他官网接口继续使用原有身份方式。授权记录必须在 `workbench.account_id` 属性中绑定规范字符串账号 ID，并与实时准入的账号 ID 一致，避免用户名改名、复用后改变凭据所属人。只接受单个标准 Bearer 头，不接受 URL 查询凭据或与服务令牌混用。
 

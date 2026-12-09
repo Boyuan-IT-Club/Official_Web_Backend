@@ -87,6 +87,7 @@ class WorkbenchCliProtocolHttpTest {
     @Test
     void realJwtApprovesFrameworkDeviceThenAccessRefreshAndRevokeUseProductionProviders() throws Exception {
         JsonNode device = response(form("/oauth2/device_authorization").param("scope", "workbench"));
+        assertThat(device.path("expires_in").asLong()).isEqualTo(900);
         anchorClockToDevice(device.path("device_code").asText());
         assertThat(device.path("verification_uri").asText()).isEqualTo(ORIGIN + "/cli/authorize");
         String userCode = device.path("user_code").asText();

@@ -180,12 +180,23 @@ class WorkbenchCliApprovalMysqlTest {
 
     @Test
     void challengeExpiresBeforeLongLivedDeviceGrant() {
-        var grant = pending();
+        var grant = pending(1800);
         var challenge = lifecycle.approvalContext(code(grant), "42");
-        clock.advance(300);
+        clock.advance(900);
         assertThrows(WorkbenchCliAuthorizationException.class, () ->
                 lifecycle.decide(code(grant), challenge.challenge(), "42", browser(), true));
         assertTrue(reload(grant).getAuthorizedScopes().isEmpty());
+    }
+
+    @Test
+    void challengeAllowsApprovalAfterFiveMinutes() {
+        var grant = pending(1800);
+        var challenge = lifecycle.approvalContext(code(grant), "42");
+
+        clock.advance(301);
+        lifecycle.decide(code(grant), challenge.challenge(), "42", browser(), true);
+
+        assertEquals(Set.of("workbench"), reload(grant).getAuthorizedScopes());
     }
 
     @ParameterizedTest
@@ -195,7 +206,7 @@ class WorkbenchCliApprovalMysqlTest {
 
         var challenge = lifecycle.approvalContext(code(grant), "42");
 
-        long expectedExpiry = clock.instant().plusSeconds(300).toEpochMilli();
+        long expectedExpiry = clock.instant().plusSeconds(Math.min(900, grantSeconds)).toEpochMilli();
         var stored = reload(grant);
         assertEquals(expectedExpiry, challenge.expiresAt().toEpochMilli());
         assertEquals(expectedExpiry,

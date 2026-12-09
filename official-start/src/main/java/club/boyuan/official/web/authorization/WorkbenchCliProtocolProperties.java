@@ -11,7 +11,7 @@ public class WorkbenchCliProtocolProperties {
     private String verificationUri;
     private Duration accessTokenTimeToLive;
     private Duration refreshTokenTimeToLive;
-    private Duration deviceCodeTimeToLive;
+    private Duration deviceCodeTimeToLive = Duration.ofMinutes(15);
 
     public String getIssuer() { return issuer; }
     public void setIssuer(String value) { issuer = value; }

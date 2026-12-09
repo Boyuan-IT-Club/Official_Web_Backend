@@ -7,6 +7,7 @@ import java.security.NoSuchAlgorithmException;
 import java.security.Principal;
 import java.security.SecureRandom;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.Base64;
 import java.util.HexFormat;
@@ -34,6 +35,7 @@ import org.springframework.security.oauth2.server.authorization.token.OAuth2Toke
 
 /** 固定 CLI 的手工装配框架适配器；兑换、刷新和退出必须通过同一授权锁，禁止另接写入 provider。 */
 public final class WorkbenchAuthorizationLifecycle {
+    private static final Duration APPROVAL_CHALLENGE_LIFETIME = Duration.ofMinutes(15);
     private static final String CHALLENGE_DIGEST = "workbench.approval.digest";
     private static final String CHALLENGE_ACCOUNT = "workbench.approval.account";
     private static final String CHALLENGE_EXPIRY = "workbench.approval.expires_at";
@@ -159,7 +161,7 @@ public final class WorkbenchAuthorizationLifecycle {
             byte[] bytes = new byte[32];
             random.nextBytes(bytes);
             String challenge = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
-            Instant expiry = clock.instant().plusSeconds(300);
+            Instant expiry = clock.instant().plus(APPROVAL_CHALLENGE_LIFETIME);
             Instant userExpiry = current.getToken(OAuth2UserCode.class).getToken().getExpiresAt();
             Instant deviceExpiry = current.getToken(OAuth2DeviceCode.class).getToken().getExpiresAt();
             if (expiry.isAfter(userExpiry)) expiry = userExpiry;
