@@ -43,6 +43,22 @@ Official_Web_Backend/
 
 四项评价快照 HTTP 映射在 start，继续使用 `domain.interview.snapshot` 包名以访问 core 中的包级对象。模块之间通过本地 Java 方法调用，Workbench、Node 和 Agent 继续使用各自的服务契约。完整构建和测试在仓库根目录运行 `./mvnw clean verify`。
 
+### 工作台 CLI 授权验证
+
+CLI 授权复用官网身份与工作台成员资格。访问凭据使用 `wbcli_` 前缀，与网页 JWT 分流；开关 `workbench.cli-auth.enabled` 默认关闭。启用后装配固定 `workbench-cli` 客户端、JDBC 授权存储与三个协议端点：`POST /oauth2/device_authorization`、`POST /oauth2/token`、`POST /oauth2/revoke`。
+
+必须显式设置同前缀的 `issuer` 和 `verification-uri`；后者指向工作台前端 `/cli/authorize`。浏览器本人使用现有网页 JWT 调用 `GET /api/cli/authorization/context` 和 `POST /api/cli/authorization/decision`，读取只生成一次性账号绑定挑战，只有明确批准/拒绝会改变状态。期限可通过 `access-token-time-to-live`、`refresh-token-time-to-live`、`device-code-time-to-live` 设置，生产取值仍待部署评审。前端批准页与 CLI 已完成真实本地联调，覆盖自然到期续期、退出隔离、完整应用重启与 Redis 限流/故障拒绝；不代表生产发布验收。
+
+CLI 凭据仅允许 `GET /api/workbench/access-context`、`GET /api/workbench/member-candidates`、`PUT /api/workbench/dev-members/{userId}` 和 `DELETE /api/workbench/dev-members/{userId}`。每次请求使用当前数据库资格，成员管理仍由原有服务判断管理权限；其他官网接口继续使用原有身份方式。授权记录必须在 `workbench.account_id` 属性中绑定规范字符串账号 ID，并与实时准入的账号 ID 一致，避免用户名改名、复用后改变凭据所属人。只接受单个标准 Bearer 头，不接受 URL 查询凭据或与服务令牌混用。
+
+本地验证命令：
+
+```bash
+./mvnw -pl official-start -am test -Dtest='WorkbenchCli*Test,AuthorizationLifecycle*Test,AuthorizationServerCapabilityTest,PublicDeviceAuthorizationHttpTest,AuthorizationPersistenceProbeTest,PublicImageSecurityTest,WorkbenchDirectorySecurityTest,AuthControllerAuthMeTest,JwtTokenUtilTest,LayerBoundaryTest' -Dsurefire.failIfNoSpecifiedTests=false
+```
+
+MySQL 用例通过 `CLI_AUTH_PROBE_DB_URL`、`CLI_AUTH_PROBE_DB_USER`、`CLI_AUTH_PROBE_DB_PASSWORD` 指向专用本机 `cli_auth_probe` 库，缺环境时跳过。测试会重建空的授权探针表，并创建最小成员资格 fixture；不能使用业务库。真实 Tomcat 验证在本机随机端口运行，临时目录位于项目 `target/`。模拟批准和最小 schema 不能替代完整迁移、真实浏览器或 CLI 联调。
+
 ### Maven 仓库说明
 本项目通过 `.mvn/settings.xml` + `.mvn/maven.config` 强制使用 Maven 中央仓库，
 不依赖任何私服，且不会影响全局 `~/.m2/settings.xml`。

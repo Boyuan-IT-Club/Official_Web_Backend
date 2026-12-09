@@ -5,6 +5,7 @@ import club.boyuan.official.web.security.SecurityConfig;
 import club.boyuan.official.web.file.FileController;
 import club.boyuan.official.web.security.JwtAuthenticationFilter;
 import club.boyuan.official.web.security.ServiceTokenAuthenticationFilter;
+import club.boyuan.official.web.security.WorkbenchCliAuthenticationFilter;
 import club.boyuan.official.integration.storage.CosStorageService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -62,6 +63,15 @@ class PublicImageSecurityTest {
     @Configuration
     @EnableWebMvc
     static class TestConfig {
+
+        @Bean
+        WorkbenchCliAuthenticationFilter workbenchCliAuthenticationFilter() {
+            return new WorkbenchCliAuthenticationFilter(
+                    new club.boyuan.official.web.security.WorkbenchCliSecurityConfiguration(),
+                    mock(org.springframework.beans.factory.ObjectProvider.class),
+                    mock(org.springframework.beans.factory.ObjectProvider.class),
+                    mock(club.boyuan.official.domain.organization.service.WorkbenchMembershipService.class));
+        }
 
         @Bean
         CosStorageService cosStorageService() {

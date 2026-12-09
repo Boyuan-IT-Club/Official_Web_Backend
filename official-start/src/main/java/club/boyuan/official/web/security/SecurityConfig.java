@@ -34,11 +34,14 @@ public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
     private final ServiceTokenAuthenticationFilter serviceTokenAuthenticationFilter;
+    private final WorkbenchCliAuthenticationFilter workbenchCliAuthenticationFilter;
 
     public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter,
-                          ServiceTokenAuthenticationFilter serviceTokenAuthenticationFilter) {
+                          ServiceTokenAuthenticationFilter serviceTokenAuthenticationFilter,
+                          WorkbenchCliAuthenticationFilter workbenchCliAuthenticationFilter) {
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
         this.serviceTokenAuthenticationFilter = serviceTokenAuthenticationFilter;
+        this.workbenchCliAuthenticationFilter = workbenchCliAuthenticationFilter;
     }
 
     /**
@@ -95,9 +98,32 @@ public class SecurityConfig {
                 // 添加JWT认证过滤器
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
                 // 服务间调用（协同服务回写评价）不持有用户 JWT，用共享令牌认证 /api/internal/**
-                .addFilterBefore(serviceTokenAuthenticationFilter, JwtAuthenticationFilter.class);
+                .addFilterBefore(serviceTokenAuthenticationFilter, JwtAuthenticationFilter.class)
+                .addFilterBefore(workbenchCliAuthenticationFilter, ServiceTokenAuthenticationFilter.class);
 
         return http.build();
+    }
+
+    /** 认证过滤器仅在安全链执行，避免 Servlet 自动注册造成链外重复认证。 */
+    @Bean
+    public org.springframework.boot.web.servlet.FilterRegistrationBean<JwtAuthenticationFilter> jwtFilterRegistration() {
+        var registration = new org.springframework.boot.web.servlet.FilterRegistrationBean<>(jwtAuthenticationFilter);
+        registration.setEnabled(false);
+        return registration;
+    }
+
+    @Bean
+    public org.springframework.boot.web.servlet.FilterRegistrationBean<ServiceTokenAuthenticationFilter> serviceFilterRegistration() {
+        var registration = new org.springframework.boot.web.servlet.FilterRegistrationBean<>(serviceTokenAuthenticationFilter);
+        registration.setEnabled(false);
+        return registration;
+    }
+
+    @Bean
+    public org.springframework.boot.web.servlet.FilterRegistrationBean<WorkbenchCliAuthenticationFilter> cliFilterRegistration() {
+        var registration = new org.springframework.boot.web.servlet.FilterRegistrationBean<>(workbenchCliAuthenticationFilter);
+        registration.setEnabled(false);
+        return registration;
     }
 
     /**
