@@ -88,6 +88,22 @@ jwt:
   secret: ${JWT_SECRET}
   expiration: ${JWT_EXPIRATION}
 
+official:
+  auth:
+    sso:
+      cookie-name: ${SSO_COOKIE_NAME:boyuan_sso_sid}
+      cookie-domain: ${SSO_COOKIE_DOMAIN:.boyuan.club}
+      cookie-secure: ${SSO_COOKIE_SECURE:true}
+      cookie-same-site: ${SSO_COOKIE_SAME_SITE:Lax}
+      cookie-path: /api/auth
+      session-ttl-ms: ${SSO_SESSION_TTL_MS:${JWT_EXPIRATION:86400000}}
+      trusted-origins:
+        - https://official.boyuan.club
+        - https://admin.boyuan.club
+        - https://workbench.boyuan.club
+        - https://ops.boyuan.club
+      introspect-service-token: ${AUTH_INTROSPECT_SERVICE_TOKEN:}
+
 sms:
   access-key: ${SMS_ACCESS_KEY:your-sms-access-key}
   secret-key: ${SMS_SECRET_KEY:your-sms-secret-key}

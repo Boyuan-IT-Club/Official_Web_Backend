@@ -11,6 +11,11 @@ public interface ILoginService {
     ResponseMessage<?> loginByUsernamePassword(String username, String password);
 
     /**
+     * 基于有效 SSO 会话实时查询最新角色与权限并签发绑定 sid 的 JWT。
+     */
+    ResponseMessage<?> issueSessionToken(Integer userId, String sessionId);
+
+    /**
      * 生成验证码
      * @param identifier 标识符（手机号或邮箱）
      * @return 生成的验证码
