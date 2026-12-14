@@ -13,8 +13,12 @@ import club.boyuan.official.common.utils.JwtTokenUtil;
 import club.boyuan.official.messaging.EmailVerificationProducer;
 import club.boyuan.official.common.utils.MessageUtils;
 import club.boyuan.official.web.ratelimit.IdentityRateLimiter;
+import club.boyuan.official.web.security.SsoSessionService;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.AllArgsConstructor;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -51,6 +55,8 @@ public class AuthController {
     private final EmailVerificationProducer emailVerificationProducer;
 
     private final IdentityRateLimiter identityRateLimiter;
+
+    private final SsoSessionService ssoSessionService;
 
     /**
      * 用户注册接口
@@ -210,7 +216,9 @@ public class AuthController {
      * @return 登录结果，包含用户ID、角色和JWT令牌
      */
     @PostMapping("/login")
-    public ResponseEntity<ResponseMessage<?>> login(@Valid @RequestBody AuthLoginDTO authLoginDTO) {
+    public ResponseEntity<ResponseMessage<?>> login(
+            @Valid @RequestBody AuthLoginDTO authLoginDTO,
+            HttpServletRequest request) {
         try {
             User user;
             ResponseMessage<?> response;
@@ -269,12 +277,21 @@ public class AuthController {
                         .body(ResponseMessage.error(401, response != null ? response.getMessage() : "登录失败"));
             }
 
+            // 若浏览器已携带旧 SSO 会话 Cookie（例如切换账号），先吊销旧会话再签发新会话
+            ssoSessionService.extractSessionId(request).ifPresent(ssoSessionService::revokeSession);
+
+            // 创建跨子域 SSO 会话并签发绑定 sid 的 JWT；保持响应体结构与旧客户端完全兼容
+            String sid = ssoSessionService.createSession(user.getUserId());
+            ResponseMessage<?> sessionResponse = loginService.issueSessionToken(user.getUserId(), sid);
+            TokenVO tokenVO = (sessionResponse != null && sessionResponse.getCode() == 200
+                    && sessionResponse.getData() instanceof TokenVO issued)
+                    ? issued
+                    : (TokenVO) response.getData();
+            String token = tokenVO.getToken();
+
             // 构建返回数据
             Map<String, Object> data = new HashMap<>();
             data.put("user_id", user.getUserId());
-            TokenVO tokenVO = (TokenVO) response.getData();
-            String token = tokenVO.getToken();
-
             List<String> roleNames = jwtTokenUtil.extractRoleNames(token);
             List<String> permissionCodes = jwtTokenUtil.extractPermissionCodes(token);
             data.put("token", token);
@@ -283,7 +300,10 @@ public class AuthController {
             // 添加权限码到返回数据(SEC-01 #89 A2:官网通道首次登录就要完整身份)
             data.put("permissionCodes", permissionCodes);
 
-            return ResponseEntity.ok(ResponseMessage.success(data));
+            ResponseCookie ssoCookie = ssoSessionService.buildSessionCookie(sid);
+            return ResponseEntity.ok()
+                    .header(HttpHeaders.SET_COOKIE, ssoCookie.toString())
+                    .body(ResponseMessage.success(data));
         } catch (BusinessException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body(ResponseMessage.error(e.getCode(), e.getMessage()));
@@ -334,22 +354,88 @@ public class AuthController {
     }
 
     /**
-     * 用户登出接口
-     *
-     * @param token 请求头中的JWT令牌
-     * @return 登出结果
+     * 跨子域静默换票接口：基于 HttpOnly SSO Cookie（boyuan_sso_sid）签发最新角色/权限的短期 JWT。
+     * 强制校验 Origin 属于受信任业务域名白名单，防跨站 CSRF 窃取令牌。
+     */
+    @PostMapping("/session/exchange")
+    public ResponseEntity<ResponseMessage<?>> exchangeSession(
+            @RequestHeader(value = "Origin", required = false) String origin,
+            HttpServletRequest request) {
+        if (!ssoSessionService.isTrustedOrigin(origin)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                    .body(ResponseMessage.error(403, "不允许的请求来源"));
+        }
+        String sid = ssoSessionService.extractSessionId(request).orElse(null);
+        if (sid == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(ResponseMessage.error(401, "未登录或会话已失效"));
+        }
+        Integer userId = ssoSessionService.findUserId(sid).orElse(null);
+        if (userId == null) {
+            ResponseCookie clearCookie = ssoSessionService.buildClearCookie();
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .header(HttpHeaders.SET_COOKIE, clearCookie.toString())
+                    .body(ResponseMessage.error(401, "会话已过期，请重新登录"));
+        }
+
+        ResponseMessage<?> issued = loginService.issueSessionToken(userId, sid);
+        if (issued == null || issued.getCode() != 200 || !(issued.getData() instanceof TokenVO tokenVO)) {
+            ssoSessionService.revokeSession(sid);
+            ResponseCookie clearCookie = ssoSessionService.buildClearCookie();
+            HttpStatus status = (issued != null && issued.getCode() == 403)
+                    ? HttpStatus.FORBIDDEN : HttpStatus.UNAUTHORIZED;
+            int code = issued != null ? issued.getCode() : 401;
+            String msg = issued != null ? issued.getMessage() : "会话已失效";
+            return ResponseEntity.status(status)
+                    .header(HttpHeaders.SET_COOKIE, clearCookie.toString())
+                    .body(ResponseMessage.error(code, msg));
+        }
+
+        String token = tokenVO.getToken();
+        User user = userService.getUserById(userId);
+        Map<String, Object> data = new HashMap<>();
+        data.put("user_id", userId);
+        data.put("userId", userId);
+        data.put("token", token);
+        data.put("roleNames", jwtTokenUtil.extractRoleNames(token));
+        data.put("permissionCodes", jwtTokenUtil.extractPermissionCodes(token));
+        data.put("name", user == null ? null : user.getName());
+        return ResponseEntity.ok(ResponseMessage.success(data));
+    }
+
+    /**
+     * 用户全局登出接口：同时吊销 Bearer JWT 与跨子域 SSO 会话并清除 Cookie。
+     * 允许仅凭 Cookie 或已过期 Bearer 调用，保证退出动作始终可完成。
      */
     @PostMapping("/logout")
-    @PreAuthorize("isAuthenticated()")
-    public ResponseEntity<ResponseMessage<?>> logout(@RequestHeader("Authorization") String token) {
+    public ResponseEntity<ResponseMessage<?>> logout(
+            @RequestHeader(value = "Authorization", required = false) String authorization,
+            @RequestHeader(value = "Origin", required = false) String origin,
+            HttpServletRequest request) {
+        if (origin != null && !origin.isBlank() && !ssoSessionService.isTrustedOrigin(origin)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                    .body(ResponseMessage.error(403, "不允许的请求来源"));
+        }
         try {
-            // 移除Bearer前缀
-            if (token.startsWith("Bearer ")) {
-                token = token.substring(7);
+            if (authorization != null && !authorization.isBlank()) {
+                String token = authorization.startsWith("Bearer ") ? authorization.substring(7) : authorization;
+                if (!token.isBlank()) {
+                    try {
+                        String tokenSid = jwtTokenUtil.extractSessionId(token);
+                        if (tokenSid != null && !tokenSid.isBlank()) {
+                            ssoSessionService.revokeSession(tokenSid);
+                        }
+                        jwtTokenUtil.revokeToken(token);
+                    } catch (Exception ignored) {
+                        // 令牌已过期或格式异常时仍继续清理 SSO 会话和 Cookie
+                    }
+                }
             }
-            // 吊销令牌
-            jwtTokenUtil.revokeToken(token);
-            return ResponseEntity.ok(ResponseMessage.success());
+            ssoSessionService.extractSessionId(request).ifPresent(ssoSessionService::revokeSession);
+            ResponseCookie clearCookie = ssoSessionService.buildClearCookie();
+            return ResponseEntity.ok()
+                    .header(HttpHeaders.SET_COOKIE, clearCookie.toString())
+                    .body(ResponseMessage.success());
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(ResponseMessage.error(500, "登出失败: " + e.getMessage()));

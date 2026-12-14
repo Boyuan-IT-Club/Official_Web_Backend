@@ -184,6 +184,24 @@ jwt:
   secret: ${JWT_SECRET:}
   expiration: ${JWT_EXPIRATION:86400000}
 
+# 统一登录跨子域 SSO 会话配置：本地留空 cookie-domain（host-only localhost 跨端口共享），生产设为 .boyuan.club
+official:
+  auth:
+    sso:
+      cookie-name: ${SSO_COOKIE_NAME:boyuan_sso_sid}
+      cookie-domain: ${SSO_COOKIE_DOMAIN:}
+      cookie-secure: ${SSO_COOKIE_SECURE:false}
+      cookie-same-site: ${SSO_COOKIE_SAME_SITE:Lax}
+      cookie-path: /api/auth
+      session-ttl-ms: ${SSO_SESSION_TTL_MS:${JWT_EXPIRATION:86400000}}
+      trusted-origins:
+        - https://official.boyuan.club
+        - https://admin.boyuan.club
+        - https://workbench.boyuan.club
+        - https://ops.boyuan.club
+        - http://localhost:*
+      introspect-service-token: ${AUTH_INTROSPECT_SERVICE_TOKEN:}
+
 # 协同评价服务（Hocuspocus）：与本服务共享 JWT 密钥做连接鉴权，
 # 回写评价与拉取播种数据则走 /api/internal/**，用下面这把独立的服务令牌。
 # 未配置时内部接口一律拒绝，不会退化为匿名可访问。

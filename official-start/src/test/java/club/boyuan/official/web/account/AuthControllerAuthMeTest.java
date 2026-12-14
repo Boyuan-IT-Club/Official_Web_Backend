@@ -40,8 +40,11 @@ class AuthControllerAuthMeTest {
     private final EmailVerificationProducer emailVerificationProducer = mock(EmailVerificationProducer.class);
     private final club.boyuan.official.web.ratelimit.IdentityRateLimiter identityRateLimiter =
             mock(club.boyuan.official.web.ratelimit.IdentityRateLimiter.class);
+    private final club.boyuan.official.web.security.SsoSessionService ssoSessionService =
+            mock(club.boyuan.official.web.security.SsoSessionService.class);
     private final AuthController controller = new AuthController(
-            loginService, userService, jwtTokenUtil, messageUtils, emailVerificationProducer, identityRateLimiter);
+            loginService, userService, jwtTokenUtil, messageUtils, emailVerificationProducer,
+            identityRateLimiter, ssoSessionService);
 
     @Test
     void authMe_returnsMinimalIdentity() {
@@ -106,7 +109,12 @@ class AuthControllerAuthMeTest {
         when(jwtTokenUtil.extractPermissionCodes("tok")).thenReturn(List.of("candidate:read:own"));
         org.mockito.Mockito.doAnswer(inv -> loginResp).when(loginService)
                 .loginByUsernamePassword("alice", "secret");
-        ResponseEntity<?> resp = controller.login(dto);
+        when(ssoSessionService.extractSessionId(org.mockito.ArgumentMatchers.any()))
+                .thenReturn(java.util.Optional.empty());
+        when(ssoSessionService.createSession(7)).thenReturn("sid-test");
+        when(ssoSessionService.buildSessionCookie("sid-test"))
+                .thenReturn(org.springframework.http.ResponseCookie.from("boyuan_sso_sid", "sid-test").build());
+        ResponseEntity<?> resp = controller.login(dto, new org.springframework.mock.web.MockHttpServletRequest());
         assertEquals(200, resp.getStatusCode().value());
         Map<?, ?> data = (Map<?, ?>) extractData(resp);
         assertEquals(7, data.get("user_id"));
