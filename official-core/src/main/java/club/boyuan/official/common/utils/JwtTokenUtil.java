@@ -100,11 +100,24 @@ public class JwtTokenUtil {
     }
 
     public String generateToken(String username, Integer userId, List<String> roleNames, List<String> permissionCodes) {
+        return generateToken(username, userId, roleNames, permissionCodes, null);
+    }
+
+    public String generateToken(String username, Integer userId, List<String> roleNames,
+                                List<String> permissionCodes, String sessionId) {
         Map<String, Object> claims = new HashMap<>();
         claims.put("userId", userId);
         claims.put("roleNames", roleNames);
         claims.put("permissionCodes", permissionCodes);
+        if (sessionId != null && !sessionId.isBlank()) {
+            claims.put("sid", sessionId);
+        }
         return createToken(claims, username);
+    }
+
+    // 从令牌中提取 SSO 会话 ID（非 SSO 签发的旧令牌返回 null）
+    public String extractSessionId(String token) {
+        return extractClaim(token, claims -> claims.get("sid", String.class));
     }
 
     // 创建令牌
@@ -129,14 +142,18 @@ public class JwtTokenUtil {
         }
     }
 
+    public static final String BLACKLIST_KEY_PREFIX = "jwt:blacklist:";
+
     // 吊销令牌
     public void revokeToken(String token) {
         long timeToLive = extractExpiration(token).getTime() - System.currentTimeMillis();
-        redisTemplate.opsForValue().set("blacklist:" + token, "revoked", timeToLive, TimeUnit.MILLISECONDS);
+        if (timeToLive > 0) {
+            redisTemplate.opsForValue().set(BLACKLIST_KEY_PREFIX + token, "revoked", timeToLive, TimeUnit.MILLISECONDS);
+        }
     }
 
     // 检查令牌是否已吊销
     public boolean isTokenRevoked(String token) {
-        return redisTemplate.hasKey("blacklist:" + token);
+        return Boolean.TRUE.equals(redisTemplate.hasKey(BLACKLIST_KEY_PREFIX + token));
     }
 }

@@ -583,11 +583,60 @@ paths:
                 - data
           headers: {}
       security: []
+  /api/auth/session/exchange:
+    post:
+      summary: 跨子域静默换票
+      deprecated: false
+      description: 基于 HttpOnly 跨子域 SSO Cookie（boyuan_sso_sid）静默换取绑定同一会话的 JWT 与最新角色/权限；强制校验 Origin 属于受信任业务域名白名单。
+      tags:
+      - 登录注册页
+      responses:
+        '200':
+          description: 换票成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      user_id:
+                        type: integer
+                      userId:
+                        type: integer
+                      token:
+                        type: string
+                      roleNames:
+                        type: array
+                        items:
+                          type: string
+                      permissionCodes:
+                        type: array
+                        items:
+                          type: string
+                      name:
+                        type: string
+                        nullable: true
+                required:
+                - code
+                - message
+                - data
+          headers: {}
+        '401':
+          description: 未登录或 SSO 会话已过期
+        '403':
+          description: 请求来源不在白名单或账号已冻结
+      security: []
   /api/auth/logout:
     post:
-      summary: 登出（弃用）
+      summary: 全局退出登录
       deprecated: false
-      description: （已弃用）JWT 为无状态令牌，登出仅需客户端丢弃本地令牌即可；此接口仅为兼容保留。
+      description: 同时吊销当前 Bearer JWT 与跨子域 SSO 会话（Redis）并清除 HttpOnly Cookie；允许仅凭 Cookie 或已过期 Bearer 调用。
       tags:
       - 登录注册页
       responses:

@@ -154,14 +154,30 @@ public class LoginServiceImpl implements ILoginService {
         return generateLoginSuccessResponse(user);
     }
 
+    @Override
+    public ResponseMessage<?> issueSessionToken(Integer userId, String sessionId) {
+        if (userId == null) {
+            return ResponseMessage.error(401, "用户不存在");
+        }
+        User user = userService.getUserById(userId);
+        if (user == null) {
+            return ResponseMessage.error(401, "用户不存在");
+        }
+        return generateLoginSuccessResponse(user, sessionId);
+    }
+
     /**
      * 生成登录成功响应
      * @param user 登录用户信息
      * @return 包含令牌的成功响应
      */
     private ResponseMessage<?> generateLoginSuccessResponse(User user) {
+        return generateLoginSuccessResponse(user, null);
+    }
+
+    private ResponseMessage<?> generateLoginSuccessResponse(User user, String sessionId) {
         // 检查用户是否被冻结
-        if (user.getStatus() != 1) {
+        if (user.getStatus() == null || user.getStatus() != 1) {
             return ResponseMessage.error(403, "账号已被冻结，无法登录");
         }
         // 获取用户角色列表
@@ -186,7 +202,7 @@ public class LoginServiceImpl implements ILoginService {
 
         user.setRoles(roles);
 
-        String token = jwtTokenUtil.generateToken(user.getUsername(), user.getUserId(), roleNames, permissionCodes);
+        String token = jwtTokenUtil.generateToken(user.getUsername(), user.getUserId(), roleNames, permissionCodes, sessionId);
         return ResponseMessage.success(new TokenVO(token));
     }
 

@@ -106,7 +106,9 @@ public class JwtAuthenticationFilter implements Filter {
                 || requestURI.equals("/api/auth/register")
                 || requestURI.equals("/api/auth/send-email-code")
                 || requestURI.equals("/api/auth/send-sms-code")
-                || requestURI.equals("/api/auth/reset-password");
+                || requestURI.equals("/api/auth/reset-password")
+                || requestURI.equals("/api/auth/session/exchange")
+                || requestURI.equals("/api/auth/logout");
     }
 
     /**
@@ -200,6 +202,16 @@ public class JwtAuthenticationFilter implements Filter {
         }
         Claims claims = parseTokenClaims(token);
         Date expiration = claims.getExpiration();
-        return expiration != null && expiration.after(new Date());
+        if (expiration == null || !expiration.after(new Date())) {
+            return false;
+        }
+        // 统一登录签发的 JWT 携带 sid；任一端全局退出删除 Redis 会话后，所有已签发令牌立即失效
+        String sid = claims.get("sid", String.class);
+        if (sid != null && !sid.isBlank()
+                && !Boolean.TRUE.equals(redisTemplate.hasKey(SsoSessionService.SESSION_KEY_PREFIX + sid))) {
+            logger.warn("SSO会话已注销");
+            throw new BusinessException(BusinessExceptionEnum.JWT_HAS_BEEN_LOGGED_OUT);
+        }
+        return true;
     }
 }

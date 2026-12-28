@@ -53,6 +53,9 @@ public class ServiceTokenAuthenticationFilter extends OncePerRequestFilter {
     @Value("${evaluation.snapshot-service-token:}")
     private String snapshotToken;
 
+    @Value("${official.auth.sso.introspect-service-token:}")
+    private String authIntrospectToken;
+
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {
@@ -71,6 +74,17 @@ public class ServiceTokenAuthenticationFilter extends OncePerRequestFilter {
             }
             SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(
                     StoragePrincipal.EVALUATION, null, List.of(new SimpleGrantedAuthority("EVALUATION_SNAPSHOTS"))));
+            chain.doFilter(request, response);
+            return;
+        }
+        if (path.startsWith("/api/internal/auth/")) {
+            if (authIntrospectToken == null || authIntrospectToken.isBlank() || presented == null
+                    || !constantTimeEquals(authIntrospectToken, presented)) {
+                response.sendError(HttpServletResponse.SC_UNAUTHORIZED);
+                return;
+            }
+            SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(
+                    "auth-introspect-service", null, List.of(new SimpleGrantedAuthority("AUTH_SESSION_INTROSPECT"))));
             chain.doFilter(request, response);
             return;
         }

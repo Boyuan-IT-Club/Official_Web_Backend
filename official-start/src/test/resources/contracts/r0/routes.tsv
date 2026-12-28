@@ -7,6 +7,8 @@ O004	POST	/api/auth/login	mapped
 O005	GET	/api/auth/me	mapped
 O006	POST	/api/auth/logout	mapped
 O007	POST	/api/auth/reset-password	mapped
+O301	POST	/api/auth/session/exchange	mapped
+O302	POST	/api/internal/auth/session/introspect	mapped
 O008	POST	/api/user/avatar	mapped
 O009	POST	/api/user/upload	mapped
 O010	POST	/api/user/upload/typed	mapped
